@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', 'Hind Siliguri', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0b1623;
+    color: #fdf8f2;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Enchanted Aurora Background Animation */
+@keyframes auroraShift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(3%, -3%, 0) scale(1.08);
+    opacity: 0.78;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes floatSway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(10px, -18px, 0) rotate(3deg);
+  }
+}
+
+@keyframes wingFlutter {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.38);
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  33% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(0.95, 1.08) rotate(-1deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-aurora {
+  animation: auroraShift 14s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-sway {
+  animation: floatSway 6.5s ease-in-out infinite;
+}
+
+.animate-wing {
+  animation: wingFlutter 0.28s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-candle {
+  animation: candleFlicker 0.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-shimmer {
+  animation: shimmerSweep 2.6s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.8s ease-in-out infinite;
+}
+
+/* Realistic Candle Wick Smoke */
+@keyframes smokeWispA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.45) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  55% {
+    transform: translate3d(-8px, -42px, 0) scale(1.25) rotate(-14deg);
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(10px, -96px, 0) scale(2.15) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes smokeWispB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.62;
+  }
+  60% {
+    transform: translate3d(9px, -48px, 0) scale(1.35) rotate(16deg);
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(-9px, -104px, 0) scale(2.3) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+/* Cheering Crowd Silhouettes */
+@keyframes crowdCheer {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes armCheer {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+/* Sliding Envelope Floating Window */
+@keyframes slideInSide {
+  0% {
+    transform: translate3d(115%, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.animate-smoke-a {
+  animation: smokeWispA 2.6s ease-out forwards;
+}
+
+.animate-smoke-b {
+  animation: smokeWispB 3.0s ease-out 0.2s forwards;
+}
+
+.animate-crowd-cheer {
+  animation: crowdCheer 1.05s ease-in-out infinite;
+}
+
+.animate-arm-cheer {
+  animation: armCheer 0.75s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Balloon Blossom Pop-up Card */
+@keyframes popCardIn {
+  0% {
+    transform: scale(0.75) translate3d(0, 16px, 0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.03) translate3d(0, -2px, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes lanternSway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.font-arabic {
+  font-family: 'Amiri', Georgia, serif;
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes giftReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gift-reveal {
+  animation: giftReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-lantern {
+  animation: lanternSway 5.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-pop-card {
+  animation: popCardIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in-side {
+  animation: slideInSide 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Premium Glassmorphism Surface */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(253, 244, 232, 0.09), rgba(20, 42, 60, 0.32));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 199, 107, 0.22);
+  box-shadow: 0 24px 60px -16px rgba(4, 10, 20, 0.72);
+}
+
+.glass-card {
+  background: linear-gradient(155deg, rgba(253, 244, 232, 0.08), rgba(16, 36, 52, 0.28));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 199, 107, 0.18);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(11, 22, 35, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 199, 107, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 199, 107, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora,
+  .animate-float-slow,
+  .animate-float-sway,
+  .animate-lantern,
+  .animate-wing,
+  .animate-candle,
+  .animate-shimmer,
+  .animate-pulse-soft,
+  .animate-crowd-cheer,
+  .animate-arm-cheer {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Mitaly's Sweet 16 Magical Birthday Adventure",
+  "description": "An interactive 10-level magical birthday adventure crafted by Sham-shine celebrating Mitaly's 16th birthday, complete with bilingual English and Bengali support, mini-games, fireworks, and heartfelt wishes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
