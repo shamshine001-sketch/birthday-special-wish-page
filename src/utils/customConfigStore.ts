@@ -28,39 +28,39 @@ const STORAGE_KEY = 'mitaly_islamic_romantic_keepsake_v1';
 export const DEFAULT_CUSTOM_MESSAGES: CustomMessagesConfig = {
   welcomeHeadline: 'Happy 16th Birthday, Mitaly',
   welcomeSubheadline:
-    'Beneath crescent moons and warm lantern glow, every dua and every starlight wish tonight is whispered with deep affection and care for you, Mitaly — crafted with love by Sham-shine.',
+    'Ten enchanting chapters, glowing lanterns, and thoughtful surprises await you tonight. Turn on a calming nasheed, pick your favorite cup below, and step into a Sweet 16 journey crafted with care by Sham-shine.',
   balloonMessages: [
-    'May Allah bless your 16th year with endless peace, pure smiles, and light in every step ✨',
-    'No distance or time can ever change what we have 💕',
-    'Every little moment with you feels so real because you mean so much to me 🌙',
-    'I truly care for you from my heart, and having you close feels like my favorite feeling 🌷',
-    'May your closest best friend always stay with you, and may you both stay happy together 💞',
-    'I like you for something special, and you are my so close friend ✨',
-    'Keep smiling — your gentle heart makes the world softer and brighter 🌸',
-    'Never stop dreaming; your future is bright and full of barakah ⭐',
-    'I love forever and never 💫',
-    'I will always stay with you, cheering for your happiness in every season 🤍',
+    'Floating high like pastel clouds—may your heart stay light and carefree 💕',
+    'May soft laughter greet you in the middle of ordinary afternoons ✨',
+    'Every petal in this sky celebrates how gentle and thoughtful you are 🌸',
+    'You deserve kindness that feels effortless, warm, and completely genuine 💫',
+    'Let every sunrise bring quiet confidence in the person you are becoming 🌙',
+    'May patience and sweet ease guide every exam, goal, and dream ahead ⭐',
+    'Warm tea, golden sunsets, and calm evenings—may you enjoy them all ☕',
+    'Wherever the breeze carries you at 16, may grace go right beside you 🌷',
+    'A faithful friend is always praying quietly for your peace and safety 🤍',
+    'May shared smiles and honest trust keep our bond warm through every season 💞',
   ],
   starMessages: [
-    'Barakallahu feeki, Mitaly. Every sunrise of your 16th year carries a quiet prayer for your joy, health, and peace.',
-    'You have a rare, gentle grace that makes every ordinary moment feel sacred, warm, and unforgettable.',
-    'Every little moment with you feels so real because you mean so much to me — may your heart always stay safe and smiling.',
-    'I truly care for you from my heart, and having you close feels like my favorite feeling under these stars.',
-    'No matter how far life takes us, Sham-shine will always keep you in warm prayers and cherish our bond.',
+    'As the dawn star greets a quiet sky, may every morning of your 16th year wake you with gentle hope and grateful peace.',
+    'Even on cloudy nights, stars never stop shining—trust your quiet strength whenever you chase a bold new dream.',
+    'Among millions of constellations, some souls feel unmistakably familiar—thank you for bringing warmth and honesty into my sky, Mitaly.',
+    'May unexpected discoveries, inspiring books, and joyful places keep your eyes bright with curiosity all year long.',
+    'Under this midnight canopy, Sham-shine leaves one steady wish: may tranquility and sincere affection always stay beside you.',
   ],
   butterflyMessages: [
-    'Happy Birthday, Mitali! On this special day, I just want to remind you how truly precious you are. May your life always be filled with endless happiness, pure smiles, and every dream your heart quietly wishes for. No matter where life takes us, I will always stay right beside you.',
-    'Every moment spent talking and laughing with you turns into one of my favorite memories. You have a rare way of making ordinary days feel bright and meaningful. Thank you for being such an amazing person in my life—I love you forever and never.',
-    'No distance or time can ever change what we have. You are not just someone special to me; you are my closest best friend and my safe place. May your closest best friend always stay with you, and may you both stay happy, smiling, and unstoppable together.',
-    'As you blow out the candles today, I wish for all your worries to fade away like smoke and for new blessings to find you every single day. Keep shining just the way you do, because the world feels much better with you in it.',
+    'Happy Birthday, Mitaly! Today is a gentle reminder of how wonderfully rare your heart is. May your sixteenth year blossom with unhurried mornings, peaceful thoughts, and every honest wish you quietly carry.',
+    'Simple talks and spontaneous laughs with you stay tucked in memory like pressed petals inside a favorite book. Thank you for turning everyday conversations into moments I always look forward to.',
+    'There is a rare peace in knowing someone sees your true self and stands beside you with patience and respect. You hold a deeply trusted place in my life—a loyal friendship built on sincerity that never fades.',
+    'As you blow out the candles today, may every hidden worry drift away effortlessly while fresh ease, bright confidence, and warm blessings gather around your next chapter.',
   ],
-  secretLetter: `Happy 16th Birthday, Mitaly! Today is such a luminous and blessed milestone, and I wanted to build a quiet, lantern-lit world that reflects even a small part of how deeply cherished you are.
+  secretLetter: `Happy 16th Birthday! Standing at the threshold of sixteen is such a bright, once-in-a-lifetime milestone, and I wanted to craft a quiet, glowing keepsake that mirrors a small fraction of how remarkable you are.
 
-I like you for something special, and you are my so close friend. In a world that rushes by, every little moment with you feels so real because you mean so much to me. Whether we are sharing simple talks, laughing at small things, or simply being present, I truly care for you from my heart, and having you close feels like my favorite feeling.
+There is an effortless sincerity in the way you speak, listen, and care—something so genuine that ordinary days naturally brighten whenever you are part of them. Whether we are trading small jokes, talking about everyday things, or simply sharing a peaceful silence, your presence carries a warmth I deeply treasure.
 
-May Allah surround your Sweet 16 with tranquility, steadfast faith, blooming health, and gentle joy. Never stop dreaming big and believing in your light. No distance or time can ever change the sincere care and warmth we share.
+As this new chapter unfolds, please keep trusting your quiet courage and tender heart. You leave a trace of kindness everywhere you go, making people feel heard and appreciated without even trying. Keep growing at your own graceful pace, knowing you hold a truly irreplaceable place of affection and loyalty.
 
-Wishing you a radiant year ahead, filled with barakah, beautiful memories, and endless smiles.`,
+May Allah wrap your sixteenth year in tranquil faith, vibrant health, proud achievements, and mornings full of barakah. Enjoy every glowing heartbeat of your Sweet 16!`,
 };
 
 export function loadKeepsakeConfig(): SharedKeepsakeConfig {
@@ -158,42 +158,16 @@ function sanitizeConfig(
   parsed: Partial<SharedKeepsakeConfig>,
   fallback: SharedKeepsakeConfig
 ): SharedKeepsakeConfig {
-  const msg = parsed.messages;
-  const cleanedWelcomeHeadline =
-    typeof msg?.welcomeHeadline === 'string'
-      ? msg.welcomeHeadline.replace(/eid of my heart\s*[·|•\-–—]*\s*/gi, '').trim()
-      : '';
-  const messages: CustomMessagesConfig = {
-    welcomeHeadline: cleanedWelcomeHeadline || fallback.messages.welcomeHeadline,
-    welcomeSubheadline:
-      typeof msg?.welcomeSubheadline === 'string' && msg.welcomeSubheadline.trim()
-        ? msg.welcomeSubheadline
-        : fallback.messages.welcomeSubheadline,
-    balloonMessages:
-      Array.isArray(msg?.balloonMessages) && msg.balloonMessages.length > 0
-        ? msg.balloonMessages.filter((s) => typeof s === 'string' && s.trim())
-        : fallback.messages.balloonMessages,
-    starMessages:
-      Array.isArray(msg?.starMessages) && msg.starMessages.length > 0
-        ? msg.starMessages.filter((s) => typeof s === 'string' && s.trim())
-        : fallback.messages.starMessages,
-    butterflyMessages:
-      Array.isArray(msg?.butterflyMessages) && msg.butterflyMessages.length > 0
-        ? msg.butterflyMessages.filter((s) => typeof s === 'string' && s.trim())
-        : fallback.messages.butterflyMessages,
-    secretLetter:
-      typeof msg?.secretLetter === 'string' && msg.secretLetter.trim()
-        ? msg.secretLetter
-        : fallback.messages.secretLetter,
-  };
-
   const submissions = Array.isArray(parsed.submissions)
     ? parsed.submissions
         .map(sanitizeSubmission)
         .filter((s): s is JourneySubmission => s !== null)
     : [];
 
-  return { messages, submissions };
+  return {
+    messages: { ...fallback.messages },
+    submissions,
+  };
 }
 
 export function saveKeepsakeConfig(config: SharedKeepsakeConfig): boolean {

@@ -232,16 +232,16 @@ export const EASTER_EGGS: { id: string; title: BilingualText; note: BilingualTex
     id: 'moon',
     title: { en: 'Secret Moon Whisper', bn: 'চাঁদের গোপন ফিসফিসানি' },
     note: {
-      en: '“I like you for something special, and you are my so close friend.” — Hidden starlight note from Sham-shine for Mitaly.',
-      bn: '“আমি তোমাকে বিশেষ এক কারণে খুব পছন্দ করি, আর তুমি আমার ভীষণ কাছের বন্ধু।” — মিতালির জন্য শাম-শাইনের গোপন তারার নোট।',
+      en: '“Just as the crescent lights a quiet sky, your gentle kindness brings calm to every heart lucky enough to know you.” — A hidden starlight prayer from Sham-shine.',
+      bn: '“অর্ধচন্দ্র যেমন নীরব আকাশকে আলোকিত করে, তোমার স্নিগ্ধ মায়াও তেমনি সবার মনে শান্তি এনে দেয়।” — শাম-শাইনের গোপন তারার দোয়া।',
     },
   },
   {
     id: 'crown',
     title: { en: 'Sweet 16 Crown Secret', bn: 'ষোড়শী মুকুটের গোপন কথা' },
     note: {
-      en: '“Every little moment with you feels so real because you mean so much to me.” — Happy 16th Birthday, Mitaly!',
-      bn: '“তোমার সাথে কাটানো প্রতিটি ছোট্ট মুহূর্ত ভীষণ সত্যি আর সুন্দর লাগে, কারণ তুমি আমার কাছে অনেক বেশি মূল্যবান।” — শুভ ১৬তম জন্মদিন, মিতালি!',
+      en: '“Sixteen candles, a heart full of grace, and a quiet brilliance that makes you truly unforgettable.” — Happy 16th Birthday, Mitaly!',
+      bn: '“ষোলোটি মোমবাতির আলো, কোমল মাধুর্য আর এক অনন্য দীপ্তি তোমাকে সত্যিই অসাধারণ করে তুলেছে।” — শুভ ১৬তম জন্মদিন, মিতালি!',
     },
   },
 ];
@@ -269,8 +269,8 @@ export const LEVEL_1_DATA = {
     bn: 'তোমার জাদুর জগতে স্বাগতম, মিতালি',
   },
   subheadline: {
-    en: 'Sixteen candles, ten enchanting chapters, and countless heartfelt moments waiting just for you. Take a breath, turn on the music, and step into a birthday journey made with care.',
-    bn: 'ষোলোটি মোমবাতির আলো, দশটি মায়াবী অধ্যায়, আর অগণিত হৃদয়ছোঁয়া মুহূর্ত অপেক্ষা করছে শুধু তোমার জন্য। মিউজিক চালু করো এবং ভালোবাসায় সাজানো এই জন্মদিনের অভিযানে পা বাড়াও।',
+    en: 'Ten enchanting chapters, glowing lanterns, and thoughtful surprises await you tonight. Turn on a calming nasheed, choose your favorite cup below, and step into a Sweet 16 journey built just for you.',
+    bn: 'দশটি মায়াবী অধ্যায়, সোনালি লণ্ঠনের আলো আর মনের মতো সব চমক অপেক্ষা করছে তোমার জন্য। মিষ্টি নাশিদ চালু করে তোমার প্রিয় পানীয়টি বেছে নাও, আর পা বাড়াও শুধু তোমার জন্য সাজানো ১৬তম জন্মদিনের আসরে।',
   },
   startButton: {
     en: 'Start the Surprise',
@@ -296,8 +296,8 @@ export const LEVEL_2_DATA = {
     bn: 'শুভ ১৬তম জন্মদিন, মিতালি!',
   },
   revealBody: {
-    en: 'Behind this door begins a chapter as radiant, kind, and unforgettable as you are. Every little moment with you feels so real because you mean so much to me—and turning sixteen is only the beginning of the magic ahead of you.',
-    bn: 'এই দরজার ওপারেই শুরু হচ্ছে তোমার মতোই উজ্জ্বল, মায়াবী ও অবিস্মরণীয় এক নতুন অধ্যায়। তোমার সাথে প্রতিটি ছোট্ট মুহূর্ত ভীষণ সত্যি লাগে, কারণ তুমি আমার কাছে অনেক গুরুত্বপূর্ণ—আর ১৬ বছরে পা রাখা হলো সামনের সুন্দর জাদুময় জীবনের শুরু।',
+    en: 'Beyond this golden threshold opens your sixteenth chapter—a fresh doorway leading to gentle adventures, proud milestones, and days that reward your sincere, thoughtful spirit.',
+    bn: 'এই সোনালি দুয়ারের ওপারেই উন্মোচিত হচ্ছে তোমার ষোলোতম অধ্যায়—নতুন অভিজ্ঞতা, গর্ব করার মতো সাফল্য আর তোমার সুন্দর মনের উপযোগী আনন্দময় দিনগুলোর এক জাদুকরী সূচনা।',
   },
 };
 
@@ -338,8 +338,8 @@ export const LEVEL_3_GIFTS: {
     ribbonColor: 'bg-amber-200',
     title: { en: 'Gift of True Friendship', bn: 'খাঁটি বন্ধুত্বের উপহার' },
     wish: {
-      en: 'I like you for something special, and you are my so close friend—always treasured beyond words.',
-      bn: 'আমি তোমাকে বিশেষ এক কারণে ভীষণ পছন্দ করি, আর তুমি আমার সবচেয়ে কাছের বন্ধু—শব্দের চেয়েও মূল্যবান।',
+      en: 'May you always know the rare comfort of a friend who listens closely, laughs easily with you, and values every small detail.',
+      bn: 'সবসময় এমন খাঁটি বন্ধুত্বের উষ্ণতা পেয়ো—যে তোমার কথা মন দিয়ে শোনে, সাথে হাসে এবং প্রতিটি ছোট অনুভূতির মূল্য দেয়।',
     },
   },
   {
@@ -404,8 +404,8 @@ export const LEVEL_3_GIFTS: {
     ribbonColor: 'bg-emerald-200',
     title: { en: 'Gift of Heartfelt Care', bn: 'হৃদয়ের যত্নের উপহার' },
     wish: {
-      en: 'I truly care for you from my heart, and having you close feels like my favorite feeling.',
-      bn: 'আমি মন থেকে তোমার ভীষণ খেয়াল রাখি, আর তোমাকে কাছে পাওয়াটাই আমার সবচেয়ে প্রিয় অনুভূতি।',
+      en: 'May gentle sincerity surround you every day so your heart always feels understood, protected, and deeply cared for.',
+      bn: 'প্রতিদিন ঘিরে থাকুক নির্মল আন্তরিকতা, যেন তোমার মন সবসময় নিরাপদ, সম্মানিত ও পরম যত্নে মোড়া থাকে।',
     },
   },
   {
@@ -413,10 +413,10 @@ export const LEVEL_3_GIFTS: {
     emoji: '🌙',
     boxColor: 'from-amber-500/80 to-rose-500/80',
     ribbonColor: 'bg-white',
-    title: { en: 'Gift of a Bright Horizon', bn: 'উজ্জ্বল ভবিষ্যতের উপহার' },
+    title: { en: 'Gift of a Bright Horizon', bn: 'উজ্জ্বল দিগন্তের উপহার' },
     wish: {
-      en: 'Sixteen looks magical on you, Mitaly. Shine boldly—the whole world is cheering for you!',
-      bn: 'ষোলো বছর তোমায় দারুণ মানিয়েছে, মিতালি। নিজের আলোয় উজ্জ্বল হও—পুরো পৃথিবী তোমার সাথে আছে!',
+      en: 'Under this crescent sky, step boldly into sixteen—your kindness already lights up every path you walk.',
+      bn: 'এই চাঁদের আলোর নিচে সাহসের সাথে ষোলোয় পা রাখো—তোমার মমতা এমনিতেই প্রতিটি পথ আলোকিত করে।',
     },
   },
 ];
@@ -435,31 +435,31 @@ export const LEVEL_4_BUTTERFLIES: BilingualText[] = [
     bn: 'ষোলো বছর তোমার স্নিগ্ধ ব্যক্তিত্বের সাথে দারুণ মানিয়েছে 👑',
   },
   {
-    en: 'Every little moment with you feels so real because you mean so much to me 💖',
-    bn: 'তোমার সাথে কাটানো প্রতিটি ছোট্ট মুহূর্ত ভীষণ সত্যি লাগে, কারণ তুমি আমার কাছে অনেক মূল্যবান 💖',
+    en: 'Like pastel wings in morning sunlight, your presence softens every heavy hour 💖',
+    bn: 'ভোরের রোদে রঙিন প্রজাপতির মতোই তোমার উপস্থিতি যেকোনো ক্লান্ত সময়কে হালকা করে দেয় 💖',
   },
   {
-    en: 'You are kinder, stronger, and brighter than you even realize ⭐',
-    bn: 'তুমি নিজেও জানো না তুমি কতটা দয়ালু, শক্তিশালী আর উজ্জ্বল ⭐',
+    en: 'You are kinder, stronger, and wiser than you even realize ⭐',
+    bn: 'তুমি নিজেও জানো না তুমি কতটা দয়ালু, দৃঢ় আর প্রজ্ঞাবান ⭐',
   },
   {
-    en: 'Having a close friend like you is a rare blessing in life 🦋',
-    bn: 'তোমার মতো একজন কাছের বন্ধু পাওয়া জীবনের বিরল আশীর্বাদ 🦋',
+    en: 'Sharing quiet garden moments with you feels effortlessly refreshing 🦋',
+    bn: 'বাগানের শান্ত মুহূর্তগুলো তোমার সাথে ভাগ করে নিলে মনটা সতেজ হয়ে ওঠে 🦋',
   },
   {
     en: 'May your curiosity always lead you to beautiful discoveries 🌷',
     bn: 'তোমার কৌতূহল যেন তোমাকে সবসময় সুন্দর নতুন আবিষ্কারের পথে নিয়ে যায় 🌷',
   },
   {
-    en: 'Stay exactly as genuine and wonderful as you are today 💫',
-    bn: 'আজ তুমি যেমন খাঁটি আর চমৎকার, চিরদিন ঠিক তেমনই থেকো 💫',
+    en: 'Stay exactly as genuine and radiant as you are today 💫',
+    bn: 'আজ তুমি যেমন খাঁটি আর স্নিগ্ধ, চিরদিন ঠিক তেমনই থেকো 💫',
   },
   {
-    en: 'The best chapters of your life are opening right now 🌟',
-    bn: 'তোমার জীবনের সেরা অধ্যায়গুলো এখনই শুরু হচ্ছে 🌟',
+    en: 'Every fluttering petal here carries a gentle prayer for your joy 🌟',
+    bn: 'এখানে উড়ে চলা প্রতিটি পাপড়ি তোমার আনন্দের জন্য নীরব দোয়া বয়ে আনছে 🌟',
   },
   {
-    en: 'Sham-shine is forever grateful to celebrate your Sweet 16 with you 🎉',
+    en: 'Sham-shine is truly glad to celebrate your Sweet 16 with you 🎉',
     bn: 'তোমার ১৬তম জন্মদিন উদযাপন করতে পেরে শাম-শাইন ভীষণ আনন্দিত 🎉',
   },
 ];
@@ -469,88 +469,88 @@ export const BUTTERFLY_ENVELOPE_MESSAGES: { id: number; label: BilingualText; bo
     id: 1,
     label: { en: 'Precious Birthday Wish', bn: 'অমূল্য জন্মদিনের শুভেচ্ছা' },
     body: {
-      en: 'Happy Birthday, Mitali! On this special day, I just want to remind you how truly precious you are. May your life always be filled with endless happiness, pure smiles, and every dream your heart quietly wishes for. No matter where life takes us, I will always stay right beside you.',
-      bn: 'শুভ জন্মদিন, মিতালি! এই বিশেষ দিনে আমি শুধু তোমাকে মনে করিয়ে দিতে চাই তুমি আমার কাছে কতটা অমূল্য। তোমার জীবন যেন সবসময় অফুরন্ত সুখ, নির্মল হাসি আর তোমার হৃদয়ের চাওয়া প্রতিটি স্বপ্নে ভরে থাকে। জীবন আমাদের যেখানেই নিয়ে যাক, আমি সবসময় তোমার পাশেই থাকব।',
+      en: 'Happy Birthday, Mitaly! Today is a gentle reminder of how wonderfully rare your heart is. May your sixteenth year blossom with unhurried mornings, peaceful thoughts, and every honest wish you quietly carry.',
+      bn: 'শুভ জন্মদিন, মিতালি! আজকের দিনটি যেন মনে করিয়ে দেয় তোমার মনটি কতটা বিরল ও সুন্দর। তোমার ষোলোতম বছর ভরে উঠুক স্নিগ্ধ সকাল, প্রশান্ত ভাবনা আর মনের নীরব প্রতিটি সত্যি কামনায়।',
     },
   },
   {
     id: 2,
     label: { en: 'Favorite Memories', bn: 'প্রিয় সব স্মৃতি' },
     body: {
-      en: 'Every moment spent talking and laughing with you turns into one of my favorite memories. You have a rare way of making ordinary days feel bright and meaningful. Thank you for being such an amazing person in my life—I love you forever and never.',
-      bn: 'তোমার সাথে কথা বলে আর হেসে কাটানো প্রতিটি মুহূর্ত আমার সবচেয়ে প্রিয় স্মৃতিগুলোর একটি হয়ে যায়। সাধারণ দিনগুলোকেও উজ্জ্বল আর অর্থবহ করে তোলার এক দারুণ জাদু আছে তোমার মধ্যে। আমার জীবনে এমন অসাধারণ মানুষ হয়ে থাকার জন্য ধন্যবাদ—তোমার প্রতি ভালোবাসা ও মায়া চিরন্তন।',
+      en: 'Simple talks and spontaneous laughs with you stay tucked in memory like pressed petals inside a favorite book. Thank you for turning everyday conversations into moments I always look forward to.',
+      bn: 'তোমার সাথে সহজ গল্প আর হঠাৎ হেসে ওঠা মুহূর্তগুলো প্রিয় বইয়ের পাতায় রাখা ফুলের পাপড়ির মতো স্মৃতিতে থেকে যায়। সাধারণ আলাপগুলোকেও এত সুন্দর করে তোলার জন্য ধন্যবাদ।',
     },
   },
   {
     id: 3,
     label: { en: 'Closest Best Friend', bn: 'সবচেয়ে কাছের প্রিয় বন্ধু' },
     body: {
-      en: 'No distance or time can ever change what we have. You are not just someone special to me; you are my closest best friend and my safe place. May your closest best friend always stay with you, and may you both stay happy, smiling, and unstoppable together.',
-      bn: 'কোনো দূরত্ব বা সময় আমাদের এই বন্ধনকে কখনো বদলাতে পারবে না। তুমি আমার কাছে শুধু বিশেষ কেউ নও; তুমি আমার সবচেয়ে কাছের প্রিয় বন্ধু আর আমার নিরাপদ আশ্রয়। তোমার সবচেয়ে কাছের প্রিয় বন্ধু যেন সবসময় তোমার সাথে থাকে, আর তোমরা দুজন যেন একসাথে হাসিখুশি, সুখী এবং অপ্রতিরোধ্য থাকো।',
+      en: 'There is a rare peace in knowing someone sees your true self and stands beside you with patience and respect. You hold a deeply trusted place in my life—a loyal friendship built on sincerity that never fades.',
+      bn: 'এমন একজন মানুষ পাশে থাকা, যে তোমাকে মন থেকে বোঝে এবং শ্রদ্ধা ও ধৈর্যের সাথে সাথে থাকে—এ এক অসাধারণ প্রশান্তি। আমার জীবনে তোমার জায়গাটি গভীর ভরসার, যা আন্তরিকতা ও বিশ্বাসে অটুট থাকবে।',
     },
   },
   {
     id: 4,
     label: { en: 'Candlelight Blessing', bn: 'মোমবাতির আলোর আশীর্বাদ' },
     body: {
-      en: 'As you blow out the candles today, I wish for all your worries to fade away like smoke and for new blessings to find you every single day. Keep shining just the way you do, because the world feels much better with you in it.',
-      bn: 'আজ যখন তুমি মোমবাতিগুলো ফুঁ দিয়ে নেভাবে, আমার কামনা তোমার সব দুশ্চিন্তা যেন ধোঁয়ার মতো মিলিয়ে যায় আর প্রতিদিন নতুন নতুন আশীর্বাদ তোমাকে খুঁজে পায়। তুমি ঠিক যেমন আছ তেমনই উজ্জ্বল হয়ে থেকো, কারণ তুমি আছ বলেই পৃথিবীটা অনেক বেশি সুন্দর লাগে।',
+      en: 'As you blow out the candles today, may every hidden worry drift away effortlessly while fresh ease, bright confidence, and warm blessings gather around your next chapter.',
+      bn: 'আজ যখন মোমবাতিগুলো ফুঁ দিয়ে নেভাবে, তোমার সব দুশ্চিন্তা যেন বাতাসে মিলিয়ে যায় আর সামনের অধ্যায়ে সহজতা, আত্মবিশ্বাস ও সুন্দর সব আশীর্বাদ এসে জড়ো হয়।',
     },
   },
 ];
 
 export const LEVEL_5_BALLOONS: BilingualText[] = [
   {
-    en: 'No distance or time can change what we have 💕',
-    bn: 'কোনো দূরত্ব বা সময় আমাদের এই সুন্দর বন্ধনকে বদলাতে পারবে না 💕',
+    en: 'Floating high like pastel clouds—may your heart stay light and carefree 💕',
+    bn: 'রঙিন মেঘের মতোই তোমার মন যেন সবসময় হালকা আর নির্ভাবনা থাকে 💕',
   },
   {
-    en: 'Keep smiling ✨',
-    bn: 'সবসময় হাসিখুশি থেকো ✨',
+    en: 'May soft laughter greet you in the middle of ordinary afternoons ✨',
+    bn: 'সাধারণ কোনো বিকেলেও যেন মধুর হাসি এসে তোমার মন ভালো করে দেয় ✨',
   },
   {
-    en: 'Stay happy 💖',
-    bn: 'সুখে থেকো সবসময় 💖',
+    en: 'Every petal in this sky celebrates how gentle and thoughtful you are 🌸',
+    bn: 'আকাশের প্রতিটি ফুলের পাপড়ি তোমার কোমল ও মায়াবী মনের উৎসব করছে 🌸',
   },
   {
-    en: 'I love forever and never 💫',
-    bn: 'চিরকালের ভালোবাসা আর অটুট মায়া 💫',
+    en: 'You deserve kindness that feels effortless, warm, and completely genuine 💫',
+    bn: 'তুমি এমন আন্তরিকতার যোগ্য যা সহজ, উষ্ণ এবং একদম খাঁটি 💫',
   },
   {
-    en: 'Never stop dreaming 🌙',
-    bn: 'স্বপ্ন দেখা কখনো থামিও না 🌙',
+    en: 'Let every sunrise bring quiet confidence in the person you are becoming 🌙',
+    bn: 'প্রতিটি ভোর যেন তোমাকে নিজের সুন্দর ব্যক্তিত্বের ওপর শান্ত আত্মবিশ্বাস দেয় 🌙',
   },
   {
-    en: 'Believe in yourself ⭐',
-    bn: 'নিজের ওপর বিশ্বাস রেখো ⭐',
+    en: 'May patience and sweet ease guide every exam, goal, and dream ahead ⭐',
+    bn: 'সামনের প্রতিটি লক্ষ্য, পরীক্ষা ও স্বপ্নে ধৈর্য আর সহজ সাফল্য তোমার সঙ্গী হোক ⭐',
   },
   {
-    en: 'Your future is bright ✨',
-    bn: 'তোমার ভবিষ্যৎ ভীষণ উজ্জ্বল ✨',
+    en: 'Warm tea, golden sunsets, and calm evenings—may you enjoy them all ☕',
+    bn: 'উষ্ণ চা, সোনালি গোধূলি আর প্রশান্ত সন্ধ্যা—জীবনের প্রতিটি মিষ্টি রঙ উপভোগ করো ☕',
   },
   {
-    en: 'Keep growing 🌸',
-    bn: 'এগিয়ে যাও আর বিকশিত হও 🌸',
+    en: 'Wherever the breeze carries you at 16, may grace go right beside you 🌷',
+    bn: 'ষোলো বছরের বাতাস তোমাকে যেখানেই নিয়ে যাক, মাধুর্য যেন তোমার পাশে থাকে 🌷',
   },
   {
-    en: 'I will always stay with you 🤍',
-    bn: 'আমি সবসময় তোমার পাশে থাকব 🤍',
+    en: 'A faithful friend is always praying quietly for your peace and safety 🤍',
+    bn: 'একজন বিশ্বস্ত বন্ধু সবসময় নীরবে তোমার শান্তি ও নিরাপত্তার দোয়া করে যায় 🤍',
   },
   {
-    en: 'May your closest best friend always stay with you, and may you both stay happy together 💞',
-    bn: 'তোমার সবচেয়ে কাছের প্রিয় বন্ধু যেন সবসময় তোমার সাথে থাকে, আর তোমরা দুজন যেন একসাথে সুখে থাকো 💞',
+    en: 'May shared smiles and honest trust keep our bond warm through every season 💞',
+    bn: 'ভাগ করে নেওয়া হাসি আর খাঁটি বিশ্বাস প্রতিটি ঋতুতে আমাদের বন্ধনকে উষ্ণ রাখুক 💞',
   },
   {
-    en: 'Enjoy every moment 🎉',
-    bn: 'প্রতিটি মুহূর্ত মন ভরে উপভোগ করো 🎉',
+    en: 'Celebrate sixteen slowly—soak in every tiny joy of this milestone day 🎉',
+    bn: 'ষোলো বছরকে ধীরে ধীরে উপভোগ করো—এই বিশেষ দিনের প্রতিটি ছোট আনন্দ বুকে রেখো 🎉',
   },
   {
-    en: 'I like you for something special, and you are my so close friend ✨',
-    bn: 'আমি তোমাকে বিশেষ এক কারণে পছন্দ করি, আর তুমি আমার ভীষণ কাছের বন্ধু ✨',
+    en: 'Your calm voice and thoughtful spirit make talking to you pure comfort 🎀',
+    bn: 'তোমার শান্ত কণ্ঠ আর সুন্দর মন তোমার সাথে কথা বলাকে ভীষণ আরামদায়ক করে তোলে 🎀',
   },
   {
-    en: 'Having you close feels like my favorite feeling 🌷',
-    bn: 'তোমাকে কাছে পাওয়াটাই আমার সবচেয়ে প্রিয় অনুভূতি 🌷',
+    en: 'May Allah protect your smile and bless every road waiting ahead of you 🤲',
+    bn: 'আল্লাহ তোমার হাসিকে নিরাপদ রাখুন এবং সামনের প্রতিটি পথে বরকত দান করুন 🤲',
   },
 ];
 
@@ -561,8 +561,8 @@ export const LEVEL_6_STARS: { id: number; x: number; y: number; title: Bilingual
     y: 34,
     title: { en: 'Star of Dawn', bn: 'ভোরের তারা' },
     message: {
-      en: 'Every new sunrise of your 16th year holds fresh hope, gentle joy, and reasons to smile.',
-      bn: 'তোমার ১৬তম বছরের প্রতিটি নতুন সূর্যোদয় বয়ে আনুক নতুন আশা, প্রশান্তি আর হাসির কারণ।',
+      en: 'As the dawn star greets a quiet sky, may every morning of your 16th year wake you with gentle hope and grateful peace.',
+      bn: 'ভোরের তারা যেমন শান্ত আকাশকে স্বাগত জানায়, তোমার ১৬তম বছরের প্রতিটি সকালও যেন আশা ও প্রশান্তিতে শুরু হয়।',
     },
   },
   {
@@ -571,8 +571,8 @@ export const LEVEL_6_STARS: { id: number; x: number; y: number; title: Bilingual
     y: 20,
     title: { en: 'Star of Courage', bn: 'সাহসের তারা' },
     message: {
-      en: 'Never shrink your dreams—you have the heart and brilliance to achieve extraordinary things.',
-      bn: 'নিজের স্বপ্নকে কখনো ছোট কোরো না—অসাধারণ কিছু অর্জনের হৃদয় আর মেধা দুটোই তোমার আছে।',
+      en: 'Even on cloudy nights, stars never stop shining—trust your quiet strength whenever you chase a bold new dream.',
+      bn: 'মেঘলা রাতেও তারা আলো ছড়ানো থামায় না—বড় কোনো স্বপ্নের পথে হাঁটার সময় নিজের শান্ত শক্তির ওপর ভরসা রেখো।',
     },
   },
   {
@@ -581,8 +581,8 @@ export const LEVEL_6_STARS: { id: number; x: number; y: number; title: Bilingual
     y: 44,
     title: { en: 'Star of Closeness', bn: 'হৃদয়ের নৈকট্যের তারা' },
     message: {
-      en: 'Every little moment with you feels so real because you mean so much to me, Mitaly.',
-      bn: 'তোমার সাথে প্রতিটি ছোট্ট মুহূর্ত ভীষণ সত্যি লাগে, কারণ তুমি আমার কাছে অনেক বেশি মূল্যবান, মিতালি।',
+      en: 'Among millions of constellations, some souls feel unmistakably familiar—thank you for bringing warmth and honesty into my sky, Mitaly.',
+      bn: 'অসংখ্য তারার ভিড়েও কিছু মানুষ নিজের আকাশের সবচেয়ে আপন আলো হয়ে থাকে—আমার আকাশে সেই উষ্ণতা আনার জন্য ধন্যবাদ, মিতালি।',
     },
   },
   {
@@ -591,8 +591,8 @@ export const LEVEL_6_STARS: { id: number; x: number; y: number; title: Bilingual
     y: 24,
     title: { en: 'Star of Wonder', bn: 'বিস্ময়ের তারা' },
     message: {
-      en: 'May life surprise you with adventures that make your eyes sparkle with pure excitement.',
-      bn: 'জীবন যেন তোমায় এমন সব সুন্দর অভিজ্ঞতা উপহার দেয় যা তোমার চোখে আনন্দের ঝিলিক এনে দেবে।',
+      en: 'May unexpected discoveries, inspiring books, and joyful places keep your eyes bright with curiosity all year long.',
+      bn: 'অপ্রত্যাশিত সুন্দর অভিজ্ঞতা, প্রিয় বই আর নতুন সব জায়গা সারাবছর তোমার চোখে কৌতূহলের ঝিলিক ধরে রাখুক।',
     },
   },
   {
@@ -601,8 +601,8 @@ export const LEVEL_6_STARS: { id: number; x: number; y: number; title: Bilingual
     y: 52,
     title: { en: 'Star of Forever', bn: 'চিরন্তন শুভেচ্ছার তারা' },
     message: {
-      en: 'No matter where your path leads, Sham-shine will always wish for your happiness and peace.',
-      bn: 'পথ তোমাকে যেখানেই নিয়ে যাক, শাম-শাইন সবসময় তোমার সুখ ও শান্তি কামনা করবে।',
+      en: 'Under this midnight canopy, Sham-shine leaves one steady wish: may tranquility and sincere affection always stay beside you.',
+      bn: 'এই মধ্যরাতের আকাশের নিচে শাম-শাইনের একটাই স্থির প্রার্থনা—প্রশান্তি ও খাঁটি মমতা যেন সবসময় তোমার সাথে থাকে।',
     },
   },
 ];
@@ -629,10 +629,10 @@ export const LEVEL_7_TREASURE_WISHES: TreasureWish[] = [
   {
     id: 3,
     icon: '💖',
-    title: { en: 'Deeply Appreciated', bn: 'গভীর ভালোবাসা ও সম্মান' },
+    title: { en: 'Deeply Appreciated', bn: 'গভীর সম্মান ও মমতা' },
     message: {
-      en: 'I truly care for you from my heart, and having you close feels like my favorite feeling.',
-      bn: 'আমি মন থেকে তোমার ভীষণ খেয়াল রাখি, আর তোমাকে কাছে পাওয়াটাই আমার সবচেয়ে প্রিয় অনুভূতি।',
+      en: 'Your thoughtful words and warm presence make a bigger difference than you could ever guess.',
+      bn: 'তোমার সুন্দর কথা আর স্নিগ্ধ উপস্থিতি মানুষের মনে তুমি ভাবো তার চেয়েও বড় ছাপ ফেলে।',
     },
   },
   {
@@ -701,10 +701,10 @@ export const LEVEL_7_TREASURE_WISHES: TreasureWish[] = [
   {
     id: 11,
     icon: '🤍',
-    title: { en: 'Always by Your Side', bn: 'সবসময় তোমার পাশে' },
+    title: { en: 'Steady Support', bn: 'সবসময় পাশে থাকা' },
     message: {
-      en: 'No distance or time can change what we have—you always have someone cheering for you.',
-      bn: 'কোনো দূরত্ব বা সময় আমাদের বন্ধন বদলাতে পারবে না—তোমার পাশে সবসময় একজন শুভাকাঙ্ক্ষী আছে।',
+      en: 'Through busy weeks and quiet days alike, someone is faithfully cheering for your success.',
+      bn: 'ব্যস্ত কিংবা শান্ত সব দিনেই একজন শুভাকাঙ্ক্ষী নীরবে তোমার সাফল্য কামনা করে যাচ্ছে।',
     },
   },
   {
@@ -730,8 +730,8 @@ export const LEVEL_7_TREASURE_WISHES: TreasureWish[] = [
     icon: '💎',
     title: { en: 'Rare & Precious', bn: 'দুর্লভ ও অমূল্য' },
     message: {
-      en: 'I like you for something special, and you are my so close friend—truly one of a kind.',
-      bn: 'আমি তোমাকে বিশেষ এক কারণে পছন্দ করি, আর তুমি আমার ভীষণ কাছের বন্ধু—সত্যিই অনন্য।',
+      en: 'Like a jewel shaped by quiet grace, your genuine kindness stands out effortlessly.',
+      bn: 'শান্ত মাধুর্যে গড়া রত্নের মতোই তোমার খাঁটি দয়া ও ভদ্রতা আলাদাভাবে উজ্জ্বল হয়ে থাকে।',
     },
   },
   {
@@ -764,10 +764,10 @@ export const LEVEL_7_TREASURE_WISHES: TreasureWish[] = [
   {
     id: 18,
     icon: '🌺',
-    title: { en: 'Radiant Health', bn: 'উজ্জ্বল সুস্বাস্থ্য' },
+    title: { en: 'Vibrant Vitality', bn: 'সতেজ প্রাণশক্তি' },
     message: {
-      en: 'Wishing you vibrant health, restful sleep, and joyful energy every single week.',
-      bn: 'প্রতিটি সপ্তাহে তোমার জন্য কামনা করি চমৎকার স্বাস্থ্য, আরামের ঘুম আর প্রাণবন্ত শক্তি।',
+      en: 'Wishing you restful sleep, rosy cheeks, and fresh vitality every week of your sixteenth year.',
+      bn: 'তোমার ষোলোতম বছরের প্রতিটি সপ্তাহে কামনা করি শান্তির ঘুম আর সতেজ প্রাণচঞ্চলতা।',
     },
   },
   {
@@ -784,8 +784,8 @@ export const LEVEL_7_TREASURE_WISHES: TreasureWish[] = [
     icon: '🎈',
     title: { en: 'Lighthearted Spirit', bn: 'প্রাণখোলা আনন্দ' },
     message: {
-      en: 'Enjoy every moment—do not rush growing up when today itself is so precious.',
-      bn: 'প্রতিটি মুহূর্ত উপভোগ করো—আজকের এই সুন্দর দিনগুলোকে প্রাণভরে বাঁচো।',
+      en: 'Do not rush growing up when today itself holds so much sweetness waiting to be savored.',
+      bn: 'খুব তাড়াহুড়ো করে বড় হওয়ার চেয়ে আজকের এই সুন্দর দিনগুলোকে প্রাণভরে উপভোগ করো।',
     },
   },
   {
@@ -793,8 +793,8 @@ export const LEVEL_7_TREASURE_WISHES: TreasureWish[] = [
     icon: '💞',
     title: { en: 'True Companionship', bn: 'খাঁটি সঙ্গ' },
     message: {
-      en: 'May your closest best friend always stay with you, and may you both stay happy together.',
-      bn: 'তোমার সবচেয়ে কাছের প্রিয় বন্ধু যেন সবসময় তোমার সাথে থাকে, আর তোমরা দুজন যেন একসাথে সুখে থাকো।',
+      en: 'May honest companionship walk alongside you through quiet talks and shared milestones.',
+      bn: 'নীরব আলাপ আর জীবনের সুন্দর মাইলফলকগুলোতে খাঁটি বন্ধুত্ব সবসময় তোমার সঙ্গী হোক।',
     },
   },
   {
@@ -820,8 +820,8 @@ export const LEVEL_7_TREASURE_WISHES: TreasureWish[] = [
     icon: '🧁',
     title: { en: 'Little Delights', bn: 'ছোট ছোট সুখ' },
     message: {
-      en: 'Every little moment with you feels so real because you mean so much to me.',
-      bn: 'তোমার সাথে প্রতিটি ছোট্ট মুহূর্ত ভীষণ সত্যি লাগে, কারণ তুমি আমার কাছে অনেক গুরুত্বপূর্ণ।',
+      en: 'Warm pastries, rainy-day playlists, and sunlit pauses—may tiny delights sweeten every week.',
+      bn: 'মিষ্টি কেক, বৃষ্টির দিনের প্রিয় সুর আর রোদেলা বিরতি—ছোট্ট আনন্দগুলো প্রতিটি সপ্তাহ মধুর করুক।',
     },
   },
   {
@@ -886,24 +886,24 @@ export const LEVEL_9_LETTER = {
     bn: 'প্রিয় মিতালি,',
   },
   body: {
-    en: `Happy 16th Birthday! Today is such a bright and special milestone, and I wanted to create something truly magical that reflects even a fraction of how wonderful you are.
+    en: `Happy 16th Birthday! Standing at the threshold of sixteen is such a bright, once-in-a-lifetime milestone, and I wanted to craft a quiet, glowing keepsake that mirrors a small fraction of how remarkable you are.
 
-I like you for something special, and you are my so close friend. In a world that moves so fast, every little moment with you feels so real because you mean so much to me. Whether it is sharing simple conversations, laughing over little things, or just knowing you are around, I truly care for you from my heart, and having you close feels like my favorite feeling.
+There is an effortless sincerity in the way you speak, listen, and care—something so genuine that ordinary days naturally brighten whenever you are part of them. Whether we are trading small jokes, talking about everyday things, or simply sharing a peaceful silence, your presence carries a warmth I deeply treasure.
 
-As you step into Sweet 16, please never stop dreaming big and believing in your own light. You carry a warmth, kindness, and quiet strength that makes everyone lucky enough to know you feel valued. Keep smiling, keep growing, and remember that no distance or time can ever change the genuine bond we share.
+As this new chapter unfolds, please keep trusting your quiet courage and tender heart. You leave a trace of kindness everywhere you go, making people feel heard and appreciated without even trying. Keep growing at your own graceful pace, knowing you hold a truly irreplaceable place of affection and loyalty.
 
-I wish you sparkling health, fearless confidence, unforgettable adventures, success in everything you set your heart to, and a future glowing brighter than all the stars you collected tonight. Enjoy every single moment of your special day!`,
-    bn: `শুভ ১৬তম জন্মদিন! আজকের দিনটি ভীষণ উজ্জ্বল আর বিশেষ একটি মাইলফলক, আর তাই আমি তোমার জন্য এমন কিছু জাদুকরী তৈরি করতে চেয়েছি যা তোমার অসাধারণ ব্যক্তিত্বের কিছুটা হলেও প্রকাশ করতে পারে।
+May Allah wrap your sixteenth year in tranquil faith, vibrant health, proud achievements, and mornings full of barakah. Enjoy every glowing heartbeat of your Sweet 16!`,
+    bn: `শুভ ১৬তম জন্মদিন! ষোলো বছরে পা রাখার এই উজ্জ্বল ক্ষণটি জীবনের এক অনন্য মাইলফলক, আর তাই তোমার জন্য এমন একটি শান্ত, আলোকিত স্মৃতিচিহ্ন তৈরি করতে চেয়েছি যা তোমার সুন্দর ব্যক্তিত্বের কিছুটা হলেও তুলে ধরতে পারে।
 
-আমি তোমাকে বিশেষ এক কারণে ভীষণ পছন্দ করি, আর তুমি আমার অনেক কাছের বন্ধু। এই দ্রুতগতির পৃথিবীতে তোমার সাথে কাটানো প্রতিটি ছোট্ট মুহূর্ত ভীষণ সত্যি আর জীবন্ত লাগে, কারণ তুমি আমার কাছে অনেক বেশি মূল্যবান। সাধারণ কোনো গল্পই হোক, ছোট ছোট বিষয়ে হাসাহাসি হোক, কিংবা শুধু তোমার উপস্থিতিই হোক—আমি মন থেকে তোমার ভীষণ খেয়াল রাখি, আর তোমাকে কাছে পাওয়াটাই আমার সবচেয়ে প্রিয় অনুভূতি।
+তোমার কথা বলা, মন দিয়ে শোনা আর যত্ন নেওয়ার মাঝে এমন এক সহজ আন্তরিকতা আছে যা সাধারণ দিনগুলোকেও অনায়াসে আলোকিত করে তোলে। ছোট ছোট হাসি-ঠাট্টাই হোক, দৈনন্দিন গল্প হোক কিংবা নীরব প্রশান্তি—তোমার উপস্থিতি সবসময় হৃদয়ে গভীর মমতা ছড়িয়ে দেয়।
 
-ষোলো বছরে পা রাখার এই সুন্দর ক্ষণে, কখনো বড় স্বপ্ন দেখা আর নিজের আলোর ওপর বিশ্বাস রাখা থামিও না। তোমার ভেতরের উষ্ণতা, মায়া আর শান্ত শক্তি তোমার আশেপাশের সবাইকে মুগ্ধ করে। সবসময় হাসিখুশি থেকো, এগিয়ে যেও, আর মনে রেখো কোনো দূরত্ব বা সময় কখনো আমাদের এই খাঁটি বন্ধনকে বদলাতে পারবে না।
+এই নতুন অধ্যায় যত এগিয়ে যাবে, নিজের শান্ত সাহস আর কোমল মনের ওপর বিশ্বাস রেখো। তুমি অজান্তেই তোমার মায়া ও ভদ্রতা দিয়ে চারপাশের মানুষদের মন ছুঁয়ে যাও। নিজের সুন্দর ছন্দে এগিয়ে চলো—জেনো তোমার জন্য সবসময় অটুট স্নেহ ও বিশ্বস্ততা রয়েছে।
 
-তোমার জন্য কামনা করি চমৎকার সুস্বাস্থ্য, নির্ভীক আত্মবিশ্বাস, অবিস্মরণীয় সব অ্যাডভেঞ্চার, প্রতিটি লক্ষ্যে সাফল্য আর রাতের আকাশের তারার চেয়েও উজ্জ্বল এক ভবিষ্যৎ। তোমার বিশেষ দিনটির প্রতিটি মুহূর্ত প্রাণভরে উপভোগ করো!`,
+আল্লাহ তোমার ষোলোতম বছরটিকে প্রশান্ত ইমান, সুস্বাস্থ্য, গর্বের সাফল্য আর বরকতময় সকালে ভরিয়ে দিন। তোমার ১৬তম জন্মদিনের প্রতিটি সুন্দর মুহূর্ত প্রাণভরে উপভোগ করো!`,
   },
   signature: {
-    en: 'With all my care and warmest wishes,\nSham-shine',
-    bn: 'অফুরন্ত যত্ন ও আন্তরিক শুভেচ্ছাসহ,\nশাম-শাইন',
+    en: 'With sincere care and warmest du’as,\nSham-shine',
+    bn: 'অকৃত্রিম যত্ন ও আন্তরিক দোয়াসহ,\nশাম-শাইন',
   },
 };
 
@@ -917,8 +917,8 @@ export const LEVEL_10_FINALE = {
     bn: 'শুভ ১৬তম জন্মদিন উদযাপন · শাম-শাইনের ভালোবাসায় নির্মিত',
   },
   message: {
-    en: 'Happy 16th Birthday, Mitaly! May this dazzling year overflow with endless happiness, proud success, blooming good health, thrilling adventures, cherished memories, unshakeable confidence, and a radiant bright future. May your closest best friend always stay by your side, and remember—no distance or time can ever change how special you are.',
-    bn: 'শুভ ১৬তম জন্মদিন, মিতালি! তোমার এই ঝলমলে বছরটি ভরে উঠুক অফুরন্ত সুখ, গর্ব করার মতো সাফল্য, চমৎকার সুস্বাস্থ্য, রোমাঞ্চকর অ্যাডভেঞ্চার, মধুর স্মৃতি, অটুট আত্মবিশ্বাস আর এক উজ্জ্বল ভবিষ্যতে। তোমার সবচেয়ে কাছের প্রিয় বন্ধু যেন সবসময় তোমার পাশে থাকে, আর মনে রেখো—কোনো দূরত্ব বা সময় কখনো বদলাতে পারবে না তুমি কতটা বিশেষ।',
+    en: 'Cheers to sixteen radiant years, Mitaly! Every badge you unlocked, candle you lit, and star you gathered tonight celebrates the light you bring into the world. Scroll just below to open five dedicated keepsake letters crafted for your heart.',
+    bn: 'ষোলো বছরের এই ঝলমলে উদযাপনে অভিনন্দন, মিতালি! আজ রাতে খোলা প্রতিটি ব্যাজ, জ্বালানো মোমবাতি আর সংগ্রহ করা তারা তোমার জীবনের আলোরই প্রতিফলন। নিচেই অপেক্ষা করছে শুধু তোমার জন্য লেখা পাঁচটি বিশেষ সমাপনী চিঠি।',
   },
   launchFireworks: {
     en: 'Launch Fireworks',

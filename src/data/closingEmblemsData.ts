@@ -249,12 +249,12 @@ export const CLOSING_LETTER_EMBLEMS: ClosingLetterEmblem[] = [
       bn: 'উজ্জ্বল তারকাখচিত আকাশ ও সোনালি আলোর নতুন দিগন্ত',
     },
     salutation: {
-      en: 'Toward Your Brightest Horizons,',
-      bn: 'তোমার উজ্জ্বল ভবিষ্যতের পথে,',
+      en: 'Toward Tomorrow’s Radiant Skies,',
+      bn: 'তোমার উজ্জ্বল আগামীর পথে,',
     },
     paragraphs: {
       en: [
-        'Stepping into Sweet 16 is standing at the doorway of a wide, glowing sky full of possibilities. Every dream you hold quietly in your heart—even the ones you have not spoken aloud yet—deserves patience, courage, and the brightest chance to flourish.',
+        'Stepping into Sweet 16 is standing at the doorway of a wide, glowing sky full of possibilities. Every dream you hold quietly in your heart—even the ones you have not spoken aloud yet—deserves patience, courage, and the fairest chance to flourish.',
         'I pray that every step you take from today onward guides you smoothly toward meaningful success, wisdom, and grace. When challenges appear, may you meet them with calm confidence and discover how remarkably capable you truly are.',
         'May each passing year open better doors than the last, bring the right opportunities right on time, and carry you steadily closer to the peaceful, accomplished, and fulfilling life your heart hopes for.',
       ],
@@ -265,8 +265,8 @@ export const CLOSING_LETTER_EMBLEMS: ClosingLetterEmblem[] = [
       ],
     },
     closingBlessing: {
-      en: 'Dream fearlessly—your brightest chapters are only just beginning.',
-      bn: 'নির্ভয়ে বড় স্বপ্ন দেখো—তোমার জীবনের সেরা অধ্যায়গুলো এখনো শুরু হচ্ছে মাত্র।',
+      en: 'Step boldly forward—the finest milestones of your story are waiting ahead.',
+      bn: 'নির্ভয়ে এগিয়ে যাও—তোমার জীবনের সেরা অধ্যায়গুলো এখনো সামনের পথে অপেক্ষা করছে।',
     },
     signature: {
       en: 'Believing in your radiant tomorrow',
@@ -311,14 +311,14 @@ export const CLOSING_LETTER_EMBLEMS: ClosingLetterEmblem[] = [
     },
     paragraphs: {
       en: [
-        'Bringing everything together at the close of this little world built just for you: may your 16th birthday sparkle with pure joy, endless blessings, and the warm feeling of knowing how deeply appreciated you are. Today celebrates every bit of kindness, grace, and brightness you bring into the lives around you.',
+        'Bringing everything together at the close of this little world built just for you: may your 16th birthday sparkle with pure joy, endless blessings, and the warm feeling of knowing how deeply celebrated you are. Today honors every bit of kindness, grace, and brightness you bring into the lives around you.',
         'May this new year of your life collect unforgettable memories—gentle celebrations, genuine laughter that makes your eyes shine, little surprises that delight your heart, and peaceful nights knowing all is well.',
-        'Thank you for being so wonderfully you. Wishing you a magical Sweet 16 and a lifetime overflowing with pure happiness, answered prayers, and radiant moments that you will treasure forever.',
+        'Thank you for being so wonderfully you. Wishing you a magical Sweet 16 and a lifetime overflowing with lasting happiness, answered prayers, and radiant moments that you will treasure forever.',
       ],
       bn: [
         'শুধু তোমার জন্য সাজানো এই ছোট্ট জগতের শেষ প্রান্তে এসে সব শুভকামনাকে একসাথে জড়ো করে বলি—তোমার ১৬তম জন্মদিনটি ভরে উঠুক নির্মল আনন্দ, অগণিত বরকত আর ভালোবাসার উষ্ণতায়। আজকের দিনটি উদযাপন করছে সেই আলো আর কোমলতা, যা তুমি সবসময় সবার জীবনে ছড়িয়ে দাও।',
         'জীবনের এই নতুন বছরটি যেন সাজানো থাকে অবিস্মরণীয় সব স্মৃতিতে—মিষ্টি উদযাপন, চোখ-ঝলমল করা নির্ভেজাল হাসি, হৃদয় ছুঁয়ে যাওয়া ছোট্ট সব চমক আর নিশ্চিন্ত শান্তির রাতগুলোতে।',
-        'তুমি ঠিক যেমন আছো তেমন অসাধারণ হওয়ার জন্য অনেক ধন্যবাদ। তোমাকে জানাই জাদুকরী ১৬তম জন্মদিনের শুভেচ্ছা এবং দোয়া করি তোমার পুরো জীবন ভরে থাকুক অফুরন্ত সুখ, কবুল হওয়া দোয়া ও চিরস্মরণীয় আনন্দময় মুহূর্তে।',
+        'তুমি ঠিক যেমন আছো তেমন অসাধারণ হওয়ার জন্য অনেক ধন্যবাদ। তোমাকে জানাই জাদুকরী ১৬তম জন্মদিনের শুভেচ্ছা এবং দোয়া করি তোমার পুরো জীবন ভরে থাকুক চিরস্থায়ী সুখ, কবুল হওয়া দোয়া ও চিরস্মরণীয় আনন্দময় মুহূর্তে।',
       ],
     },
     closingBlessing: {
