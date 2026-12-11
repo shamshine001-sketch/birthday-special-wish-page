@@ -11,9 +11,11 @@ import {
 import {
   ACHIEVEMENT_BADGES,
   BISMILLAH_OPENING,
+  CHAPTER_DUAS,
   EASTER_EGGS,
   Lang,
   LEVEL_NAMES,
+  PERMANENT_HERO_PHOTO_URL,
   UI_TEXT,
 } from './data/birthdayContent';
 import { getLevelTheme } from './data/levelThemes';
@@ -75,7 +77,12 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoading(false), 1200);
+    // Pre-warm the permanent hero image into browser cache immediately
+    const preloadImg = new Image();
+    preloadImg.referrerPolicy = 'no-referrer';
+    preloadImg.src = PERMANENT_HERO_PHOTO_URL;
+
+    const timer = window.setTimeout(() => setIsLoading(false), 650);
     return () => clearTimeout(timer);
   }, []);
 
@@ -255,29 +262,50 @@ export default function App() {
   return (
     <div
       className="relative min-h-screen overflow-x-hidden text-[#fdf8f2] transition-all duration-700"
-      style={{ background: activeTheme.bgGradient }}
+      style={
+        {
+          background: activeTheme.bgGradient,
+          '--panel-bg': activeTheme.panelBg,
+          '--panel-border': activeTheme.panelBorder,
+          '--card-bg': activeTheme.cardBg,
+          '--card-border': activeTheme.cardBorder,
+          '--panel-glow': activeTheme.panelGlow,
+        } as React.CSSProperties
+      }
     >
       <FloatingDecorations
         intensity={currentLevel === 1 || currentLevel === 10 ? 'festive' : 'calm'}
         theme={activeTheme}
         moodVibe={activeMoodVibe}
       />
-      <EffectsCanvas ref={effectsRef} />
+      <EffectsCanvas ref={effectsRef} palette={activeTheme.particleColors} />
 
-      {/* Compact Sticky Header & Progress Bar */}
+      {/* Sleek Fixed Top-Right Islamic Nasheed Playlist Controller */}
+      <NasheedPlayerBar
+        lang={lang}
+        isPlaying={musicOn}
+        trackIndex={trackIndex}
+        onTogglePlay={() => setMusicOn((prev) => !prev)}
+        onPrevTrack={() =>
+          setTrackIndex((prev) => (prev - 1 + NASHEED_PLAYLIST.length) % NASHEED_PLAYLIST.length)
+        }
+        onNextTrack={() => setTrackIndex((prev) => (prev + 1) % NASHEED_PLAYLIST.length)}
+      />
+
+      {/* Compact Sticky Header & Progress Bar (Cleared for Top-Right Music Dock) */}
       <header
         className="sticky top-0 z-30 border-b border-amber-200/15 backdrop-blur-xl transition-colors duration-700"
         style={{ backgroundColor: activeTheme.headerBg }}
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-4 py-2.5 pr-[150px] sm:px-6 sm:pr-[158px] md:pr-[292px]">
           {/* Left: Back Button + Brand */}
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             {currentLevel > 1 && (
               <button
                 type="button"
                 onClick={handleBack}
                 aria-label={UI_TEXT.back[lang]}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 text-xs font-medium text-amber-100 transition-colors hover:bg-white/15 whitespace-nowrap shrink-0"
+                className="inline-flex h-8 items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-2.5 text-xs font-medium text-amber-100 transition-colors hover:bg-white/15 whitespace-nowrap shrink-0 sm:h-9 sm:px-3"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{UI_TEXT.back[lang]}</span>
@@ -286,14 +314,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => goToLevel(1)}
-              className="truncate font-display text-base font-semibold text-amber-100 transition-colors hover:text-amber-300 sm:text-lg"
+              className="truncate font-display text-sm font-semibold text-amber-100 transition-colors hover:text-amber-300 sm:text-base md:text-lg"
             >
               🌙 {UI_TEXT.brandTitle[lang]}
             </button>
           </div>
 
-          {/* Right: Language, Badges, Discreet Admin/Edit, SFX */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Utility Controls on Desktop/Tablet (inline, cleared from top-right player) */}
+          <div className="hidden items-center gap-1.5 sm:flex shrink-0">
             <button
               type="button"
               onClick={() => setLang((prev) => (prev === 'en' ? 'bn' : 'en'))}
@@ -329,15 +357,49 @@ export default function App() {
           </div>
         </div>
 
-        {/* Smooth Level Progress Strip */}
+        {/* Smooth Level Progress Strip (+ compact mobile utility buttons on <640px) */}
         <div className="mx-auto max-w-6xl px-4 pb-2 sm:px-6">
-          <div className="mb-1.5 flex items-center justify-between text-[11px] text-amber-100/75">
+          <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px] text-amber-100/75">
             <span className="truncate">
               {UI_TEXT.levelLabel[lang]} {currentLevel} {UI_TEXT.of[lang]} 10 ·{' '}
               <strong className="font-medium text-amber-200">
                 {LEVEL_NAMES[currentLevel - 1][lang]}
               </strong>
             </span>
+
+            {/* Mobile-only compact utility controls */}
+            <div className="flex items-center gap-1.5 sm:hidden shrink-0">
+              <button
+                type="button"
+                onClick={() => setLang((prev) => (prev === 'en' ? 'bn' : 'en'))}
+                className="inline-flex h-7 items-center gap-1 rounded-lg border border-amber-300/30 bg-amber-300/10 px-2 text-[11px] font-semibold text-amber-100 whitespace-nowrap"
+              >
+                <Globe className="h-3 w-3 text-amber-300" />
+                <span>{lang === 'en' ? 'বাংলা' : 'EN'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowBadgesModal(true)}
+                aria-label={UI_TEXT.badges[lang]}
+                className="inline-flex h-7 items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-2 text-[11px] font-medium text-amber-100 tabular-nums whitespace-nowrap"
+              >
+                <Award className="h-3 w-3 text-amber-300" />
+                <span>{unlockedBadges.length}/10</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSfxOn((prev) => !prev)}
+                aria-label={sfxOn ? UI_TEXT.sfxOn[lang] : UI_TEXT.sfxOff[lang]}
+                className={`inline-flex h-7 w-7 items-center justify-center rounded-lg border ${
+                  sfxOn
+                    ? 'border-amber-300/40 bg-amber-400/15 text-amber-100'
+                    : 'border-white/15 bg-white/5 text-amber-100/55'
+                }`}
+              >
+                {sfxOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+              </button>
+            </div>
+
             <div className="hidden items-center gap-1 sm:flex">
               {LEVEL_NAMES.map((_, i) => {
                 const lvl = i + 1;
@@ -371,7 +433,7 @@ export default function App() {
       </header>
 
       {/* Main Adventure Stage */}
-      <main className="relative z-10 pb-24 pt-3">
+      <main className="relative z-10 pb-12 pt-3">
         <div key={currentLevel} className="animate-page-enter">
         {currentLevel === 1 && (
           <Level1Welcome
@@ -538,22 +600,19 @@ export default function App() {
           />
         )}
         </div>
+
+        {/* Gentle Chapter Islamic Du'a & Blessing Strip */}
+        {CHAPTER_DUAS[currentLevel] && (
+          <div className="mx-auto mt-5 max-w-3xl px-4 text-center sm:px-6">
+            <p className="border-t border-white/10 pt-4 text-xs leading-relaxed text-amber-100/75 sm:text-sm">
+              {CHAPTER_DUAS[currentLevel][lang]}
+            </p>
+          </div>
+        )}
       </main>
 
-      {/* Cute Floating Islamic Nasheed Playlist Bar */}
-      <NasheedPlayerBar
-        lang={lang}
-        isPlaying={musicOn}
-        trackIndex={trackIndex}
-        onTogglePlay={() => setMusicOn((prev) => !prev)}
-        onPrevTrack={() =>
-          setTrackIndex((prev) => (prev - 1 + NASHEED_PLAYLIST.length) % NASHEED_PLAYLIST.length)
-        }
-        onNextTrack={() => setTrackIndex((prev) => (prev + 1) % NASHEED_PLAYLIST.length)}
-      />
-
       {/* Quiet Footer */}
-      <footer className="relative z-10 border-t border-white/10 pb-20 pt-5 text-center text-xs text-amber-100/60 sm:pb-8">
+      <footer className="relative z-10 border-t border-white/10 py-6 text-center text-xs text-amber-100/60">
         {UI_TEXT.createdWithLove[lang]}
       </footer>
 
@@ -561,7 +620,7 @@ export default function App() {
       {toastText && (
         <div
           role="status"
-          className="fixed bottom-20 right-5 z-50 rounded-2xl border border-amber-300/45 bg-[#0f1f30]/95 px-4 py-3 text-sm font-medium text-amber-100 shadow-2xl backdrop-blur-md sm:bottom-5"
+          className="fixed bottom-5 right-5 z-50 rounded-2xl border border-amber-300/45 bg-[#0f1f30]/95 px-4 py-3 text-sm font-medium text-amber-100 shadow-2xl backdrop-blur-md"
         >
           {toastText}
         </div>

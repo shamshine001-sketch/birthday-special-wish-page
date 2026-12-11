@@ -254,8 +254,8 @@ export const BISMILLAH_OPENING = {
     bn: 'পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি',
   },
   blessing: {
-    en: 'May Allah fill your 16th year with serenity, barakah, and gentle light, Mitaly.',
-    bn: 'আল্লাহ তোমার ১৬তম বছরকে প্রশান্তি, বরকত ও স্নিগ্ধ আলোয় ভরিয়ে দিন, মিতালি।',
+    en: 'May Allah wrap your sixteenth year in divine guidance, tranquil peace (sakinah), gentle protection, and abundant barakah, Mitaly.',
+    bn: 'আল্লাহ তোমার ১৬তম বছরকে সঠিক হেদায়েত, হৃদয়ের প্রশান্তি (সাকিনাহ), নিরাপদ হেফাজত ও অফুরন্ত বরকতে ভরিয়ে দিন, মিতালি।',
   },
 };
 
@@ -927,5 +927,75 @@ export const LEVEL_10_FINALE = {
   replay: {
     en: 'Replay Adventure',
     bn: 'আবার শুরু থেকে দেখো',
+  },
+};
+
+export const CHAPTER_DUAS: Record<number, BilingualText> = {
+  1: {
+    en: 'Du’a: Allahumma barik laha — May Allah place barakah in your time, your smile, and your steps.',
+    bn: 'দোয়া: আল্লাহুম্মা বারিক লাহা — আল্লাহ তোমার সময়, হাসি ও প্রতিটি পদক্ষেপে বরকত দান করুন।',
+  },
+  2: {
+    en: 'Du’a: Rabbi yassir wa la tu’assir — May Allah make every doorway ahead effortless and filled with goodness.',
+    bn: 'দোয়া: রাব্বি ইয়াসসির ওয়া লা তুয়াসসির — আল্লাহ সামনের প্রতিটি দুয়ার তোমার জন্য সহজ ও কল্যাণময় করুন।',
+  },
+  3: {
+    en: 'Du’a: May every blessing Allah sends you bring contentment to your heart and light to your home.',
+    bn: 'দোয়া: আল্লাহর দেওয়া প্রতিটি নেয়ামত যেন তোমার মনে তৃপ্তি আর ঘরে আলো নিয়ে আসে।',
+  },
+  4: {
+    en: 'Du’a: Ya Salam — May the Source of Peace keep your spirit serene and shielded from unseen harm.',
+    bn: 'দোয়া: ইয়া সালাম — পরম শান্তিময় আল্লাহ তোমার মনকে প্রশান্ত রাখুন ও সব অদৃশ্য ক্ষতি থেকে রক্ষা করুন।',
+  },
+  5: {
+    en: 'Du’a: May Allah surround your laughter with sincere, righteous companionship wherever you go.',
+    bn: 'দোয়া: তুমি যেখানেই থাকো, আল্লাহ তোমার পাশে সৎ ও আন্তরিক মানুষের সঙ্গ মিলিয়ে দিন।',
+  },
+  6: {
+    en: 'Du’a: Rabbana atina fid-dunya hasanah — May your nights hold calm and your days hold clear guidance.',
+    bn: 'দোয়া: রাব্বানা আতিনা ফিদ্-দুনিয়া হাসানাহ — তোমার রাতগুলো হোক প্রশান্তির এবং দিনগুলো সঠিক পথের দিশায় উজ্জ্বল।',
+  },
+  7: {
+    en: 'Du’a: Alhamdulillah — May gratitude turn every small blessing in your sixteenth year into lasting abundance.',
+    bn: 'দোয়া: আলহামদুলিল্লাহ — কৃতজ্ঞতা যেন তোমার ষোলোতম বছরের প্রতিটি ছোট অনুগ্রহকে অফুরন্ত বরকতে পরিণত করে।',
+  },
+  8: {
+    en: 'Du’a: Allahumma atil umraha fi ta’atik — May Allah grant you long, healthy years filled with grace and joy.',
+    bn: 'দোয়া: আল্লাহ তোমার জীবনকে সুস্থতা, মাধুর্য ও কল্যাণময় দীর্ঘায়ু দান করুন।',
+  },
+  9: {
+    en: 'Du’a: Allahumma ihdina siratal mustaqim — May divine light guide every quiet decision your heart makes.',
+    bn: 'দোয়া: আল্লাহুম্মা ইহদিনা সিরাতাল মুস্তাকিম — তোমার মনের প্রতিটি নীরব সিদ্ধান্তে আল্লাহর নূর পথ দেখাক।',
+  },
+  10: {
+    en: 'Du’a: Fi amanillah — Placed gently under Allah’s loving protection, peace, and mercy always.',
+    bn: 'দোয়া: ফি আমানিল্লাহ — সর্বদা আল্লাহর পরম হেফাজত, শান্তি ও রহমতের ছায়ায় নিরাপদ থেকো।',
+  },
+};
+
+export const FINAL_SECRET_MESSAGE = {
+  kicker: {
+    en: 'Final Secret Feeling · Kept Silently Inside',
+    bn: 'শেষ গোপন অনুভূতি · নীরবে হৃদয়ে রাখা',
+  },
+  title: {
+    en: 'One Quiet Feeling for Mitali',
+    bn: 'মিতালির জন্য আমার নীরব অনুভূতি',
+  },
+  paragraphs: {
+    en: [
+      'You are someone truly special in my life—yet exactly how special you are is something I could never fully put into words for you. Wherever you go and however you live, there are always heartfelt prayers and warm wishes for you. Go far in life, and quietly build your own place in this world.',
+      'All I softly feel inside is this: may the beautiful relationships already woven around your life—and any new companionship or friendship ahead—always be ones that truly suit you and allow everyone together to be well and happy. This is not any condition or demand placed upon you; it is only a quiet feeling resting in my heart.',
+      'Perhaps distance too will stay just as time leaves it—perhaps there will be no conversations or meetings ahead, and distance may simply remain distance. Beyond this, there is nothing more; these are only my secret feelings. Everything spoken or left unspoken remains locked forever inside my heart.',
+    ],
+    bn: [
+      'তুমি আমার জীবনের এমন একজন স্পেশাল মানুষ, কিন্তু ঠিক কতটা স্পেশাল—সেটা কখনোই তোমাকে পুরোপুরি বলে বোঝাতে পারিনি। যেখানেই যাও, যেভাবেই থাকো—তোমার জন্য সবসময় অনেক দোয়া আর শুভকামনা। অনেক দূর এগিয়ে যাও জীবনে, নিজের জায়গাটা নিজেই তৈরি করে নাও।',
+      'শুধু এইটুকুই অনুভব করি—তোমার সাথে জড়িয়ে থাকা সুন্দর সম্পর্কগুলো, আর নতুন কোনো সম্পর্ক বা বন্ধুত্বের ক্ষেত্রেও যেন এমন কিছু হয় যা তোমার সাথে মানায় এবং যেখানে সবাই মিলে ভালো ও খুশি থাকা যায়—এটা কোনো কথা বা শর্ত না, শুধুই মনের ভেতরের একটা নীরব অনুভূতি।',
+      'দূরত্বের বিষয়টাও হয়তো সময়ের সাথে এমনই থেকে যাবে—হয়তো আর পরবর্তীতে কোনো কথা হবে না বা দেখা হবে না, দূরত্বটা দূরত্বের মতোই বজায় থাক। এর বাইরে আর তেমন কিছু না; এগুলো শুধুই আমার গোপন অনুভূতি। যা বলেছি বা বলিনি—সবই আমার হৃদয়ের ভেতর চিরতরে লক করা থাকলো।',
+    ],
+  },
+  closingSeal: {
+    en: 'Locked forever inside the heart · Fi Amanillah',
+    bn: 'হৃদয়ের ভেতর চিরতরে লক করা থাকলো · ফি আমানিল্লাহ',
   },
 };

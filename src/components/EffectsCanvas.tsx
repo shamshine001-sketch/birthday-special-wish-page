@@ -35,10 +35,26 @@ const PALETTE = [
 
 const PETAL_PALETTE = ['#fb7185', '#f472b6', '#fda4af', '#fef3c7', '#f9a8d4'];
 
-export const EffectsCanvas = forwardRef<EffectsCanvasHandle>((_, ref) => {
+interface EffectsCanvasProps {
+  palette?: string[];
+}
+
+export const EffectsCanvas = forwardRef<EffectsCanvasHandle, EffectsCanvasProps>(
+  ({ palette }, ref) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const particlesRef = useRef<Particle[]>([]);
   const timersRef = useRef<number[]>([]);
+  const paletteRef = useRef<string[]>(palette && palette.length > 0 ? palette : PALETTE);
+
+  useEffect(() => {
+    const active = palette && palette.length > 0 ? palette : PALETTE;
+    paletteRef.current = active;
+    particlesRef.current.forEach((p, idx) => {
+      if (p.kind === 'ambient') {
+        p.color = active[idx % active.length];
+      }
+    });
+  }, [palette]);
 
   const spawnConfetti = (cx?: number, cy?: number, count = 48) => {
     const w = window.innerWidth;

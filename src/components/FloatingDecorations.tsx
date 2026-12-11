@@ -93,12 +93,63 @@ export const FloatingDecorations: React.FC<FloatingDecorationsProps> = ({
     { top: '42%', right: '4%', size: 14, delay: '0.9s' },
   ];
 
-  const patternId = `islamic-star-lattice-${theme.level}`;
+  const patternId = `islamic-lattice-${theme.level}-${theme.patternVariant}`;
   const activeAuroraB = moodVibe ? moodVibe.auraTint : theme.auroraB;
+
+  const renderPatternGeometry = () => {
+    switch (theme.patternVariant) {
+      case 'arch':
+        return (
+          <g stroke={theme.latticeStroke} strokeWidth="0.85" fill="none">
+            <path d="M0 96 C0 48, 48 48, 48 0 C48 48, 96 48, 96 96" />
+            <path d="M16 96 C16 62, 48 62, 48 28 C48 62, 80 62, 80 96" />
+            <circle cx="48" cy="54" r="6" />
+          </g>
+        );
+      case 'rosette':
+        return (
+          <g stroke={theme.latticeStroke} strokeWidth="0.85" fill="none">
+            <circle cx="48" cy="48" r="24" />
+            <circle cx="48" cy="24" r="14" />
+            <circle cx="48" cy="72" r="14" />
+            <circle cx="24" cy="48" r="14" />
+            <circle cx="72" cy="48" r="14" />
+            <circle cx="48" cy="48" r="7" />
+          </g>
+        );
+      case 'botanical':
+        return (
+          <g stroke={theme.latticeStroke} strokeWidth="0.85" fill="none">
+            <path d="M48 0 C64 24, 64 72, 48 96 C32 72, 32 24, 48 0 Z" />
+            <path d="M0 48 C24 32, 72 32, 96 48 C72 64, 24 64, 0 48 Z" />
+            <circle cx="48" cy="48" r="5" />
+          </g>
+        );
+      case 'celestial':
+        return (
+          <g stroke={theme.latticeStroke} strokeWidth="0.8" fill="none">
+            <path d="M48 14 L54 42 L82 48 L54 54 L48 82 L42 54 L14 48 L42 42 Z" />
+            <circle cx="48" cy="48" r="34" strokeDasharray="3 5" />
+            <circle cx="14" cy="14" r="2" />
+            <circle cx="82" cy="82" r="2" />
+          </g>
+        );
+      case 'octagram':
+      default:
+        return (
+          <g stroke={theme.latticeStroke} strokeWidth="0.9" fill="none">
+            <rect x="24" y="24" width="48" height="48" />
+            <rect x="24" y="24" width="48" height="48" transform="rotate(45 48 48)" />
+            <circle cx="48" cy="48" r="10" />
+            <path d="M0 48 L24 48 M72 48 L96 48 M48 0 L48 24 M48 72 L48 96" />
+          </g>
+        );
+    }
+  };
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* Subtle Islamic Geometric 8-Point Star Pattern tinted per level */}
+      {/* Subtle Per-Chapter Geometric / Celestial Lattice */}
       <svg
         className="absolute inset-0 h-full w-full transition-opacity duration-700"
         style={{ opacity: theme.latticeOpacity }}
@@ -106,16 +157,20 @@ export const FloatingDecorations: React.FC<FloatingDecorationsProps> = ({
       >
         <defs>
           <pattern id={patternId} width="96" height="96" patternUnits="userSpaceOnUse">
-            <g stroke={theme.latticeStroke} strokeWidth="0.9" fill="none">
-              <rect x="24" y="24" width="48" height="48" />
-              <rect x="24" y="24" width="48" height="48" transform="rotate(45 48 48)" />
-              <circle cx="48" cy="48" r="10" />
-              <path d="M0 48 L24 48 M72 48 L96 48 M48 0 L48 24 M48 72 L48 96" />
-            </g>
+            {renderPatternGeometry()}
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill={`url(#${patternId})`} />
       </svg>
+
+      {/* Soft Edge Depth Vignette */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 35%, transparent 45%, rgba(2, 6, 14, 0.45) 100%)',
+        }}
+      />
 
       {/* Dynamic Per-Level Aurora Orbs + Mood Atmosphere Adaptation */}
       <div
@@ -140,12 +195,12 @@ export const FloatingDecorations: React.FC<FloatingDecorationsProps> = ({
       {/* Hanging Warm Islamic Lanterns (Fanoos) */}
       {theme.showLanterns && (
         <>
-          <div className="animate-lantern absolute top-12 left-4 hidden opacity-70 md:block">
+          <div className="animate-lantern absolute top-14 left-4 hidden opacity-70 md:block">
             <div className="absolute top-12 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full bg-amber-300/20 blur-2xl" />
             <LanternSvg className="relative h-28 w-14" />
           </div>
           <div
-            className="animate-lantern absolute top-12 right-5 hidden opacity-75 md:block"
+            className="animate-lantern absolute top-14 right-5 hidden opacity-75 md:block"
             style={{ animationDelay: '1.8s' }}
           >
             <div className="absolute top-12 left-1/2 h-28 w-28 -translate-x-1/2 rounded-full bg-amber-300/20 blur-2xl" />
@@ -156,7 +211,7 @@ export const FloatingDecorations: React.FC<FloatingDecorationsProps> = ({
 
       {/* Delicate Crescent Moon */}
       {theme.showMoon && (
-        <div className="animate-float-slow absolute top-20 right-24 hidden opacity-65 lg:block">
+        <div className="animate-float-slow absolute top-24 right-24 hidden opacity-65 lg:block">
           <CrescentMoonSvg className="h-14 w-14 drop-shadow-[0_0_18px_rgba(253,230,138,0.45)]" />
         </div>
       )}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, Crown, Moon, Sparkles, X } from 'lucide-react';
 import {
   BISMILLAH_OPENING,
@@ -39,6 +39,16 @@ export const Level1Welcome: React.FC<Level1WelcomeProps> = ({
   const [crownTaps, setCrownTaps] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [needChoiceHint, setNeedChoiceHint] = useState(false);
+  const [heroLoaded, setHeroLoaded] = useState(false);
+  const [heroError, setHeroError] = useState(false);
+  const heroImgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    const img = heroImgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setHeroLoaded(true);
+    }
+  }, []);
 
   const handleCrownTap = () => {
     const next = crownTaps + 1;
@@ -244,16 +254,31 @@ export const Level1Welcome: React.FC<Level1WelcomeProps> = ({
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label={lang === 'en' ? 'View Mitaly portrait' : 'মিতালির ছবি দেখো'}
-                className="group relative h-full w-full overflow-hidden rounded-[1.5rem] bg-black/20"
+                className="group relative h-full w-full overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#12263a] via-[#1c354c] to-[#261a36]"
               >
-                <img
-                  src={PERMANENT_HERO_PHOTO_URL}
-                  alt={lang === 'en' ? 'Mitaly portrait' : 'মিতালির ছবি'}
-                  referrerPolicy="no-referrer"
-                  loading="eager"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+                {!heroError ? (
+                  <img
+                    ref={heroImgRef}
+                    src={PERMANENT_HERO_PHOTO_URL}
+                    alt={lang === 'en' ? 'Mitaly portrait' : 'মিতালির ছবি'}
+                    referrerPolicy="no-referrer"
+                    loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
+                    onLoad={() => setHeroLoaded(true)}
+                    onError={() => setHeroError(true)}
+                    className={`h-full w-full object-cover transition-all duration-300 ease-out group-hover:scale-105 ${
+                      heroLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.01]'
+                    }`}
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center">
+                    <Crown className="h-9 w-9 text-amber-200/90" />
+                    <span className="font-display text-sm font-semibold text-amber-100">
+                      {lang === 'en' ? 'Mitaly · Sweet 16' : 'মিতালি · ১৬তম জন্মদিন'}
+                    </span>
+                  </div>
+                )}
               </button>
               <div className="pointer-events-none absolute -top-1 -right-1 text-xl">🌙</div>
               <div className="pointer-events-none absolute -bottom-1 -left-1 text-xl">✨</div>

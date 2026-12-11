@@ -18,6 +18,7 @@ import {
 } from '../../data/personalJourneyData';
 import { soundEngine } from '../../utils/soundEngine';
 import { ClosingLetterEmblems } from '../ClosingLetterEmblems';
+import { FinalSecretNote } from '../FinalSecretNote';
 import { ButterflySvg } from '../FloatingDecorations';
 
 interface Level10FinaleProps {
@@ -385,6 +386,9 @@ export const Level10Finale: React.FC<Level10FinaleProps> = ({
 
       {/* 5 Themed Closing Letter Emblems with Static Top Photos */}
       <ClosingLetterEmblems lang={lang} />
+
+      {/* Quiet Final Secret Feeling for Mitali */}
+      <FinalSecretNote lang={lang} />
     </section>
   );
 };
