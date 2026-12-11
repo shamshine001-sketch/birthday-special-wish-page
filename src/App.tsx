@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   Award,
   Globe,
+  HelpCircle,
   Sparkles,
   Volume2,
   VolumeX,
@@ -36,6 +37,7 @@ import {
 } from './utils/customConfigStore';
 import { EffectsCanvas, EffectsCanvasHandle } from './components/EffectsCanvas';
 import { FloatingDecorations } from './components/FloatingDecorations';
+import { InteractiveTour } from './components/InteractiveTour';
 import { NasheedPlayerBar } from './components/NasheedPlayerBar';
 import { Level1Welcome } from './components/levels/Level1Welcome';
 import { Level2Door } from './components/levels/Level2Door';
@@ -65,6 +67,8 @@ export default function App() {
   const [showBadgesModal, setShowBadgesModal] = useState(false);
   const [activeEasterEggId, setActiveEasterEggId] = useState<string | null>(null);
   const [toastText, setToastText] = useState<string | null>(null);
+  const [showTour, setShowTour] = useState(false);
+  const [tourStep, setTourStep] = useState(0);
 
   const [journeyAnswers, setJourneyAnswers] = useState<JourneyAnswers>(() => ({
     ...INITIAL_JOURNEY_ANSWERS,
@@ -84,6 +88,33 @@ export default function App() {
 
     const timer = window.setTimeout(() => setIsLoading(false), 650);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (isLoading) return;
+    try {
+      const seen = window.localStorage.getItem('mitaly_tour_seen_v1');
+      if (!seen) {
+        const t = window.setTimeout(() => setShowTour(true), 550);
+        return () => clearTimeout(t);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [isLoading]);
+
+  const handleCloseTour = useCallback(() => {
+    setShowTour(false);
+    try {
+      window.localStorage.setItem('mitaly_tour_seen_v1', '1');
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const handleOpenTour = useCallback(() => {
+    setTourStep(0);
+    setShowTour(true);
   }, []);
 
   useEffect(() => {
@@ -164,12 +195,15 @@ export default function App() {
   const goToLevel = useCallback(
     (target: number) => {
       const clamped = Math.max(1, Math.min(10, target));
+      if (clamped > currentLevel) {
+        effectsRef.current?.launchSkyAccent();
+      }
       setCurrentLevel(clamped);
       setHighestLevel((prev) => Math.max(prev, clamped));
       if (clamped >= 2) triggerSilentLocationCheck();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [triggerSilentLocationCheck]
+    [currentLevel, triggerSilentLocationCheck]
   );
 
   const handleBack = useCallback(() => {
@@ -354,6 +388,20 @@ export default function App() {
             >
               {sfxOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
             </button>
+
+            <button
+              type="button"
+              onClick={handleOpenTour}
+              aria-label={lang === 'en' ? 'Open step-by-step guide' : 'ধাপে ধাপে গাইড দেখুন'}
+              title={lang === 'en' ? 'Step-by-step guide' : 'ব্যবহারের গাইড'}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors shrink-0 ${
+                showTour
+                  ? 'border-amber-300/50 bg-amber-400/20 text-amber-100'
+                  : 'border-white/15 bg-white/5 text-amber-100/85 hover:bg-white/15'
+              }`}
+            >
+              <HelpCircle className="h-4 w-4" />
+            </button>
           </div>
         </div>
 
@@ -397,6 +445,18 @@ export default function App() {
                 }`}
               >
                 {sfxOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenTour}
+                aria-label={lang === 'en' ? 'Open step-by-step guide' : 'ধাপে ধাপে গাইড দেখুন'}
+                className={`inline-flex h-7 w-7 items-center justify-center rounded-lg border ${
+                  showTour
+                    ? 'border-amber-300/50 bg-amber-400/20 text-amber-100'
+                    : 'border-white/15 bg-white/5 text-amber-100/85'
+                }`}
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
               </button>
             </div>
 
@@ -615,6 +675,16 @@ export default function App() {
       <footer className="relative z-10 border-t border-white/10 py-6 text-center text-xs text-amber-100/60">
         {UI_TEXT.createdWithLove[lang]}
       </footer>
+
+      {/* Non-Intrusive Step-by-Step Interactive Guide */}
+      <InteractiveTour
+        isOpen={showTour}
+        stepIndex={tourStep}
+        currentLevel={currentLevel}
+        lang={lang}
+        onStepChange={setTourStep}
+        onClose={handleCloseTour}
+      />
 
       {/* Achievement Toast */}
       {toastText && (

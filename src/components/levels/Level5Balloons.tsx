@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Flower2, Heart, X } from 'lucide-react';
 import { Lang, LEVEL_5_BALLOONS, UI_TEXT } from '../../data/birthdayContent';
 import { MoodVibe } from '../../data/personalJourneyData';
@@ -13,25 +13,70 @@ interface Level5BalloonsProps {
   onBack: () => void;
 }
 
-interface FloatingBalloon {
+interface BalloonPaletteItem {
+  gradient: string;
+  glow: string;
+  spark: string;
+}
+
+interface BalloonMeta {
   id: number;
-  x: number;
-  y: number;
-  speed: number;
-  color: string;
+  paletteIndex: number;
   msgIndex: number;
 }
 
-const BALLOON_COLORS = [
-  'from-rose-400 to-pink-600',
-  'from-amber-300 to-orange-500',
-  'from-emerald-300 to-teal-600',
-  'from-sky-400 to-indigo-500',
-  'from-fuchsia-400 to-purple-600',
-  'from-pink-300 to-rose-500',
+interface BalloonPhysics {
+  id: number;
+  baseX: number;
+  x: number;
+  y: number;
+  speed: number;
+  swayPhase: number;
+  swaySpeed: number;
+  swayAmp: number;
+  bobPhase: number;
+  scale: number;
+  tilt: number;
+  trailTick: number;
+}
+
+interface TrailParticle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  alpha: number;
+  decay: number;
+  color: string;
+  twinklePhase: number;
+}
+
+const BALLOON_PALETTES: BalloonPaletteItem[] = [
+  { gradient: 'from-rose-400 to-pink-600', glow: '#fb7185', spark: '#fda4af' },
+  { gradient: 'from-amber-300 to-orange-500', glow: '#fbbf24', spark: '#fde68a' },
+  { gradient: 'from-emerald-300 to-teal-600', glow: '#34d399', spark: '#a7f3d0' },
+  { gradient: 'from-sky-400 to-indigo-500', glow: '#60a5fa', spark: '#bae6fd' },
+  { gradient: 'from-fuchsia-400 to-purple-600', glow: '#e879f9', spark: '#f5d0fe' },
+  { gradient: 'from-pink-300 to-rose-500', glow: '#f472b6', spark: '#fbcfe8' },
 ];
 
 const TARGET_POPS = 7;
+
+const createBalloonPhysics = (id: number, index: number, randomY = false): BalloonPhysics => ({
+  id,
+  baseX: 10 + ((index * 11.5) % 80),
+  x: 10 + ((index * 11.5) % 80),
+  y: randomY ? 108 + Math.random() * 14 : 22 + ((index * 15) % 68),
+  speed: 0.16 + (index % 4) * 0.045 + Math.random() * 0.03,
+  swayPhase: index * 1.15 + Math.random() * Math.PI,
+  swaySpeed: 0.016 + (index % 3) * 0.005,
+  swayAmp: 3.2 + (index % 3) * 1.4,
+  bobPhase: index * 0.9,
+  scale: 0.88 + (index % 3) * 0.1,
+  tilt: 0,
+  trailTick: index * 2,
+});
 
 export const Level5Balloons: React.FC<Level5BalloonsProps> = ({
   lang,
@@ -51,58 +96,227 @@ export const Level5Balloons: React.FC<Level5BalloonsProps> = ({
       ? customMessages
       : LEVEL_5_BALLOONS.map((m) => m[lang]);
 
-  const [balloons, setBalloons] = useState<FloatingBalloon[]>(() =>
+  const [balloons, setBalloons] = useState<BalloonMeta[]>(() =>
     Array.from({ length: 8 }, (_, i) => ({
       id: i + 1,
-      x: 10 + ((i * 12) % 82),
-      y: 25 + ((i * 17) % 65),
-      speed: 0.25 + (i % 4) * 0.08,
-      color: BALLOON_COLORS[i % BALLOON_COLORS.length],
+      paletteIndex: i % BALLOON_PALETTES.length,
       msgIndex: i,
     }))
   );
 
+  const arenaRef = useRef<HTMLDivElement | null>(null);
+  const trailCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const balloonRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+  const balloonsMetaRef = useRef<BalloonMeta[]>(balloons);
+  balloonsMetaRef.current = balloons;
+
+  const physicsRef = useRef<BalloonPhysics[]>(
+    Array.from({ length: 8 }, (_, i) => createBalloonPhysics(i + 1, i, false))
+  );
+  const trailParticlesRef = useRef<TrailParticle[]>([]);
+
   useEffect(() => {
-    let raf = 0;
-    const step = () => {
-      setBalloons((prev) =>
-        prev.map((b) => {
-          const nextY = b.y - b.speed;
-          if (nextY < -14) {
-            return {
-              ...b,
-              y: 108,
-              x: 8 + Math.random() * 84,
-            };
-          }
-          return { ...b, y: nextY };
-        })
-      );
-      raf = requestAnimationFrame(step);
+    const arena = arenaRef.current;
+    const canvas = trailCanvasRef.current;
+    if (!arena || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const resizeCanvas = () => {
+      const rect = arena.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    let rafId = 0;
+
+    const step = () => {
+      const w = arena.clientWidth;
+      const h = arena.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const metaList = balloonsMetaRef.current;
+      const physicsList = physicsRef.current;
+      const trails = trailParticlesRef.current;
+
+      for (let i = 0; i < physicsList.length; i++) {
+        const p = physicsList[i];
+        const meta = metaList[i];
+        const palette = BALLOON_PALETTES[meta ? meta.paletteIndex : i % BALLOON_PALETTES.length];
+
+        if (!prefersReducedMotion) {
+          p.swayPhase += p.swaySpeed;
+          p.bobPhase += 0.028;
+
+          const prevX = p.x;
+          // Multi-harmonic breeze drift for organic floating movement
+          const horizontalWave =
+            Math.sin(p.swayPhase) * p.swayAmp +
+            Math.sin(p.swayPhase * 0.45 + 1.4) * (p.swayAmp * 0.45);
+          p.x = Math.min(93, Math.max(7, p.baseX + horizontalWave));
+
+          // Gentle buoyancy rise with subtle bobbing modulation
+          const riseSpeed = p.speed + Math.sin(p.bobPhase) * 0.025;
+          p.y -= riseSpeed;
+
+          // Tilt naturally in direction of horizontal drift
+          const dx = p.x - prevX;
+          const targetTilt = Math.max(-11, Math.min(11, dx * 22 + Math.cos(p.swayPhase) * 3.5));
+          p.tilt += (targetTilt - p.tilt) * 0.14;
+
+          if (p.y < -18) {
+            p.y = 112;
+            p.baseX = 10 + Math.random() * 80;
+            p.x = p.baseX;
+            p.swayPhase = Math.random() * Math.PI * 2;
+          }
+        }
+
+        const px = (p.x / 100) * w;
+        const py = (p.y / 100) * h;
+
+        const btn = balloonRefs.current[p.id];
+        if (btn) {
+          btn.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) rotate(${p.tilt.toFixed(2)}deg) scale(${p.scale})`;
+        }
+
+        // Emit gentle glowing trail particles below the balloon & along its tail
+        if (!prefersReducedMotion && p.y > -8 && p.y < 105) {
+          p.trailTick += 1;
+          if (p.trailTick % 3 === 0) {
+            const tailOffsetY = (20 + Math.random() * 24) * p.scale;
+            const tailOffsetX = (Math.random() - 0.5) * 14 * p.scale;
+            trails.push({
+              x: px + tailOffsetX,
+              y: py + tailOffsetY,
+              vx: -Math.cos(p.swayPhase) * 0.22 + (Math.random() - 0.5) * 0.35,
+              vy: 0.22 + Math.random() * 0.42,
+              size: 1.5 + Math.random() * 2.1,
+              alpha: 0.42 + Math.random() * 0.28,
+              decay: 0.009 + Math.random() * 0.007,
+              color: Math.random() < 0.3 ? palette.spark : palette.glow,
+              twinklePhase: Math.random() * Math.PI * 2,
+            });
+            if (trails.length > 260) {
+              trails.splice(0, trails.length - 260);
+            }
+          }
+        }
+      }
+
+      // Render & fade glowing particle trails
+      for (let i = trails.length - 1; i >= 0; i--) {
+        const t = trails[i];
+        t.x += t.vx;
+        t.y += t.vy;
+        t.vx *= 0.985;
+        t.alpha -= t.decay;
+        t.twinklePhase += 0.16;
+
+        if (t.alpha <= 0.015) {
+          trails.splice(i, 1);
+          continue;
+        }
+
+        const twinkle = 0.72 + Math.sin(t.twinklePhase) * 0.28;
+        ctx.save();
+        ctx.globalAlpha = t.alpha * twinkle;
+        ctx.fillStyle = t.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = t.color;
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, t.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resizeCanvas);
+    };
   }, []);
 
-  const popBalloon = (b: FloatingBalloon, e: React.MouseEvent<HTMLButtonElement>) => {
+  const popBalloon = (meta: BalloonMeta, e: React.MouseEvent<HTMLButtonElement>) => {
     const nextPop = popCount + 1;
     setPopCount(nextPop);
     onPopCountChange(nextPop, e.clientX, e.clientY);
 
-    const msg = activePool[b.msgIndex % activePool.length];
+    const msg = activePool[meta.msgIndex % activePool.length];
     setRevealed((prev) => [msg, ...prev].slice(0, 6));
     setPopupCardText(msg);
     setPopupKey((k) => k + 1);
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const arena = arenaRef.current;
+    const physIndex = physicsRef.current.findIndex((item) => item.id === meta.id);
+    if (physIndex !== -1) {
+      const currentPhys = physicsRef.current[physIndex];
+      const palette = BALLOON_PALETTES[meta.paletteIndex];
+
+      // Spawn a gentle burst of glowing trail embers inside the sky arena where it popped
+      if (arena && !prefersReducedMotion) {
+        const px = (currentPhys.x / 100) * arena.clientWidth;
+        const py = (currentPhys.y / 100) * arena.clientHeight;
+        for (let k = 0; k < 14; k++) {
+          const angle = (Math.PI * 2 * k) / 14 + Math.random() * 0.3;
+          const speed = 0.8 + Math.random() * 1.9;
+          trailParticlesRef.current.push({
+            x: px,
+            y: py,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 1.8 + Math.random() * 2.2,
+            alpha: 0.78,
+            decay: 0.016 + Math.random() * 0.008,
+            color: k % 2 === 0 ? palette.spark : palette.glow,
+            twinklePhase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+
+      const nextBaseX = 12 + Math.random() * 76;
+      const nextY = prefersReducedMotion ? 22 + Math.random() * 58 : 112;
+
+      // Respawn balloon smoothly from below with fresh horizontal drift
+      physicsRef.current[physIndex] = {
+        ...currentPhys,
+        y: nextY,
+        baseX: nextBaseX,
+        x: nextBaseX,
+        swayPhase: Math.random() * Math.PI * 2,
+        tilt: 0,
+      };
+
+      if (prefersReducedMotion && arena) {
+        const btn = balloonRefs.current[meta.id];
+        if (btn) {
+          const px = (nextBaseX / 100) * arena.clientWidth;
+          const py = (nextY / 100) * arena.clientHeight;
+          btn.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) scale(${currentPhys.scale})`;
+        }
+      }
+    }
+
     setBalloons((prev) =>
       prev.map((item) =>
-        item.id === b.id
+        item.id === meta.id
           ? {
               ...item,
-              y: 108,
-              x: 10 + Math.random() * 80,
               msgIndex: item.msgIndex + 5,
-              color: BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)],
+              paletteIndex: Math.floor(Math.random() * BALLOON_PALETTES.length),
             }
           : item
       )
@@ -129,28 +343,67 @@ export const Level5Balloons: React.FC<Level5BalloonsProps> = ({
         </div>
 
         {/* Sky Arena */}
-        <div className="relative h-80 w-full overflow-hidden rounded-2xl border border-amber-200/20 bg-gradient-to-b from-[#0d1f30]/90 via-[#15293e]/85 to-[#241a38]/85 shadow-inner sm:h-96">
-          {balloons.map((b) => (
-            <button
-              key={b.id}
-              type="button"
-              onClick={(e) => popBalloon(b, e)}
-              aria-label={lang === 'en' ? 'Pop balloon' : 'বেলুন ফাটাও'}
-              style={{
-                left: `${b.x}%`,
-                top: `${b.y}%`,
-                transform: 'translate(-50%, -50%)',
-              }}
-              className="group absolute flex cursor-pointer flex-col items-center focus-visible:outline-2 focus-visible:outline-amber-300"
-            >
-              <span
-                className={`relative block h-16 w-12 rounded-full bg-gradient-to-br ${b.color} shadow-[0_8px_22px_rgba(0,0,0,0.35)] transition-transform duration-150 group-hover:scale-110`}
+        <div
+          ref={arenaRef}
+          className="relative h-80 w-full overflow-hidden rounded-2xl border border-amber-200/20 bg-gradient-to-b from-[#0d1f30]/90 via-[#15293e]/85 to-[#241a38]/85 shadow-inner sm:h-96"
+        >
+          {/* Glowing Particle Trails Layer */}
+          <canvas
+            ref={trailCanvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
+          />
+
+          {balloons.map((b) => {
+            const palette = BALLOON_PALETTES[b.paletteIndex];
+            return (
+              <button
+                key={b.id}
+                ref={(el) => {
+                  balloonRefs.current[b.id] = el;
+                }}
+                type="button"
+                onClick={(e) => popBalloon(b, e)}
+                aria-label={lang === 'en' ? 'Pop balloon' : 'বেলুন ফাটাও'}
+                style={{
+                  left: 0,
+                  top: 0,
+                  willChange: 'transform',
+                }}
+                className="group absolute z-10 flex cursor-pointer flex-col items-center focus-visible:outline-2 focus-visible:outline-amber-300"
               >
-                <span className="absolute top-2.5 left-2.5 h-4 w-2 rounded-full bg-white/45 rotate-[-25deg]" />
-              </span>
-              <span className="h-7 w-[1.5px] bg-white/45" />
-            </button>
-          ))}
+                <span
+                  style={{
+                    boxShadow: `0 0 22px -2px ${palette.glow}66, 0 10px 24px rgba(0,0,0,0.38)`,
+                  }}
+                  className={`relative block h-16 w-12 rounded-[50%_50%_48%_48%/46%_46%_54%_54%] bg-gradient-to-br ${palette.gradient} transition-transform duration-150 group-hover:scale-110`}
+                >
+                  <span className="absolute top-2.5 left-2.5 h-4 w-2 rounded-full bg-white/50 rotate-[-25deg]" />
+                  <span className="absolute bottom-2 right-2 h-2 w-1.5 rounded-full bg-white/25" />
+                  {/* Balloon knot */}
+                  <span
+                    className={`absolute -bottom-1 left-1/2 h-2 w-2.5 -translate-x-1/2 rounded-b-full bg-gradient-to-br ${palette.gradient}`}
+                  />
+                </span>
+                {/* Gentle curved string tail */}
+                <svg
+                  width="12"
+                  height="30"
+                  viewBox="0 0 12 30"
+                  fill="none"
+                  aria-hidden="true"
+                  className="opacity-70"
+                >
+                  <path
+                    d="M6 0 C 9 8, 3 16, 6 24 C 7 27, 5 29, 6 30"
+                    stroke="rgba(255, 248, 235, 0.55)"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </button>
+            );
+          })}
 
           {/* Cute Animated Blossom Pop-up Love Card */}
           {popupCardText && (
