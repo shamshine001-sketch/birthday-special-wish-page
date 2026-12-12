@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Award,
@@ -82,7 +82,48 @@ export default function App() {
   const [activeEasterEggId, setActiveEasterEggId] = useState<string | null>(null);
   const [toastText, setToastText] = useState<string | null>(null);
   const [showTour, setShowTour] = useState(false);
-  const [tourStep, setTourStep] = useState(0);
+  const [tourStep, setTourStep] = useState<number>(() => {
+    try {
+      const raw = window.localStorage.getItem('mitali_guided_workflow_v3');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.tourStep === 'number') {
+          return Math.max(0, Math.min(9, parsed.tourStep));
+        }
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+    return 0;
+  });
+  const [manualCompletedSteps, setManualCompletedSteps] = useState<number[]>(() => {
+    try {
+      const raw = window.localStorage.getItem('mitali_guided_workflow_v3');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.manualCompletedSteps)) {
+          return parsed.manualCompletedSteps.filter(
+            (n: unknown): n is number => typeof n === 'number' && n >= 1 && n <= 10
+          );
+        }
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+    return [];
+  });
+  const [isGuideCompleted, setIsGuideCompleted] = useState<boolean>(() => {
+    try {
+      const raw = window.localStorage.getItem('mitali_guided_workflow_v3');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return Boolean(parsed.isGuideCompleted);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+    return false;
+  });
 
   const [journeyAnswers, setJourneyAnswers] = useState<JourneyAnswers>(
     initialSaved.journeyAnswers
@@ -109,7 +150,7 @@ export default function App() {
   useEffect(() => {
     if (isLoading) return;
     try {
-      const seen = window.localStorage.getItem('mitali_tour_seen_v2');
+      const seen = window.localStorage.getItem('mitali_guided_workflow_v3_seen');
       if (!seen) {
         const t = window.setTimeout(() => setShowTour(true), 550);
         return () => clearTimeout(t);
@@ -119,18 +160,69 @@ export default function App() {
     }
   }, [isLoading]);
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        'mitali_guided_workflow_v3',
+        JSON.stringify({
+          tourStep,
+          manualCompletedSteps,
+          isGuideCompleted,
+        })
+      );
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [isGuideCompleted, manualCompletedSteps, tourStep]);
+
+  const completedWorkflowSteps = useMemo(() => {
+    const completed = new Set<number>(manualCompletedSteps);
+    if (highestLevel >= 2) completed.add(1);
+    if (highestLevel >= 3 || unlockedBadges.includes('door')) completed.add(2);
+    if (highestLevel >= 4 || unlockedBadges.includes('gifts')) completed.add(3);
+    if (highestLevel >= 5 || unlockedBadges.includes('butterflies')) completed.add(4);
+    if (highestLevel >= 6 || unlockedBadges.includes('balloons')) completed.add(5);
+    if (highestLevel >= 7 || unlockedBadges.includes('stars')) completed.add(6);
+    if (highestLevel >= 8 || unlockedBadges.includes('treasure')) completed.add(7);
+    if (highestLevel >= 9 || unlockedBadges.includes('cake')) completed.add(8);
+    if (highestLevel >= 10 || unlockedBadges.includes('letter')) completed.add(9);
+    if (isJourneySubmitted) completed.add(10);
+    return Array.from(completed).sort((a, b) => a - b);
+  }, [highestLevel, isJourneySubmitted, manualCompletedSteps, unlockedBadges]);
+
   const handleCloseTour = useCallback(() => {
     setShowTour(false);
     try {
-      window.localStorage.setItem('mitali_tour_seen_v2', '1');
+      window.localStorage.setItem('mitali_guided_workflow_v3_seen', '1');
     } catch {
       // Ignore storage access errors
     }
   }, []);
 
   const handleOpenTour = useCallback(() => {
-    setTourStep(0);
     setShowTour(true);
+  }, []);
+
+  const handleMarkWorkflowStepComplete = useCallback((stepNumber: number) => {
+    setManualCompletedSteps((prev) =>
+      prev.includes(stepNumber) ? prev : [...prev, stepNumber]
+    );
+  }, []);
+
+  const handleCompleteGuide = useCallback(() => {
+    setIsGuideCompleted(true);
+    effectsRef.current?.burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.45, 65);
+  }, []);
+
+  const handleRestartGuide = useCallback(() => {
+    setManualCompletedSteps([]);
+    setIsGuideCompleted(false);
+    setTourStep(0);
+  }, []);
+
+  const handleReviewGuideSteps = useCallback(() => {
+    setIsGuideCompleted(false);
+    setTourStep(0);
   }, []);
 
   useEffect(() => {
@@ -241,6 +333,7 @@ export default function App() {
       const clamped = Math.max(1, Math.min(10, target));
       if (clamped > currentLevel) {
         effectsRef.current?.launchSkyAccent();
+        setTourStep((prev) => (prev === currentLevel - 1 ? clamped - 1 : prev));
       }
       setCurrentLevel(clamped);
       setHighestLevel((prev) => Math.max(prev, clamped));
@@ -306,6 +399,9 @@ export default function App() {
     setUnlockedBadges(['welcome']);
     setJourneyAnswers({ ...INITIAL_JOURNEY_ANSWERS });
     setIsJourneySubmitted(false);
+    setManualCompletedSteps([]);
+    setIsGuideCompleted(false);
+    setTourStep(0);
     setConfirmReset(false);
     setShowBadgesModal(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -470,15 +566,16 @@ export default function App() {
             <button
               type="button"
               onClick={handleOpenTour}
-              aria-label={lang === 'en' ? 'Open step-by-step guide' : 'ধাপে ধাপে গাইড দেখুন'}
-              title={lang === 'en' ? 'Step-by-step guide' : 'ব্যবহারের গাইড'}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors shrink-0 ${
+              aria-label={lang === 'en' ? 'Open 10-step guided workflow' : '১০ ধাপের গাইড দেখুন'}
+              title={lang === 'en' ? '10-Step Guided Workflow' : '১০ ধাপের গাইড'}
+              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 xl:px-3 ${
                 showTour
                   ? 'border-amber-300/50 bg-amber-400/20 text-amber-100'
                   : 'border-white/15 bg-white/5 text-amber-100/85 hover:bg-white/15'
               }`}
             >
               <HelpCircle className="h-4 w-4" />
+              <span className="hidden xl:inline">{lang === 'en' ? 'Guide' : 'গাইড'}</span>
             </button>
           </div>
         </div>
@@ -778,13 +875,21 @@ export default function App() {
         {UI_TEXT.createdWithLove[lang]}
       </footer>
 
-      {/* Non-Intrusive Step-by-Step Interactive Guide */}
+      {/* 10-Step Sequential Interactive Guided Workflow */}
       <InteractiveTour
         isOpen={showTour}
         stepIndex={tourStep}
         currentLevel={currentLevel}
+        highestLevel={highestLevel}
+        completedSteps={completedWorkflowSteps}
+        isGuideCompleted={isGuideCompleted}
         lang={lang}
         onStepChange={setTourStep}
+        onMarkStepComplete={handleMarkWorkflowStepComplete}
+        onCompleteGuide={handleCompleteGuide}
+        onRestartGuide={handleRestartGuide}
+        onReviewSteps={handleReviewGuideSteps}
+        onJumpToChapter={goToLevel}
         onClose={handleCloseTour}
       />
 

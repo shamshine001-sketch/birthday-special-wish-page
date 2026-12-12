@@ -1,338 +1,576 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+  ArrowRight,
   Award,
+  Check,
+  CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
+  CircleCheck,
   Compass,
-  HeartHandshake,
-  Move,
-  Navigation,
+  Lock,
+  RotateCcw,
   Sparkles,
   X,
 } from 'lucide-react';
 import { Lang } from '../data/birthdayContent';
+import { GUIDED_WORKFLOW_STEPS } from '../data/guidedWorkflowSteps';
+import { soundEngine } from '../utils/soundEngine';
 
 interface InteractiveTourProps {
   isOpen: boolean;
-  stepIndex: number;
-  currentLevel: number;
+  stepIndex: number; // 0-based index (0..9)
+  currentLevel: number; // 1..10
+  highestLevel: number; // 1..10
+  completedSteps: number[]; // 1-based step numbers completed (auto + manual)
+  isGuideCompleted: boolean;
   lang: Lang;
   onStepChange: (nextIndex: number) => void;
+  onMarkStepComplete: (stepNumber: number) => void;
+  onCompleteGuide: () => void;
+  onRestartGuide: () => void;
+  onReviewSteps: () => void;
+  onJumpToChapter: (chapter: number) => void;
   onClose: () => void;
 }
-
-interface TourStep {
-  id: string;
-  targetArea: { en: string; bn: string };
-  title: { en: string; bn: string };
-  description: { en: string; bn: string };
-  nextTip: { en: string; bn: string };
-  icon: React.ReactNode;
-}
-
-const TOUR_STEPS: TourStep[] = [
-  {
-    id: 'welcome-flow',
-    targetArea: { en: 'Step 1 · Start Here', bn: 'ধাপ ১ · এখান থেকে শুরু' },
-    title: {
-      en: 'Pick a Simple Favorite & Begin',
-      bn: 'সহজ একটি পছন্দ বেছে নিয়ে শুরু করুন',
-    },
-    description: {
-      en: 'Choose Tea or Coffee on the welcome card, then tap "Start the Surprise" to unlock your birthday journey.',
-      bn: 'ওয়েলকাম কার্ডে চা বা কফির একটি পছন্দ বেছে নিন, তারপর সারপ্রাইজ যাত্রা শুরু করতে বাটনে ট্যাপ করুন।',
-    },
-    nextTip: {
-      en: 'You can switch English / বাংলা anytime from the top bar.',
-      bn: 'উপরের বার থেকে যেকোনো সময় বাংলা বা English বদলাতে পারবেন।',
-    },
-    icon: <Sparkles className="h-4 w-4 text-amber-200" />,
-  },
-  {
-    id: 'floating-music',
-    targetArea: { en: 'Floating Player Bar', bn: 'ভাসমান মিউজিক বার' },
-    title: {
-      en: 'Drag the Music Bar Anywhere',
-      bn: 'মিউজিক বারটি যেকোনো জায়গায় সরান',
-    },
-    description: {
-      en: 'Touch or drag the Nasheed player bar by its handle to place it anywhere on screen, or tap Play / Next to switch soothing tracks.',
-      bn: 'হ্যান্ডেল ধরে নাশিদ প্লেয়ারটি স্ক্রিনের যেকোনো জায়গায় টেনে রাখুন, আর প্লে বা নেক্সট দিয়ে সুর বদলান।',
-    },
-    nextTip: {
-      en: 'Use the sound icon in the header anytime to mute tap effects.',
-      bn: 'হেডারের সাউন্ড আইকন দিয়ে ট্যাপের শব্দ অন বা অফ করতে পারবেন।',
-    },
-    icon: <Move className="h-4 w-4 text-amber-200" />,
-  },
-  {
-    id: 'chapter-navigation',
-    targetArea: { en: 'Top Progress & Controls', bn: 'উপরের প্রগ্রেস ও নেভিগেশন' },
-    title: {
-      en: 'Move Through Chapters Easily',
-      bn: 'সহজে প্রতিটি অধ্যায়ে এগিয়ে যান',
-    },
-    description: {
-      en: 'Complete each chapter’s activity to unlock the Continue button. Already unlocked chapters stay clickable in the top progress dots.',
-      bn: 'প্রতিটি অধ্যায়ের ছোট কাজ শেষ করলেই পরের অধ্যায় খুলবে। আগে খোলা অধ্যায়ে উপরের ডট বা ব্যাক বাটনে ফিরতে পারবেন।',
-    },
-    nextTip: {
-      en: 'Each chapter also carries a quiet du’a for Mitali right below the card.',
-      bn: 'প্রতিটি অধ্যায়ের নিচে মিতালির জন্য একটি সুন্দর দোয়া রয়েছে।',
-    },
-    icon: <Navigation className="h-4 w-4 text-amber-200" />,
-  },
-  {
-    id: 'interactive-stages',
-    targetArea: { en: 'Chapters 2 to 9', bn: 'অধ্যায় ২ থেকে ৯' },
-    title: {
-      en: 'Play & Reveal Every Surprise',
-      bn: 'খেলে প্রতিটি সারপ্রাইজ খুলুন',
-    },
-    description: {
-      en: 'Open the enchanted door, unwrap 10 gifts, catch butterflies, pop balloons, tap glowing stars (plus Quick Pick #2), and light the cake candles.',
-      bn: 'দরজা খুলুন, ১০টি উপহার, প্রজাপতি, বেলুন, ঝরে পড়া তারা (সাথে পছন্দ #২) ও কেকের মোমবাতি জ্বালিয়ে এগিয়ে যান।',
-    },
-    nextTip: {
-      en: 'No typing needed—everything works with quick taps and simple choices.',
-      bn: 'কোনো কিছু টাইপ করতে হবে না—শুধু ট্যাপ আর সহজ পছন্দে এগোতে পারবেন।',
-    },
-    icon: <Compass className="h-4 w-4 text-amber-200" />,
-  },
-  {
-    id: 'badges-secrets',
-    targetArea: { en: 'Milestones & Secrets', bn: 'ব্যাজ ও গোপন চমক' },
-    title: {
-      en: 'Collect Badges & Hidden Moments',
-      bn: 'ব্যাজ ও লুকানো চমক সংগ্রহ করুন',
-    },
-    description: {
-      en: 'Tap the Badges button in the header to track all 10 milestones. Watch for quiet secrets—like tapping the welcome crown 3 times or the moon in Chapter 6.',
-      bn: 'উপরের ব্যাজ বাটনে আপনার অগ্রগতি দেখুন। ওয়েলকামের মুকুটে ৩ বার বা অধ্যায় ৬-এর চাঁদে ট্যাপ করলে লুকানো চমক পাবেন।',
-    },
-    nextTip: {
-      en: 'Keep going—every unlocked chapter adds another memory.',
-      bn: 'এগিয়ে যান—প্রতিটি অধ্যায়েই নতুন সুন্দর মুহূর্ত অপেক্ষা করছে।',
-    },
-    icon: <Award className="h-4 w-4 text-amber-200" />,
-  },
-  {
-    id: 'finale-letters',
-    targetArea: { en: 'Chapter 10 · Finale', bn: 'অধ্যায় ১০ · সমাপ্তি' },
-    title: {
-      en: 'Celebration, 5 Letters & Final Note',
-      bn: 'উৎসব, ৫টি চিঠি ও শেষ অনুভূতি',
-    },
-    description: {
-      en: 'At the finale, choose your final everyday favorites (Quick Pick #3) to unlock sky fireworks, your Sweet 16 summary, 5 themed letters, and the final message.',
-      bn: 'শেষে পছন্দ #৩ বেছে নিলেই আতশবাজি, সামারি কার্ড, ৫টি থিমের চিঠি এবং শেষের আন্তরিক কথাগুলো খুলে যাবে।',
-    },
-    nextTip: {
-      en: 'You can reopen this guide anytime from the ? button in the header.',
-      bn: 'উপরের ? বাটনে ক্লিক করে যেকোনো সময় এই গাইডটি আবার দেখতে পারবেন।',
-    },
-    icon: <HeartHandshake className="h-4 w-4 text-amber-200" />,
-  },
-];
-
-const CHAPTER_HINT: Record<number, { en: string; bn: string }> = {
-  1: {
-    en: 'Right now: Pick Tea or Coffee, then tap "Start the Surprise".',
-    bn: 'এখন করণীয়: চা বা কফি বেছে নিয়ে "সারপ্রাইজ শুরু করি" বাটনে চাপ দিন।',
-  },
-  2: {
-    en: 'Right now: Tap the golden door to step inside.',
-    bn: 'এখন করণীয়: সোনালি দরজায় ট্যাপ করে ভেতরে প্রবেশ করুন।',
-  },
-  3: {
-    en: 'Right now: Tap each gift box to reveal all 10 wishes.',
-    bn: 'এখন করণীয়: ১০টি শুভেচ্ছা দেখতে প্রতিটি গিফট বক্সে ট্যাপ করুন।',
-  },
-  4: {
-    en: 'Right now: Tap the fluttering butterflies to catch wishes.',
-    bn: 'এখন করণীয়: উড়ন্ত প্রজাপতিগুলোতে ট্যাপ করে শুভেচ্ছা ধরুন।',
-  },
-  5: {
-    en: 'Right now: Pop the floating balloons to read hidden notes.',
-    bn: 'এখন করণীয়: ভাসমান বেলুনগুলো ফাটিয়ে ভেতরের বার্তা পড়ুন।',
-  },
-  6: {
-    en: 'Right now: Catch falling stars & pick your favorite flowers.',
-    bn: 'এখন করণীয়: ঝরে পড়া তারা ধরুন এবং আপনার পছন্দের ফুল বেছে নিন।',
-  },
-  7: {
-    en: 'Right now: Tap the treasure chest to unlock its keepsake.',
-    bn: 'এখন করণীয়: গুপ্তধনের বাক্সে ট্যাপ করে সারপ্রাইজ খুলুন।',
-  },
-  8: {
-    en: 'Right now: Light all candles, then blow them out with a tap.',
-    bn: 'এখন করণীয়: সব মোমবাতি জ্বালিয়ে আবার ট্যাপ করে নিভিয়ে দিন।',
-  },
-  9: {
-    en: 'Right now: Open the sealed envelope to read the birthday letter.',
-    bn: 'এখন করণীয়: জন্মদিনের চিঠি পড়তে খামে ট্যাপ করুন।',
-  },
-  10: {
-    en: 'Right now: Pick everyday favorites below to view your letters & finale.',
-    bn: 'এখন করণীয়: নিচে পছন্দের বিষয় বেছে নিয়ে চিঠি ও শেষ বার্তা দেখুন।',
-  },
-};
 
 export const InteractiveTour: React.FC<InteractiveTourProps> = ({
   isOpen,
   stepIndex,
   currentLevel,
+  highestLevel,
+  completedSteps,
+  isGuideCompleted,
   lang,
   onStepChange,
+  onMarkStepComplete,
+  onCompleteGuide,
+  onRestartGuide,
+  onReviewSteps,
+  onJumpToChapter,
   onClose,
 }) => {
+  const [isMinimized, setIsMinimized] = useState(false);
+
+  const totalSteps = GUIDED_WORKFLOW_STEPS.length; // 10
+  const safeIndex = Math.max(0, Math.min(totalSteps - 1, stepIndex));
+  const activeStep = GUIDED_WORKFLOW_STEPS[safeIndex];
+  const stepNumber = activeStep.stepNumber;
+
+  // Sequential gate: determine the furthest reachable step (1..10)
+  // Step 1 is always reachable; step k is reachable only if all steps 1..(k-1) are completed.
+  let maxReachableStep = 1;
+  for (let s = 1; s < totalSteps; s += 1) {
+    if (completedSteps.includes(s)) {
+      maxReachableStep = s + 1;
+    } else {
+      break;
+    }
+  }
+
+  const isCurrentStepCompleted = completedSteps.includes(stepNumber);
+  const allStepsCompleted = GUIDED_WORKFLOW_STEPS.every((s) =>
+    completedSteps.includes(s.stepNumber)
+  );
+  const isFirst = safeIndex === 0;
+  const isLast = safeIndex === totalSteps - 1;
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
-      } else if (e.key === 'ArrowRight') {
-        if (stepIndex < TOUR_STEPS.length - 1) onStepChange(stepIndex + 1);
-      } else if (e.key === 'ArrowLeft') {
-        if (stepIndex > 0) onStepChange(stepIndex - 1);
+      } else if (!isGuideCompleted && e.key === 'ArrowLeft' && !isFirst) {
+        onStepChange(safeIndex - 1);
+      } else if (
+        !isGuideCompleted &&
+        e.key === 'ArrowRight' &&
+        !isLast &&
+        isCurrentStepCompleted
+      ) {
+        onStepChange(safeIndex + 1);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose, onStepChange, stepIndex]);
+  }, [
+    isCurrentStepCompleted,
+    isFirst,
+    isGuideCompleted,
+    isLast,
+    isOpen,
+    onClose,
+    onStepChange,
+    safeIndex,
+  ]);
 
   if (!isOpen) return null;
 
-  const total = TOUR_STEPS.length;
-  const safeIndex = Math.max(0, Math.min(total - 1, stepIndex));
-  const step = TOUR_STEPS[safeIndex];
-  const isFirst = safeIndex === 0;
-  const isLast = safeIndex === total - 1;
-  const liveHint = CHAPTER_HINT[currentLevel] || CHAPTER_HINT[1];
+  const progressPercent = isGuideCompleted
+    ? 100
+    : Math.round(((safeIndex + 1) / totalSteps) * 100);
+  const completedCount = completedSteps.length;
+
+  // Minimized Compact Bar (great for mobile & unobstructed gameplay)
+  if (isMinimized) {
+    return (
+      <aside
+        aria-label={
+          lang === 'en' ? '10-step guided workflow' : '১০ ধাপের গাইডেড ওয়ার্কফ্লো'
+        }
+        className="fixed bottom-3 left-1/2 z-40 flex w-[calc(100vw-1.5rem)] max-w-[380px] -translate-x-1/2 items-center justify-between gap-2 rounded-2xl border border-amber-300/35 bg-[#0a1624]/95 px-3.5 py-2.5 text-white shadow-[0_18px_45px_-10px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:bottom-5 sm:left-5 sm:translate-x-0"
+      >
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playTap();
+            setIsMinimized(false);
+          }}
+          className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+        >
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-300/35 bg-amber-300/15 text-base">
+            {isGuideCompleted ? '🎉' : activeStep.icon}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="tabular-nums text-[11px] font-semibold text-amber-200">
+              {isGuideCompleted
+                ? lang === 'en'
+                  ? 'Guide Completed · 10 / 10'
+                  : 'গাইড সম্পন্ন · ১০ / ১০'
+                : lang === 'en'
+                ? `Step ${stepNumber} of ${totalSteps}`
+                : `ধাপ ${stepNumber} / ${totalSteps}`}
+            </p>
+            <p className="truncate text-xs font-medium text-white">
+              {isGuideCompleted
+                ? lang === 'en'
+                  ? 'All 10 steps completed'
+                  : 'সব ১০টি ধাপ সম্পন্ন হয়েছে'
+                : activeStep.title[lang]}
+            </p>
+          </div>
+        </button>
+
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playTap();
+              setIsMinimized(false);
+            }}
+            aria-label={lang === 'en' ? 'Expand guide' : 'গাইড বড় করুন'}
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-amber-100 hover:bg-white/15"
+          >
+            <ChevronUp className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playTap();
+              onClose();
+            }}
+            aria-label={lang === 'en' ? 'Close guide' : 'গাইড বন্ধ করুন'}
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-amber-100/75 hover:bg-white/15 hover:text-white"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      </aside>
+    );
+  }
+
+  // Dedicated Completion Confirmation Screen
+  if (isGuideCompleted) {
+    return (
+      <aside
+        role="dialog"
+        aria-modal="false"
+        aria-label={
+          lang === 'en'
+            ? '10-step guide completed'
+            : '১০ ধাপের গাইড সম্পন্ন'
+        }
+        className="animate-gift-reveal fixed bottom-3 left-1/2 z-40 max-h-[82vh] w-[calc(100vw-1.5rem)] max-w-[420px] -translate-x-1/2 overflow-y-auto rounded-3xl border border-emerald-300/40 bg-[#091826]/95 p-5 text-white shadow-[0_24px_60px_-12px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:bottom-5 sm:left-5 sm:translate-x-0"
+      >
+        {/* Top bar */}
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300/35 bg-emerald-400/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-200">
+            <CircleCheck className="h-3.5 w-3.5" />
+            <span>{lang === 'en' ? '10 of 10 Completed' : '১০ / ১০ সম্পন্ন'}</span>
+          </span>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setIsMinimized(true)}
+              aria-label={lang === 'en' ? 'Minimize guide' : 'ছোট করুন'}
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-amber-100/75 hover:bg-white/15 hover:text-white"
+            >
+              <ChevronDown className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={lang === 'en' ? 'Close guide' : 'বন্ধ করুন'}
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-amber-100/75 hover:bg-white/15 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Dynamic Full Progress Bar */}
+        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="h-full w-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 transition-all duration-500" />
+        </div>
+
+        {/* Success Message */}
+        <div className="mt-5 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-300/45 bg-emerald-400/15 text-emerald-200 shadow-[0_0_32px_rgba(52,211,153,0.3)]">
+            <Award className="h-7 w-7" />
+          </div>
+          <h3 className="mt-3 font-display text-xl font-semibold text-white sm:text-2xl">
+            {lang === 'en'
+              ? 'All 10 Steps Completed!'
+              : 'সব ১০টি ধাপ সম্পন্ন হয়েছে!'}
+          </h3>
+          <p className="mt-2 text-xs leading-relaxed text-amber-100/85 sm:text-sm">
+            {lang === 'en'
+              ? 'You have completed the entire 10-step guided birthday walkthrough—from the Magical Welcome through the Final Celebration and Keepsake Letters.'
+              : 'আপনি জাদুকরী স্বাগতম থেকে শুরু করে মহোৎসব ও সমাপনী চিঠি পর্যন্ত সম্পূর্ণ ১০-ধাপের গাইড সফলভাবে সম্পন্ন করেছেন।'}
+          </p>
+        </div>
+
+        {/* Completed Steps Summary Strip */}
+        <div className="mt-4 flex items-center justify-center gap-1.5" aria-hidden="true">
+          {GUIDED_WORKFLOW_STEPS.map((s) => (
+            <span
+              key={s.stepNumber}
+              className="flex h-5 w-5 items-center justify-center rounded-full border border-emerald-300/40 bg-emerald-400/20 text-[10px] font-bold text-emerald-200"
+            >
+              <Check className="h-3 w-3" />
+            </span>
+          ))}
+        </div>
+
+        {/* Actions */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4">
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playTap();
+              onReviewSteps();
+            }}
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 text-xs font-medium text-amber-100 transition-colors hover:bg-white/15 whitespace-nowrap"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            <span>{lang === 'en' ? 'Review Steps' : 'ধাপগুলো দেখুন'}</span>
+          </button>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playTap();
+                onRestartGuide();
+              }}
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-xs font-medium text-amber-100 transition-colors hover:bg-amber-300/20 whitespace-nowrap"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>{lang === 'en' ? 'Restart' : 'আবার শুরু'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playTap();
+                onClose();
+              }}
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 px-4 py-2 text-xs font-semibold text-[#0a1624] shadow transition-transform hover:scale-[1.02] whitespace-nowrap"
+            >
+              <span>{lang === 'en' ? 'Done' : 'সম্পন্ন'}</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    );
+  }
 
   return (
     <aside
       role="dialog"
       aria-modal="false"
-      aria-label={lang === 'en' ? 'Step-by-step navigation guide' : 'ধাপে ধাপে ব্যবহারের গাইড'}
-      className="fixed bottom-3.5 left-1/2 z-40 w-[calc(100vw-1.5rem)] max-w-[372px] -translate-x-1/2 rounded-2xl border border-amber-200/35 bg-[#0a1624]/95 p-4 text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:bottom-5 sm:left-5 sm:translate-x-0"
+      aria-label={
+        lang === 'en'
+          ? '10-step interactive guided workflow'
+          : '১০ ধাপের ইন্টারঅ্যাক্টিভ গাইড'
+      }
+      className="fixed bottom-3 left-1/2 z-40 max-h-[84vh] w-[calc(100vw-1.5rem)] max-w-[420px] -translate-x-1/2 overflow-y-auto rounded-3xl border border-amber-200/35 bg-[#0a1624]/95 p-4 text-white shadow-[0_24px_60px_-12px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:bottom-5 sm:left-5 sm:p-5 sm:translate-x-0"
     >
-      {/* Top Bar: Area Tag + Step Count + Close */}
+      {/* Header Row: Step Counter + Completed Count + Window Controls */}
       <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-amber-300/30 bg-amber-300/15">
-            {step.icon}
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-300/35 bg-amber-300/15 text-base">
+            {activeStep.icon}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-[11px] font-semibold text-amber-200/90">
-              {step.targetArea[lang]}
-            </p>
-            <p className="tabular-nums text-[10px] text-amber-100/60">
+            <p className="tabular-nums text-xs font-semibold text-amber-200">
               {lang === 'en'
-                ? `Guide ${safeIndex + 1} of ${total}`
-                : `গাইড ${safeIndex + 1} / ${total}`}
+                ? `Step ${stepNumber} of ${totalSteps}`
+                : `ধাপ ${stepNumber} / ${totalSteps}`}
+            </p>
+            <p className="tabular-nums text-[11px] text-amber-100/65">
+              {lang === 'en'
+                ? `${completedCount} of ${totalSteps} completed`
+                : `${totalSteps}টির মধ্যে ${completedCount}টি সম্পন্ন`}
             </p>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={lang === 'en' ? 'Close guide' : 'গাইড বন্ধ করুন'}
-          title={lang === 'en' ? 'Close guide' : 'গাইড বন্ধ করুন'}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-amber-100/75 transition-colors hover:bg-white/15 hover:text-white"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
-
-      {/* Main Step Copy */}
-      <div className="mt-3">
-        <h3 className="font-display text-base font-semibold leading-snug text-white">
-          {step.title[lang]}
-        </h3>
-        <p className="mt-1.5 text-xs leading-relaxed text-amber-100/85">
-          {step.description[lang]}
-        </p>
-      </div>
-
-      {/* Live Contextual Chapter Hint */}
-      <div className="mt-2.5 rounded-xl border border-amber-300/20 bg-amber-300/[0.08] px-3 py-2">
-        <p className="text-[11px] leading-relaxed text-amber-100/90">
-          {liveHint[lang]}
-        </p>
-        <p className="mt-0.5 text-[10px] leading-relaxed text-amber-100/65">
-          {step.nextTip[lang]}
-        </p>
-      </div>
-
-      {/* Progress Dots */}
-      <div className="mt-3 flex items-center justify-center gap-1.5" aria-hidden="true">
-        {TOUR_STEPS.map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            tabIndex={-1}
-            onClick={() => onStepChange(idx)}
-            className={`h-1.5 rounded-full transition-all ${
-              idx === safeIndex
-                ? 'w-5 bg-amber-300'
-                : idx < safeIndex
-                ? 'w-2 bg-rose-300/65 hover:bg-rose-200'
-                : 'w-1.5 bg-white/20 hover:bg-white/35'
-            }`}
-          />
-        ))}
-      </div>
-
-      {/* Footer Navigation Buttons */}
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={onClose}
-          className="inline-flex min-h-[38px] items-center justify-center rounded-xl px-2.5 text-xs font-medium text-amber-100/70 transition-colors hover:bg-white/10 hover:text-white whitespace-nowrap shrink-0"
-        >
-          {lang === 'en' ? 'Skip' : 'বাদ দিন'}
-        </button>
-
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            disabled={isFirst}
-            onClick={() => onStepChange(safeIndex - 1)}
-            className={`inline-flex min-h-[38px] items-center gap-1 rounded-xl border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-              isFirst
-                ? 'cursor-not-allowed border-white/10 bg-white/[0.03] text-amber-100/35'
-                : 'border-white/15 bg-white/5 text-amber-100 hover:bg-white/15'
-            }`}
+            onClick={() => setIsMinimized(true)}
+            aria-label={lang === 'en' ? 'Minimize guide' : 'গাইড ছোট করুন'}
+            title={lang === 'en' ? 'Minimize guide' : 'ছোট করুন'}
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-amber-100/75 transition-colors hover:bg-white/15 hover:text-white"
           >
-            <ChevronLeft className="h-3.5 w-3.5" />
-            <span>{lang === 'en' ? 'Back' : 'পেছনে'}</span>
+            <ChevronDown className="h-4 w-4" />
           </button>
-
           <button
             type="button"
-            onClick={() => {
-              if (isLast) {
-                onClose();
-              } else {
-                onStepChange(safeIndex + 1);
-              }
-            }}
-            className="inline-flex min-h-[38px] items-center gap-1 rounded-xl bg-gradient-to-r from-amber-300 to-rose-400 px-3.5 text-xs font-semibold text-[#121622] shadow transition-transform hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0"
+            onClick={onClose}
+            aria-label={lang === 'en' ? 'Close guide' : 'গাইড বন্ধ করুন'}
+            title={lang === 'en' ? 'Close guide' : 'বন্ধ করুন'}
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-amber-100/75 transition-colors hover:bg-white/15 hover:text-white"
           >
-            <span>
-              {isLast
-                ? lang === 'en'
-                  ? 'Got it'
-                  : 'বুঝেছি'
-                : lang === 'en'
-                ? 'Next'
-                : 'পরবর্তী'}
-            </span>
-            {!isLast && <ChevronRight className="h-3.5 w-3.5" />}
+            <X className="h-4 w-4" />
           </button>
         </div>
+      </div>
+
+      {/* Dynamic Progress Bar */}
+      <div className="mt-3">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-amber-300 via-rose-400 to-pink-400 transition-all duration-500"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+
+        {/* 10-Step Sequential Status Track (Active, Completed, Upcoming/Locked) */}
+        <div
+          className="mt-2.5 grid grid-cols-10 gap-1"
+          role="tablist"
+          aria-label={lang === 'en' ? 'Workflow steps 1 to 10' : 'ধাপ ১ থেকে ১০'}
+        >
+          {GUIDED_WORKFLOW_STEPS.map((item, idx) => {
+            const num = item.stepNumber;
+            const isCompleted = completedSteps.includes(num);
+            const isActive = num === stepNumber;
+            const isReachable = num <= maxReachableStep;
+
+            return (
+              <button
+                key={num}
+                type="button"
+                disabled={!isReachable}
+                onClick={() => {
+                  if (!isReachable) return;
+                  soundEngine.playTap();
+                  onStepChange(idx);
+                }}
+                title={
+                  isReachable
+                    ? `${num}. ${item.title[lang]}`
+                    : lang === 'en'
+                    ? `Complete earlier steps to unlock Step ${num}`
+                    : `ধাপ ${num} খুলতে আগের ধাপ সম্পন্ন করুন`
+                }
+                aria-label={`${lang === 'en' ? 'Step' : 'ধাপ'} ${num}: ${item.title[lang]}`}
+                aria-selected={isActive}
+                className={`flex h-7 items-center justify-center rounded-lg border text-[11px] font-semibold tabular-nums transition-all ${
+                  isActive
+                    ? 'border-amber-300 bg-amber-300 text-[#0a1624] shadow-[0_0_12px_rgba(253,224,71,0.5)]'
+                    : isCompleted
+                    ? 'border-emerald-300/45 bg-emerald-400/20 text-emerald-200 hover:bg-emerald-400/30'
+                    : isReachable
+                    ? 'border-white/25 bg-white/10 text-amber-100 hover:bg-white/20'
+                    : 'cursor-not-allowed border-white/10 bg-white/[0.03] text-white/30'
+                }`}
+              >
+                {isCompleted && !isActive ? (
+                  <Check className="h-3 w-3" />
+                ) : !isReachable ? (
+                  <Lock className="h-2.5 w-2.5 opacity-60" />
+                ) : (
+                  num
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Single Active Step Body (Animated Smoothly per Step) */}
+      <div key={stepNumber} className="animate-gift-reveal mt-4 space-y-3">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-display text-lg font-semibold leading-snug text-white sm:text-xl">
+              {stepNumber}. {activeStep.title[lang]}
+            </h3>
+            {isCurrentStepCompleted ? (
+              <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-300/40 bg-emerald-400/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-200">
+                <CheckCircle2 className="h-3 w-3" />
+                <span>{lang === 'en' ? 'Completed' : 'সম্পন্ন'}</span>
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded-lg border border-amber-300/35 bg-amber-300/10 px-2 py-0.5 text-[11px] font-semibold text-amber-200">
+                <Compass className="h-3 w-3" />
+                <span>{lang === 'en' ? 'Active' : 'চলমান'}</span>
+              </span>
+            )}
+          </div>
+
+          <p className="mt-1.5 text-xs leading-relaxed text-amber-100/80 sm:text-sm">
+            {activeStep.description[lang]}
+          </p>
+        </div>
+
+        {/* Dedicated Instructions Panel */}
+        <div className="rounded-2xl border border-amber-300/20 bg-white/[0.04] p-3.5">
+          <p className="text-[11px] font-semibold tracking-wide text-amber-200">
+            {lang === 'en' ? 'What to do in this step' : 'এই ধাপে করণীয়'}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-white/95 sm:text-sm">
+            {activeStep.instructions[lang]}
+          </p>
+          <p className="mt-2 border-t border-white/10 pt-2 text-[11px] leading-relaxed text-amber-100/65">
+            {activeStep.actionHint[lang]}
+          </p>
+        </div>
+
+        {/* Step Completion Action & Optional Synced Chapter Link */}
+        <div className="flex flex-wrap items-center gap-2">
+          {isCurrentStepCompleted ? (
+            <div className="flex flex-1 items-center gap-2 rounded-xl border border-emerald-300/35 bg-emerald-400/10 px-3 py-2.5 text-xs font-medium text-emerald-100">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />
+              <span>
+                {lang === 'en'
+                  ? `Step ${stepNumber} completed`
+                  : `ধাপ ${stepNumber} সম্পন্ন হয়েছে`}
+              </span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playChime();
+                onMarkStepComplete(stepNumber);
+              }}
+              className="flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl border border-amber-300/45 bg-amber-300/15 px-3.5 py-2 text-xs font-semibold text-amber-100 transition-all hover:bg-amber-300/25 active:scale-[0.99] whitespace-nowrap"
+            >
+              <Check className="h-4 w-4 text-amber-300" />
+              <span>
+                {lang === 'en' ? 'Mark Step Completed' : 'ধাপটি সম্পন্ন চিহ্নিত করুন'}
+              </span>
+            </button>
+          )}
+
+          {currentLevel !== stepNumber && stepNumber <= highestLevel && (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playTap();
+                onJumpToChapter(stepNumber);
+              }}
+              className="inline-flex min-h-[42px] items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-amber-100 transition-colors hover:bg-white/15 whitespace-nowrap shrink-0"
+            >
+              <span>
+                {lang === 'en' ? `Open Ch. ${stepNumber}` : `পর্ব ${stepNumber} দেখুন`}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+
+        {!isCurrentStepCompleted && (
+          <p className="text-[11px] text-amber-100/60">
+            {isLast
+              ? lang === 'en'
+                ? 'Complete Step 10 above to unlock "Complete Guide".'
+                : '"গাইড সম্পন্ন করুন" খুলতে উপরের ধাপ ১০ সম্পন্ন করুন।'
+              : lang === 'en'
+              ? `Complete Step ${stepNumber} above (or finish Chapter ${stepNumber} on the page) to unlock Next Step.`
+              : `পরবর্তী ধাপে যেতে উপরের ধাপ ${stepNumber} সম্পন্ন করুন অথবা পর্ব ${stepNumber} শেষ করুন।`}
+          </p>
+        )}
+      </div>
+
+      {/* Sequential Navigation Footer */}
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3.5">
+        <button
+          type="button"
+          disabled={isFirst}
+          onClick={() => {
+            if (isFirst) return;
+            soundEngine.playTap();
+            onStepChange(safeIndex - 1);
+          }}
+          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+            isFirst
+              ? 'cursor-not-allowed border-white/10 bg-white/[0.03] text-amber-100/35'
+              : 'border-white/15 bg-white/5 text-amber-100 hover:bg-white/15'
+          }`}
+        >
+          <ChevronLeft className="h-4 w-4" />
+          <span>{lang === 'en' ? 'Previous Step' : 'আগের ধাপ'}</span>
+        </button>
+
+        {!isLast ? (
+          <button
+            type="button"
+            disabled={!isCurrentStepCompleted}
+            onClick={() => {
+              if (!isCurrentStepCompleted) return;
+              soundEngine.playTap();
+              onStepChange(safeIndex + 1);
+            }}
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+              isCurrentStepCompleted
+                ? 'bg-gradient-to-r from-amber-300 via-rose-400 to-pink-400 text-[#0a1624] shadow-[0_8px_22px_-6px_rgba(251,191,36,0.55)] hover:scale-[1.02] active:scale-95'
+                : 'cursor-not-allowed border border-white/10 bg-white/10 text-white/40'
+            }`}
+          >
+            {!isCurrentStepCompleted && <Lock className="h-3.5 w-3.5" />}
+            <span>{lang === 'en' ? 'Next Step' : 'পরবর্তী ধাপ'}</span>
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            disabled={!allStepsCompleted}
+            onClick={() => {
+              if (!allStepsCompleted) return;
+              soundEngine.playFanfare();
+              onCompleteGuide();
+            }}
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+              allStepsCompleted
+                ? 'bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 text-[#0a1624] shadow-[0_8px_24px_-6px_rgba(52,211,153,0.65)] hover:scale-[1.02] active:scale-95'
+                : 'cursor-not-allowed border border-white/10 bg-white/10 text-white/40'
+            }`}
+          >
+            {!allStepsCompleted ? (
+              <Lock className="h-3.5 w-3.5" />
+            ) : (
+              <Sparkles className="h-3.5 w-3.5" />
+            )}
+            <span>{lang === 'en' ? 'Complete Guide' : 'গাইড সম্পন্ন করুন'}</span>
+          </button>
+        )}
       </div>
     </aside>
   );
