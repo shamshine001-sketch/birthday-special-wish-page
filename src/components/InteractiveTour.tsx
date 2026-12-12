@@ -77,7 +77,7 @@ const TOUR_STEPS: TourStep[] = [
       bn: 'প্রতিটি অধ্যায়ের ছোট কাজ শেষ করলেই পরের অধ্যায় খুলবে। আগে খোলা অধ্যায়ে উপরের ডট বা ব্যাক বাটনে ফিরতে পারবেন।',
     },
     nextTip: {
-      en: 'Each chapter also carries a quiet du’a for Mitaly right below the card.',
+      en: 'Each chapter also carries a quiet du’a for Mitali right below the card.',
       bn: 'প্রতিটি অধ্যায়ের নিচে মিতালির জন্য একটি সুন্দর দোয়া রয়েছে।',
     },
     icon: <Navigation className="h-4 w-4 text-amber-200" />,

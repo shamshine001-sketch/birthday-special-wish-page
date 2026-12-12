@@ -287,18 +287,112 @@
   animation: slideInSide 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Premium Glassmorphism Surface — Adapts Dynamically Per Chapter */
+@keyframes giftLidPop {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  45% {
+    transform: translateY(-16px) rotate(-18deg) scale(1.06);
+  }
+  100% {
+    transform: translateY(-10px) rotate(-13deg) scale(0.96);
+  }
+}
+
+@keyframes chestBeamRise {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.25) scaleX(0.7);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleY(1.05) scaleX(1.05);
+  }
+  100% {
+    opacity: 0.72;
+    transform: scaleY(1) scaleX(1);
+  }
+}
+
+@keyframes catchRipple {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4);
+  }
+}
+
+@keyframes frameGlowSpin {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes loadingSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-gift-lid-pop {
+  animation: giftLidPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-chest-beam {
+  animation: chestBeamRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: bottom center;
+}
+
+.animate-catch-ripple {
+  animation: catchRipple 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-frame-glow {
+  background-size: 200% 200%;
+  animation: frameGlowSpin 6s ease infinite;
+}
+
+.animate-loading-sweep {
+  animation: loadingSweep 1.6s ease-in-out infinite;
+}
+
+@keyframes galleryCrossfade {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-gallery-fade {
+  animation: galleryCrossfade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Premium Version 2.0 Glassmorphism Surface — Luminous Pastel + Chapter Theme */
 .glass-panel {
   background: var(
     --panel-bg,
-    linear-gradient(145deg, rgba(253, 244, 232, 0.09), rgba(20, 42, 60, 0.36))
+    linear-gradient(145deg, rgba(251, 207, 232, 0.11), rgba(167, 139, 250, 0.10) 45%, rgba(30, 41, 82, 0.42))
   );
-  backdrop-filter: blur(20px) saturate(130%);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
-  border: 1px solid var(--panel-border, rgba(245, 199, 107, 0.24));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid var(--panel-border, rgba(249, 168, 212, 0.30));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    var(--panel-glow, 0 24px 60px -16px rgba(4, 10, 20, 0.72));
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 0 28px rgba(232, 121, 249, 0.05),
+    var(--panel-glow, 0 26px 68px -18px rgba(10, 8, 30, 0.78));
   transition:
     background 0.6s ease,
     border-color 0.5s ease,
@@ -308,15 +402,19 @@
 .glass-card {
   background: var(
     --card-bg,
-    linear-gradient(155deg, rgba(253, 244, 232, 0.08), rgba(16, 36, 52, 0.30))
+    linear-gradient(155deg, rgba(253, 242, 248, 0.09), rgba(139, 92, 246, 0.08) 50%, rgba(23, 37, 84, 0.34))
   );
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
-  border: 1px solid var(--card-border, rgba(245, 199, 107, 0.18));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px) saturate(128%);
+  -webkit-backdrop-filter: blur(16px) saturate(128%);
+  border: 1px solid var(--card-border, rgba(221, 214, 254, 0.22));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 30px -14px rgba(10, 6, 28, 0.55);
   transition:
     background 0.5s ease,
-    border-color 0.45s ease;
+    border-color 0.45s ease,
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
 }
 
 /* Custom subtle scrollbars */
@@ -328,11 +426,11 @@
   background: rgba(11, 22, 35, 0.5);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(245, 199, 107, 0.35);
+  background: linear-gradient(180deg, rgba(244, 114, 182, 0.45), rgba(167, 139, 250, 0.45));
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 199, 107, 0.55);
+  background: linear-gradient(180deg, rgba(244, 114, 182, 0.7), rgba(167, 139, 250, 0.7));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -345,7 +443,23 @@
   .animate-shimmer,
   .animate-pulse-soft,
   .animate-crowd-cheer,
-  .animate-arm-cheer {
+  .animate-arm-cheer,
+  .animate-frame-glow,
+  .animate-loading-sweep {
     animation: none !important;
+  }
+
+  .animate-page-enter,
+  .animate-gift-reveal,
+  .animate-pop-card,
+  .animate-slide-in-side,
+  .animate-gift-lid-pop,
+  .animate-chest-beam,
+  .animate-catch-ripple,
+  .animate-gallery-fade,
+  .animate-smoke-a,
+  .animate-smoke-b {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
   }
 }

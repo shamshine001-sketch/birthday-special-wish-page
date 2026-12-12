@@ -55,8 +55,16 @@ export const Level3Gifts: React.FC<Level3GiftsProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <div className="tabular-nums text-sm font-semibold text-amber-200 whitespace-nowrap">
-              {lang === 'en' ? `Opened: ${openedIds.length} / 10` : `খোলা হয়েছে: ${openedIds.length} / ১০`}
+            <div className="flex items-center gap-2.5">
+              <div className="h-2 w-24 overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-pink-400 via-amber-300 to-emerald-300 transition-all duration-500"
+                  style={{ width: `${(openedIds.length / LEVEL_3_GIFTS.length) * 100}%` }}
+                />
+              </div>
+              <div className="tabular-nums text-sm font-semibold text-amber-200 whitespace-nowrap">
+                {openedIds.length} / 10
+              </div>
             </div>
             {!allOpened && (
               <button
@@ -89,11 +97,25 @@ export const Level3Gifts: React.FC<Level3GiftsProps> = ({
               >
                 {/* Gift Box Always on Top */}
                 <div className="relative mb-3 flex flex-col items-center pt-2">
+                  {/* Soft Radial Glow Halo & Unwrap Ring When Opened */}
+                  {isOpened && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-0 left-1/2 h-16 w-16 -translate-x-1/2 rounded-full bg-amber-300/25 blur-xl"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="animate-catch-ripple pointer-events-none absolute top-7 left-1/2 h-12 w-12 rounded-full border border-amber-300/60"
+                      />
+                    </>
+                  )}
+
                   {/* Floating Unique Meaning-Matched Emoji When Opened */}
                   <div
-                    className={`mb-1.5 flex h-10 w-10 items-center justify-center rounded-full text-2xl transition-all duration-500 ${
+                    className={`relative z-10 mb-1.5 flex h-11 w-11 items-center justify-center rounded-full text-2xl transition-all duration-500 ${
                       isOpened
-                        ? 'scale-110 bg-amber-300/20 opacity-100 shadow-[0_0_20px_rgba(251,191,36,0.45)]'
+                        ? 'animate-float-slow scale-110 bg-gradient-to-br from-amber-300/30 to-pink-400/25 opacity-100 shadow-[0_0_24px_rgba(251,191,36,0.55)]'
                         : 'scale-75 opacity-0 h-0 mb-0 overflow-hidden'
                     }`}
                     aria-hidden={!isOpened}
@@ -101,13 +123,13 @@ export const Level3Gifts: React.FC<Level3GiftsProps> = ({
                     {gift.emoji}
                   </div>
 
-                  {/* Gift Box Visual (Lid tilts open once unwrapped) */}
+                  {/* Gift Box Visual (Lid pops and tilts open once unwrapped) */}
                   <div className="relative flex flex-col items-center">
                     {/* Ribbon Lid */}
                     <div
-                      className={`relative z-20 h-3.5 w-16 rounded-md bg-gradient-to-r ${gift.boxColor} border border-white/25 shadow-md transition-transform duration-500 ${
+                      className={`relative z-20 h-3.5 w-16 rounded-md bg-gradient-to-r ${gift.boxColor} border border-white/30 shadow-md transition-transform duration-500 ${
                         isOpened
-                          ? '-translate-y-2 -rotate-12 scale-95 opacity-85'
+                          ? 'animate-gift-lid-pop opacity-90'
                           : 'group-hover:-translate-y-0.5'
                       }`}
                     >
@@ -118,10 +140,13 @@ export const Level3Gifts: React.FC<Level3GiftsProps> = ({
 
                     {/* Box Base */}
                     <div
-                      className={`relative -mt-0.5 flex h-12 w-14 items-center justify-center rounded-b-xl bg-gradient-to-br ${gift.boxColor} shadow-lg transition-transform duration-300 ${
-                        isOpened ? 'scale-95 opacity-90' : 'group-hover:scale-105'
+                      className={`relative -mt-0.5 flex h-12 w-14 items-center justify-center overflow-hidden rounded-b-xl bg-gradient-to-br ${gift.boxColor} shadow-lg transition-transform duration-300 ${
+                        isOpened ? 'scale-95 opacity-95' : 'group-hover:scale-105'
                       }`}
                     >
+                      {!isOpened && (
+                        <span className="animate-shimmer pointer-events-none absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                      )}
                       <span
                         className={`absolute inset-y-0 left-1/2 w-2.5 -translate-x-1/2 ${gift.ribbonColor} opacity-85`}
                       />

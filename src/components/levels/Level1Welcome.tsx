@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, Crown, Moon, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Check, Crown, Images, Moon, Sparkles, X } from 'lucide-react';
 import {
   BISMILLAH_OPENING,
   Lang,
@@ -24,6 +24,7 @@ interface Level1WelcomeProps {
   onSelectDrink: (drink: DrinkChoice) => void;
   onStart: () => void;
   onUnlockEasterEgg: (id: string) => void;
+  onOpenGallery?: () => void;
 }
 
 export const Level1Welcome: React.FC<Level1WelcomeProps> = ({
@@ -35,6 +36,7 @@ export const Level1Welcome: React.FC<Level1WelcomeProps> = ({
   onSelectDrink,
   onStart,
   onUnlockEasterEgg,
+  onOpenGallery,
 }) => {
   const [crownTaps, setCrownTaps] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -249,18 +251,18 @@ export const Level1Welcome: React.FC<Level1WelcomeProps> = ({
 
           {/* Single Permanent Top-Frame Photo (Always Visible to Every Visitor) */}
           <div className="order-first flex flex-col items-center justify-center lg:order-last">
-            <div className="animate-float-slow relative flex h-64 w-56 flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-amber-200/35 bg-gradient-to-b from-amber-300/15 via-teal-500/10 to-rose-500/15 p-3 shadow-2xl sm:h-72 sm:w-64">
+            <div className="animate-float-slow animate-frame-glow relative flex h-64 w-56 flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-pink-200/45 bg-gradient-to-br from-pink-400/25 via-purple-400/20 to-sky-400/25 p-3 shadow-[0_24px_60px_-14px_rgba(236,72,153,0.45)] sm:h-72 sm:w-64">
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                aria-label={lang === 'en' ? 'View Mitaly portrait' : 'মিতালির ছবি দেখো'}
+                aria-label={lang === 'en' ? 'View Mitali portrait' : 'মিতালির ছবি দেখো'}
                 className="group relative h-full w-full overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#12263a] via-[#1c354c] to-[#261a36]"
               >
                 {!heroError ? (
                   <img
                     ref={heroImgRef}
                     src={PERMANENT_HERO_PHOTO_URL}
-                    alt={lang === 'en' ? 'Mitaly portrait' : 'মিতালির ছবি'}
+                    alt={lang === 'en' ? 'Mitali portrait' : 'মিতালির ছবি'}
                     referrerPolicy="no-referrer"
                     loading="eager"
                     decoding="sync"
@@ -275,7 +277,7 @@ export const Level1Welcome: React.FC<Level1WelcomeProps> = ({
                   <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center">
                     <Crown className="h-9 w-9 text-amber-200/90" />
                     <span className="font-display text-sm font-semibold text-amber-100">
-                      {lang === 'en' ? 'Mitaly · Sweet 16' : 'মিতালি · ১৬তম জন্মদিন'}
+                      {lang === 'en' ? 'Mitali · Sweet 16' : 'মিতালি · ১৬তম জন্মদিন'}
                     </span>
                   </div>
                 )}
@@ -288,6 +290,19 @@ export const Level1Welcome: React.FC<Level1WelcomeProps> = ({
                 ? 'Tap the crown 3 times for a hidden du’a note'
                 : 'গোপন বার্তার জন্য মুকুটে ৩ বার ট্যাপ করো'}
             </p>
+            {onOpenGallery && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playTap();
+                  onOpenGallery();
+                }}
+                className="mt-2.5 inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-pink-200/30 bg-pink-400/10 px-3.5 py-1.5 text-xs font-medium text-pink-100 transition-colors hover:bg-pink-400/20"
+              >
+                <Images className="h-3.5 w-3.5 text-pink-200" />
+                <span>{lang === 'en' ? 'Keepsake Photo Gallery' : 'স্মৃতির ফটো গ্যালারি'}</span>
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -298,7 +313,7 @@ export const Level1Welcome: React.FC<Level1WelcomeProps> = ({
           <div className="glass-panel relative w-full max-w-2xl rounded-3xl p-4 sm:p-6">
             <div className="mb-3 flex items-center justify-between gap-4">
               <p className="truncate font-display text-lg font-semibold text-white">
-                {lang === 'en' ? 'Mitaly · Sweet 16' : 'মিতালি · ১৬তম জন্মদিন'}
+                {lang === 'en' ? 'Mitali · Sweet 16' : 'মিতালি · ১৬তম জন্মদিন'}
               </p>
               <button
                 type="button"
@@ -311,7 +326,7 @@ export const Level1Welcome: React.FC<Level1WelcomeProps> = ({
             </div>
             <img
               src={PERMANENT_HERO_PHOTO_URL}
-              alt={lang === 'en' ? 'Mitaly portrait' : 'মিতালির ছবি'}
+              alt={lang === 'en' ? 'Mitali portrait' : 'মিতালির ছবি'}
               referrerPolicy="no-referrer"
               className="mx-auto max-h-[70vh] w-auto rounded-2xl object-contain"
             />

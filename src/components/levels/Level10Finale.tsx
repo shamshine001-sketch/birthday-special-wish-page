@@ -20,6 +20,7 @@ import { soundEngine } from '../../utils/soundEngine';
 import { ClosingLetterEmblems } from '../ClosingLetterEmblems';
 import { FinalSecretNote } from '../FinalSecretNote';
 import { ButterflySvg } from '../FloatingDecorations';
+import { PhotoGallery } from '../PhotoGallery';
 
 interface Level10FinaleProps {
   lang: Lang;
@@ -314,12 +315,12 @@ export const Level10Finale: React.FC<Level10FinaleProps> = ({
 
         {/* Sweet 16 Crest */}
         <div className="my-8 flex justify-center">
-          <div className="animate-float-slow flex h-44 w-44 flex-col items-center justify-center rounded-full border-2 border-amber-300/50 bg-gradient-to-br from-teal-500/20 via-amber-400/20 to-rose-500/25 shadow-[0_0_55px_rgba(251,191,36,0.35)]">
+          <div className="animate-float-slow animate-frame-glow flex h-44 w-44 flex-col items-center justify-center rounded-full border-2 border-pink-300/55 bg-gradient-to-br from-pink-500/20 via-purple-400/20 to-sky-400/25 shadow-[0_0_55px_rgba(244,114,182,0.38)]">
             <span className="font-display text-5xl font-bold text-amber-200">
               {lang === 'en' ? '16' : '১৬'}
             </span>
             <span className="mt-1 font-display text-base text-white">
-              {lang === 'en' ? 'Mitaly' : 'মিতালি'}
+              {lang === 'en' ? 'Mitali' : 'মিতালি'}
             </span>
           </div>
         </div>
@@ -383,6 +384,9 @@ export const Level10Finale: React.FC<Level10FinaleProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Upgraded Keepsake Photo Gallery with Multi-Upload & Auto Slideshow */}
+      <PhotoGallery lang={lang} />
 
       {/* 5 Themed Closing Letter Emblems with Static Top Photos */}
       <ClosingLetterEmblems lang={lang} />

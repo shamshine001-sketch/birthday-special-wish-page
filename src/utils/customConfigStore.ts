@@ -26,7 +26,7 @@ export interface SharedKeepsakeConfig {
 const STORAGE_KEY = 'mitaly_islamic_romantic_keepsake_v1';
 
 export const DEFAULT_CUSTOM_MESSAGES: CustomMessagesConfig = {
-  welcomeHeadline: 'Happy 16th Birthday, Mitaly',
+  welcomeHeadline: 'Happy 16th Birthday, Mitali',
   welcomeSubheadline:
     'Ten enchanting chapters, glowing lanterns, and thoughtful surprises await you tonight. Turn on a calming nasheed, pick your favorite cup below, and step into a Sweet 16 journey crafted with care by Sham-shine.',
   balloonMessages: [
@@ -44,12 +44,12 @@ export const DEFAULT_CUSTOM_MESSAGES: CustomMessagesConfig = {
   starMessages: [
     'As the dawn star greets a quiet sky, may every morning of your 16th year wake you with gentle hope and grateful peace.',
     'Even on cloudy nights, stars never stop shining—trust your quiet strength whenever you chase a bold new dream.',
-    'Among millions of constellations, some souls feel unmistakably familiar—thank you for bringing warmth and honesty into my sky, Mitaly.',
+    'Among millions of constellations, some souls feel unmistakably familiar—thank you for bringing warmth and honesty into my sky, Mitali.',
     'May unexpected discoveries, inspiring books, and joyful places keep your eyes bright with curiosity all year long.',
     'Under this midnight canopy, Sham-shine leaves one steady wish: may tranquility and sincere affection always stay beside you.',
   ],
   butterflyMessages: [
-    'Happy Birthday, Mitaly! Today is a gentle reminder of how wonderfully rare your heart is. May your sixteenth year blossom with unhurried mornings, peaceful thoughts, and every honest wish you quietly carry.',
+    'Happy Birthday, Mitali! Today is a gentle reminder of how wonderfully rare your heart is. May your sixteenth year blossom with unhurried mornings, peaceful thoughts, and every honest wish you quietly carry.',
     'Simple talks and spontaneous laughs with you stay tucked in memory like pressed petals inside a favorite book. Thank you for turning everyday conversations into moments I always look forward to.',
     'There is a rare peace in knowing someone sees your true self and stands beside you with patience and respect. You hold a deeply trusted place in my life—a loyal friendship built on sincerity that never fades.',
     'As you blow out the candles today, may every hidden worry drift away effortlessly while fresh ease, bright confidence, and warm blessings gather around your next chapter.',

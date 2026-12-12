@@ -52,6 +52,15 @@ interface TrailParticle {
   twinklePhase: number;
 }
 
+interface PopRing {
+  x: number;
+  y: number;
+  radius: number;
+  maxRadius: number;
+  alpha: number;
+  color: string;
+}
+
 const BALLOON_PALETTES: BalloonPaletteItem[] = [
   { gradient: 'from-rose-400 to-pink-600', glow: '#fb7185', spark: '#fda4af' },
   { gradient: 'from-amber-300 to-orange-500', glow: '#fbbf24', spark: '#fde68a' },
@@ -114,6 +123,7 @@ export const Level5Balloons: React.FC<Level5BalloonsProps> = ({
     Array.from({ length: 8 }, (_, i) => createBalloonPhysics(i + 1, i, false))
   );
   const trailParticlesRef = useRef<TrailParticle[]>([]);
+  const popRingsRef = useRef<PopRing[]>([]);
 
   useEffect(() => {
     const arena = arenaRef.current;
@@ -236,6 +246,28 @@ export const Level5Balloons: React.FC<Level5BalloonsProps> = ({
         ctx.restore();
       }
 
+      // Render smooth expanding pop-ring ripples
+      const rings = popRingsRef.current;
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const ring = rings[i];
+        ring.radius += (ring.maxRadius - ring.radius) * 0.16 + 0.9;
+        ring.alpha -= 0.032;
+        if (ring.alpha <= 0.02) {
+          rings.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = ring.alpha;
+        ctx.strokeStyle = ring.color;
+        ctx.lineWidth = 2.2;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = ring.color;
+        ctx.beginPath();
+        ctx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(step);
       }
@@ -266,10 +298,18 @@ export const Level5Balloons: React.FC<Level5BalloonsProps> = ({
       const currentPhys = physicsRef.current[physIndex];
       const palette = BALLOON_PALETTES[meta.paletteIndex];
 
-      // Spawn a gentle burst of glowing trail embers inside the sky arena where it popped
+      // Spawn a gentle burst of glowing trail embers + pop ring inside the sky arena
       if (arena && !prefersReducedMotion) {
         const px = (currentPhys.x / 100) * arena.clientWidth;
         const py = (currentPhys.y / 100) * arena.clientHeight;
+        popRingsRef.current.push({
+          x: px,
+          y: py,
+          radius: 10,
+          maxRadius: 56,
+          alpha: 0.85,
+          color: palette.spark,
+        });
         for (let k = 0; k < 14; k++) {
           const angle = (Math.PI * 2 * k) / 14 + Math.random() * 0.3;
           const speed = 0.8 + Math.random() * 1.9;
@@ -434,7 +474,7 @@ export const Level5Balloons: React.FC<Level5BalloonsProps> = ({
 
               <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-rose-700/80">
                 <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
-                <span>{lang === 'en' ? 'For Mitaly · From Sham-shine' : 'মিতালির জন্য · শাম-শাইন'}</span>
+                <span>{lang === 'en' ? 'For Mitali · From Sham-shine' : 'মিতালির জন্য · শাম-শাইন'}</span>
               </div>
             </div>
           )}

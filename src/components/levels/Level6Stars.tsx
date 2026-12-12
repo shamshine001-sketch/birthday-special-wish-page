@@ -34,6 +34,7 @@ export const Level6Stars: React.FC<Level6StarsProps> = ({
   const [activeStarId, setActiveStarId] = useState<number | null>(null);
   const [typedLength, setTypedLength] = useState(0);
   const [windowVisible, setWindowVisible] = useState(false);
+  const [starBursts, setStarBursts] = useState<{ id: number; x: number; y: number }[]>([]);
 
   const activeStar = LEVEL_6_STARS.find((s) => s.id === activeStarId);
   const activeMessage = activeStar
@@ -59,6 +60,17 @@ export const Level6Stars: React.FC<Level6StarsProps> = ({
     setActiveStarId(id);
     setTypedLength(0);
     setWindowVisible(true);
+    const star = LEVEL_6_STARS.find((s) => s.id === id);
+    if (star) {
+      const burstId = Date.now() + Math.random();
+      setStarBursts((prev) => [
+        ...prev.slice(-4),
+        { id: burstId, x: star.x, y: collectedIds.includes(id) ? 82 : star.y },
+      ]);
+      window.setTimeout(() => {
+        setStarBursts((prev) => prev.filter((b) => b.id !== burstId));
+      }, 700);
+    }
     if (!collectedIds.includes(id)) {
       const next = [...collectedIds, id];
       setCollectedIds(next);
@@ -82,8 +94,26 @@ export const Level6Stars: React.FC<Level6StarsProps> = ({
                 : 'প্রতিটি উজ্জ্বল তারায় ট্যাপ করো — তারাটি নিচে নেমে আসবে আর আলোর জানালায় রোমান্টিক বার্তা ফুটে উঠবে।'}
             </p>
           </div>
-          <div className="tabular-nums text-sm font-semibold text-amber-200 whitespace-nowrap shrink-0">
-            {lang === 'en' ? `Stars: ${collectedIds.length} / 5` : `তারা: ${collectedIds.length} / ৫`}
+          <div className="flex items-center gap-3 rounded-2xl border border-amber-300/35 bg-gradient-to-r from-amber-400/15 via-fuchsia-400/15 to-sky-400/15 px-4 py-2 shadow-[0_0_24px_rgba(251,191,36,0.2)] backdrop-blur-md shrink-0">
+            <div className="flex items-center gap-1" aria-hidden="true">
+              {LEVEL_6_STARS.map((star) => {
+                const earned = collectedIds.includes(star.id);
+                return (
+                  <Star
+                    key={star.id}
+                    className={`h-4 w-4 transition-all duration-500 ${
+                      earned
+                        ? 'scale-110 fill-amber-300 text-amber-200 drop-shadow-[0_0_8px_rgba(253,224,71,0.85)]'
+                        : 'text-amber-100/30'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+            <span className="h-4 w-px bg-white/15" aria-hidden="true" />
+            <span className="tabular-nums text-sm font-semibold text-amber-100 whitespace-nowrap">
+              {lang === 'en' ? `${collectedIds.length} / 5 Collected` : `${collectedIds.length} / ৫ সংগৃহীত`}
+            </span>
           </div>
         </div>
 
@@ -114,6 +144,16 @@ export const Level6Stars: React.FC<Level6StarsProps> = ({
             />
           ))}
 
+          {/* Star Tap Glow Burst */}
+          {starBursts.map((b) => (
+            <span
+              key={b.id}
+              aria-hidden="true"
+              style={{ left: `${b.x}%`, top: `${b.y}%` }}
+              className="animate-catch-ripple pointer-events-none absolute h-12 w-12 rounded-full border-2 border-amber-300 shadow-[0_0_24px_rgba(253,224,71,0.85)]"
+            />
+          ))}
+
           {/* Constellation SVG Lines */}
           <svg
             viewBox="0 0 100 100"
@@ -132,8 +172,8 @@ export const Level6Stars: React.FC<Level6StarsProps> = ({
                     x2={next.x}
                     y2={82}
                     stroke="#f5c76b"
-                    strokeOpacity="0.45"
-                    strokeWidth="0.5"
+                    strokeOpacity="0.55"
+                    strokeWidth="0.6"
                     strokeDasharray="1.5 1"
                   />
                 );
@@ -157,8 +197,8 @@ export const Level6Stars: React.FC<Level6StarsProps> = ({
                 className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full p-2.5 transition-all duration-1000 ease-in-out ${
                   isFallen
                     ? isActive
-                      ? 'scale-125 bg-amber-300/25 shadow-[0_0_28px_rgba(253,224,71,0.85)]'
-                      : 'scale-100 bg-amber-200/15 shadow-[0_0_18px_rgba(253,224,71,0.5)]'
+                      ? 'scale-125 bg-amber-300/25 shadow-[0_0_32px_rgba(253,224,71,0.9)]'
+                      : 'scale-100 bg-amber-200/15 shadow-[0_0_20px_rgba(253,224,71,0.55)]'
                     : 'animate-pulse-soft hover:scale-125'
                 }`}
               >

@@ -28,12 +28,13 @@ interface Particle {
 }
 
 const PALETTE = [
-  '#fb7185', // rose
-  '#f4a2b8', // soft blush
+  '#fb7185', // pastel rose
+  '#f472b6', // pink blossom
+  '#c084fc', // lavender purple
   '#f5c76b', // lantern gold
   '#fde68a', // starlight cream
+  '#93c5fd', // pastel sky blue
   '#5eead4', // gentle teal
-  '#38bdf8', // sky
   '#fdf8f2', // ivory
 ];
 
@@ -126,25 +127,47 @@ export const EffectsCanvas = forwardRef<EffectsCanvasHandle, EffectsCanvasProps>
   const spawnFirework = (tx?: number, ty?: number) => {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const x = tx ?? w * (0.18 + Math.random() * 0.64);
-    const y = ty ?? h * (0.16 + Math.random() * 0.36);
+    const x = tx ?? w * (0.16 + Math.random() * 0.68);
+    const y = ty ?? h * (0.15 + Math.random() * 0.36);
     const baseColor = PALETTE[Math.floor(Math.random() * (PALETTE.length - 1))];
-    const count = 56;
+    const accentColor = PALETTE[Math.floor(Math.random() * (PALETTE.length - 1))];
+    const outerCount = 68;
+    const innerCount = 26;
 
-    for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
-      const speed = 1.8 + Math.random() * 6.2;
+    for (let i = 0; i < outerCount; i++) {
+      const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.14;
+      const speed = 2.4 + Math.random() * 6.8;
       particlesRef.current.push({
         x,
         y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        size: 2.2 + Math.random() * 2.5,
-        color: i % 4 === 0 ? '#ffffff' : baseColor,
+        size: 2.3 + Math.random() * 2.6,
+        color: i % 5 === 0 ? '#ffffff' : i % 2 === 0 ? baseColor : accentColor,
         alpha: 1,
-        decay: 0.012 + Math.random() * 0.012,
-        gravity: 0.06,
+        decay: 0.011 + Math.random() * 0.01,
+        gravity: 0.055,
         kind: 'spark',
+        rotation: 0,
+        vRot: 0,
+      });
+    }
+
+    // Inner glowing willow ring
+    for (let i = 0; i < innerCount; i++) {
+      const angle = (Math.PI * 2 * i) / innerCount;
+      const speed = 1.1 + Math.random() * 2.1;
+      particlesRef.current.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        size: 1.8 + Math.random() * 1.4,
+        color: '#fef3c7',
+        alpha: 0.95,
+        decay: 0.014 + Math.random() * 0.008,
+        gravity: 0.04,
+        kind: 'ember',
         rotation: 0,
         vRot: 0,
       });
@@ -262,17 +285,18 @@ export const EffectsCanvas = forwardRef<EffectsCanvasHandle, EffectsCanvasProps>
     burstPetalsAndConfetti: (x, y) => spawnPetalsAndConfetti(x, y),
     launchFirework: (x, y) => spawnFirework(x, y),
     launchSkyAccent: (x, y) => spawnSkyAccentFirework(x, y),
-    launchShow: (count = 7) => {
+    launchShow: (count = 8) => {
       for (let i = 0; i < count; i++) {
         const t = window.setTimeout(() => {
           spawnFirework();
           if (i % 2 === 0) {
-            spawnConfetti(window.innerWidth * (0.25 + Math.random() * 0.5), window.innerHeight * 0.3, 30);
+            spawnConfetti(window.innerWidth * (0.2 + Math.random() * 0.6), window.innerHeight * 0.28, 36);
           }
           if (i % 3 === 0) {
+            spawnPetalsAndConfetti(window.innerWidth * (0.25 + Math.random() * 0.5), window.innerHeight * 0.36);
             spawnSkyAccentFirework();
           }
-        }, i * 340);
+        }, i * 310);
         timersRef.current.push(t);
       }
     },

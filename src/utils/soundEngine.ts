@@ -67,8 +67,10 @@ export const NASHEED_PLAYLIST: NasheedTrack[] = [
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
+  private masterGain: GainNode | null = null;
   private musicEnabled = false;
   private sfxEnabled = true;
+  private volume = 0.75;
   private musicTimer: number | null = null;
   private noteIndex = 0;
   private currentTrackIndex = 0;
@@ -81,11 +83,39 @@ class SoundEngine {
         (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return null;
       this.ctx = new AudioCtx();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+      this.masterGain.connect(this.ctx.destination);
     }
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
     }
     return this.ctx;
+  }
+
+  private getOutputNode(ctx: AudioContext): AudioNode {
+    if (!this.masterGain) {
+      this.masterGain = ctx.createGain();
+      this.masterGain.gain.setValueAtTime(this.volume, ctx.currentTime);
+      this.masterGain.connect(ctx.destination);
+    }
+    return this.masterGain;
+  }
+
+  public setVolume(nextVolume: number) {
+    const clamped = Math.max(0, Math.min(1, Number.isFinite(nextVolume) ? nextVolume : 0.75));
+    this.volume = clamped;
+    if (this.ctx && this.masterGain) {
+      try {
+        this.masterGain.gain.setTargetAtTime(clamped, this.ctx.currentTime, 0.02);
+      } catch {
+        this.masterGain.gain.value = clamped;
+      }
+    }
+  }
+
+  public getVolume(): number {
+    return this.volume;
   }
 
   public setMusicEnabled(enabled: boolean) {
@@ -128,11 +158,11 @@ class SoundEngine {
     osc.frequency.setValueAtTime(freq, now);
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.035);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), now + 0.035);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.getOutputNode(ctx));
 
     osc.start(now);
     osc.stop(now + duration + 0.05);
@@ -149,8 +179,8 @@ class SoundEngine {
       const freq = track.notes[this.noteIndex % track.notes.length];
       if (freq > 0) {
         // Warm soft oud/flute-like blended tone
-        this.playTone(freq, 0.72, 'sine', 0.045);
-        this.playTone(freq * track.harmonyRatio, 0.9, 'triangle', 0.022);
+        this.playTone(freq, 0.72, 'sine', 0.048);
+        this.playTone(freq * track.harmonyRatio, 0.9, 'triangle', 0.024);
       }
       this.noteIndex++;
       this.musicTimer = window.setTimeout(playStep, track.tempoMs);
@@ -173,6 +203,29 @@ class SoundEngine {
     this.playTone(1174.66, 0.45, 'triangle', 0.05, 0.14);
   }
 
+  public playGiftOpen() {
+    if (!this.sfxEnabled) return;
+    this.playTone(587.33, 0.22, 'triangle', 0.065, 0);
+    this.playTone(739.99, 0.26, 'sine', 0.065, 0.06);
+    this.playTone(880.0, 0.32, 'sine', 0.065, 0.12);
+    this.playTone(1174.66, 0.48, 'sine', 0.05, 0.18);
+  }
+
+  public playButterflyCatch() {
+    if (!this.sfxEnabled) return;
+    this.playTone(783.99, 0.18, 'sine', 0.055, 0);
+    this.playTone(987.77, 0.22, 'sine', 0.055, 0.05);
+    this.playTone(1318.51, 0.32, 'triangle', 0.045, 0.1);
+  }
+
+  public playTreasureOpen() {
+    if (!this.sfxEnabled) return;
+    const chord = [392.0, 493.88, 587.33, 783.99, 987.77, 1174.66];
+    chord.forEach((f, i) => {
+      this.playTone(f, 0.72, i % 2 === 0 ? 'triangle' : 'sine', 0.058, i * 0.065);
+    });
+  }
+
   public playPop() {
     if (!this.sfxEnabled) return;
     const ctx = this.ensureContext();
@@ -181,12 +234,12 @@ class SoundEngine {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(320, now);
-    osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
-    gain.gain.setValueAtTime(0.09, now);
+    osc.frequency.setValueAtTime(340, now);
+    osc.frequency.exponentialRampToValueAtTime(820, now + 0.085);
+    gain.gain.setValueAtTime(0.095, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.getOutputNode(ctx));
     osc.start(now);
     osc.stop(now + 0.12);
   }
@@ -201,17 +254,20 @@ class SoundEngine {
 
   public playCandleLight(step = 0) {
     if (!this.sfxEnabled) return;
-    const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5];
-    const freq = scale[step % scale.length];
-    this.playTone(freq, 0.38, 'sine', 0.08, 0);
-    this.playTone(freq * 2, 0.25, 'sine', 0.03, 0.04);
+    const scale = [
+      392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 698.46, 783.99,
+      880.0, 987.77, 1046.5, 1174.66, 1318.51, 1396.91, 1567.98, 1760.0,
+    ];
+    const freq = scale[Math.max(0, step) % scale.length];
+    this.playTone(freq, 0.36, 'sine', 0.075, 0);
+    this.playTone(freq * 1.5, 0.24, 'triangle', 0.025, 0.035);
   }
 
   public playFirework() {
     if (!this.sfxEnabled) return;
-    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
     notes.forEach((n, idx) => {
-      this.playTone(n + Math.random() * 20, 0.35, 'triangle', 0.045, idx * 0.045);
+      this.playTone(n + Math.random() * 18, 0.42, 'triangle', 0.05, idx * 0.042);
     });
   }
 
@@ -254,7 +310,7 @@ class SoundEngine {
 
     noise.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.getOutputNode(ctx));
 
     noise.start();
   }

@@ -16,7 +16,7 @@ interface Level8CakeProps {
 
 type CandleState = 'unlit' | 'lit' | 'blown';
 
-const TOTAL_CANDLES = 8;
+const TOTAL_CANDLES = 16;
 
 const STAGE_CONFETTI = Array.from({ length: 24 }, (_, i) => ({
   id: i,
@@ -197,7 +197,7 @@ export const Level8Cake: React.FC<Level8CakeProps> = ({
             <p className="mt-1 text-sm text-rose-100/80">
               {litCount === 0 && !crowdCelebrating
                 ? lang === 'en'
-                  ? 'Tap each candle on Mitaly’s cake to light it up, then blow or tap to extinguish!'
+                  ? 'Tap each candle on Mitali’s cake to light it up, then blow or tap to extinguish!'
                   : 'মিতালির কেকের প্রতিটি মোমবাতিতে ট্যাপ করে জ্বালাও, তারপর ফুঁ দিয়ে বা ট্যাপ করে নেভাও!'
                 : litCount > 0
                 ? lang === 'en'
@@ -302,8 +302,8 @@ export const Level8Cake: React.FC<Level8CakeProps> = ({
             <span>{lang === 'en' ? '16' : '১৬'}</span>
           </div>
 
-          {/* Interactive Candles Row */}
-          <div className="relative z-10 mb-[-8px] flex flex-wrap items-end justify-center gap-3 sm:gap-5">
+          {/* 16 Interactive Candles (2 Symmetrical Rows of 8 for Sweet 16) */}
+          <div className="relative z-10 -mb-2 grid w-full max-w-[20rem] grid-cols-8 items-end justify-items-center gap-x-1 gap-y-1 sm:max-w-[25rem] sm:gap-x-2">
             {candles.map((state, idx) => {
               const stripeColors = [
                 'from-rose-300 to-pink-500',
@@ -311,6 +311,7 @@ export const Level8Cake: React.FC<Level8CakeProps> = ({
                 'from-sky-200 to-indigo-400',
                 'from-fuchsia-200 to-purple-500',
               ];
+              const isBackRow = idx < 8;
               return (
                 <button
                   key={idx}
@@ -325,7 +326,9 @@ export const Level8Cake: React.FC<Level8CakeProps> = ({
                       ? `Light candle ${idx + 1}`
                       : `মোমবাতি ${idx + 1} জ্বালাও`
                   }
-                  className="group relative flex min-w-[44px] cursor-pointer flex-col items-center pt-10 focus-visible:outline-2 focus-visible:outline-amber-300"
+                  className={`group relative flex w-full min-w-[34px] cursor-pointer flex-col items-center focus-visible:outline-2 focus-visible:outline-amber-300 ${
+                    isBackRow ? 'pt-6' : '-mt-4 pt-6'
+                  }`}
                 >
                   {/* Realistic Rising Smoke When Extinguished */}
                   {state === 'blown' && smokeKeys[idx] > 0 && (
@@ -334,10 +337,10 @@ export const Level8Cake: React.FC<Level8CakeProps> = ({
                       aria-hidden="true"
                       className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2"
                     >
-                      <span className="animate-smoke-a block h-5 w-5 rounded-full bg-slate-200/55 blur-[4px]" />
-                      <span className="animate-smoke-b -mt-3 block h-6 w-4 rounded-full bg-rose-100/45 blur-[5px]" />
+                      <span className="animate-smoke-a block h-4 w-4 rounded-full bg-slate-200/55 blur-[4px]" />
+                      <span className="animate-smoke-b -mt-3 block h-5 w-3.5 rounded-full bg-rose-100/45 blur-[5px]" />
                       <span
-                        className="animate-smoke-a -mt-4 block h-4 w-6 rounded-full bg-white/40 blur-[6px]"
+                        className="animate-smoke-a -mt-3 block h-3.5 w-5 rounded-full bg-white/40 blur-[5px]"
                         style={{ animationDelay: '0.35s' }}
                       />
                     </div>
@@ -347,31 +350,41 @@ export const Level8Cake: React.FC<Level8CakeProps> = ({
                   <div className="flex h-8 items-end justify-center">
                     {state === 'lit' ? (
                       <div className="animate-candle relative flex items-center justify-center">
-                        <span className="h-6 w-4 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 shadow-[0_0_22px_rgba(251,191,36,0.95)]" />
+                        <span
+                          aria-hidden="true"
+                          className="absolute -inset-2 rounded-full bg-amber-300/40 blur-md"
+                        />
+                        <span className="relative h-6 w-3.5 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 shadow-[0_0_22px_rgba(251,191,36,0.95)]" />
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-1 h-3 w-1.5 rounded-full bg-white/95 blur-[0.4px]"
+                        />
                       </div>
                     ) : (
                       <span
-                        className={`flex h-6 w-6 items-center justify-center rounded-full border border-dashed transition-colors ${
+                        className={`flex h-5 w-5 items-center justify-center rounded-full border border-dashed transition-colors ${
                           state === 'blown'
                             ? 'border-slate-300/40 text-slate-300/60 group-hover:border-amber-200 group-hover:text-amber-200'
-                            : 'border-amber-200/40 text-amber-200/50 group-hover:border-amber-200 group-hover:text-amber-200'
+                            : 'border-amber-200/45 text-amber-200/55 group-hover:border-amber-200 group-hover:text-amber-200'
                         }`}
                       >
-                        <Flame className="h-3.5 w-3.5" />
+                        <Flame className="h-3 w-3" />
                       </span>
                     )}
                   </div>
 
                   {/* Wick */}
                   <span
-                    className={`h-2 w-0.5 ${
+                    className={`h-1.5 w-0.5 ${
                       state === 'blown' ? 'bg-slate-400' : 'bg-amber-100/80'
                     }`}
                   />
 
                   {/* Candle Body */}
                   <span
-                    className={`h-14 w-4 rounded-t-md bg-gradient-to-b ${
+                    className={`${
+                      isBackRow ? 'h-12' : 'h-11'
+                    } w-3 rounded-t-md bg-gradient-to-b sm:w-3.5 ${
                       stripeColors[idx % stripeColors.length]
                     } shadow-md transition-transform duration-200 group-hover:-translate-y-0.5`}
                   />
@@ -381,27 +394,31 @@ export const Level8Cake: React.FC<Level8CakeProps> = ({
           </div>
 
           {/* Cake Top Tier */}
-          <div className="relative z-10 h-16 w-64 rounded-t-2xl border border-rose-200/40 bg-gradient-to-b from-rose-300 via-pink-400 to-rose-500 shadow-lg sm:w-80">
-            <div className="absolute inset-x-0 top-0 h-5 rounded-t-2xl bg-gradient-to-b from-white/85 to-rose-100/75" />
-            <div className="flex h-full items-end justify-center pb-2 text-xs font-semibold tracking-wider text-white/95">
-              {lang === 'en' ? 'MITALY · SWEET 16' : 'মিতালি · শুভ ১৬'}
+          <div
+            className={`relative z-10 h-16 w-full max-w-[16rem] rounded-t-2xl border border-rose-200/45 bg-gradient-to-b from-pink-300 via-rose-400 to-fuchsia-500 shadow-lg transition-shadow duration-500 sm:max-w-[20rem] ${
+              litCount > 0 ? 'shadow-[0_-10px_40px_rgba(251,191,36,0.35)]' : ''
+            }`}
+          >
+            <div className="absolute inset-x-0 top-0 h-5 rounded-t-2xl bg-gradient-to-b from-white/90 via-rose-50/85 to-rose-100/75" />
+            <div className="flex h-full items-end justify-center pb-2 text-xs font-semibold tracking-wider text-white/95 drop-shadow">
+              {lang === 'en' ? 'MITALI · SWEET 16' : 'মিতালি · শুভ ১৬'}
             </div>
           </div>
 
           {/* Cake Bottom Tier */}
-          <div className="relative z-10 h-20 w-76 rounded-t-xl rounded-b-lg border border-amber-200/35 bg-gradient-to-b from-fuchsia-400/90 via-purple-500/90 to-rose-600/90 shadow-2xl sm:w-96">
-            <div className="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-amber-100/90 to-rose-200/70" />
+          <div className="relative z-10 h-20 w-full max-w-[19rem] rounded-t-xl rounded-b-lg border border-amber-200/40 bg-gradient-to-b from-fuchsia-400/90 via-purple-500/90 to-indigo-600/90 shadow-2xl sm:max-w-[24rem]">
+            <div className="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-amber-100/90 via-pink-100/80 to-rose-200/70" />
             <div className="flex h-full items-center justify-around px-6 pt-3 text-base">
               <span>✨</span>
               <span>🌸</span>
               <span>💖</span>
-              <span>🌸</span>
+              <span>🦋</span>
               <span>✨</span>
             </div>
           </div>
 
           {/* Cake Plate */}
-          <div className="relative z-10 h-4 w-84 rounded-full bg-gradient-to-r from-amber-200/60 via-white/80 to-amber-200/60 shadow-xl sm:w-[27rem]" />
+          <div className="relative z-10 h-4 w-full max-w-[21rem] rounded-full bg-gradient-to-r from-pink-200/60 via-white/85 to-sky-200/60 shadow-xl sm:max-w-[27rem]" />
 
           {/* Interactive Candle Controls (Light All / Blow Out / Blow via Mic) */}
           <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -412,7 +429,7 @@ export const Level8Cake: React.FC<Level8CakeProps> = ({
                 className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-amber-300/40 bg-amber-300/15 px-4 py-2 text-xs font-semibold text-amber-100 transition-colors hover:bg-amber-300/25 whitespace-nowrap shrink-0"
               >
                 <Flame className="h-4 w-4 text-amber-300" />
-                <span>{lang === 'en' ? 'Light All Candles' : 'সব মোমবাতি জ্বালাও'}</span>
+                <span>{lang === 'en' ? 'Light All 16 Candles' : '১৬টি মোমবাতি জ্বালাও'}</span>
               </button>
             )}
 

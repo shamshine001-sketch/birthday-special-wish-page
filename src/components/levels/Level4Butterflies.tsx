@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Heart, X } from 'lucide-react';
 import {
   BUTTERFLY_ENVELOPE_MESSAGES,
@@ -51,36 +51,119 @@ export const Level4Butterflies: React.FC<Level4ButterfliesProps> = ({
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const [envelopeMsgIndex, setEnvelopeMsgIndex] = useState(0);
   const [envelopeSlideKey, setEnvelopeSlideKey] = useState(0);
+  const [catchRipples, setCatchRipples] = useState<
+    { id: number; x: number; y: number; color: string }[]
+  >([]);
 
   const [butterflies, setButterflies] = useState<ActiveButterfly[]>(() =>
     Array.from({ length: 6 }, (_, i) => ({
       uid: i + 1,
-      x: 12 + ((i * 17) % 76),
-      y: 15 + ((i * 23) % 68),
+      x: 15 + ((i * 15) % 70),
+      y: 18 + ((i * 21) % 64),
       colorA: COLORS[i % COLORS.length][0],
       colorB: COLORS[i % COLORS.length][1],
       wishIndex: i % LEVEL_4_BUTTERFLIES.length,
-      scale: 0.95 + (i % 3) * 0.12,
+      scale: 0.96 + (i % 3) * 0.1,
+    }))
+  );
+
+  const butterflyElsRef = useRef<Record<number, HTMLButtonElement | null>>({});
+  const arenaRef = useRef<HTMLDivElement | null>(null);
+  const flightRef = useRef(
+    Array.from({ length: 6 }, (_, i) => ({
+      uid: i + 1,
+      cx: 20 + ((i * 13) % 60),
+      cy: 22 + ((i * 17) % 56),
+      rx: 14 + (i % 3) * 6,
+      ry: 12 + ((i + 1) % 3) * 5,
+      phase: i * 1.15,
+      speedX: 0.011 + (i % 3) * 0.003,
+      speedY: 0.015 + ((i + 1) % 3) * 0.004,
+      x: 15 + ((i * 15) % 70),
+      y: 18 + ((i * 21) % 64),
+      scale: 0.96 + (i % 3) * 0.1,
     }))
   );
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setButterflies((prev) =>
-        prev.map((b) => ({
-          ...b,
-          x: Math.max(8, Math.min(86, b.x + (Math.random() - 0.5) * 34)),
-          y: Math.max(10, Math.min(80, b.y + (Math.random() - 0.5) * 32)),
-        }))
-      );
-    }, 1500);
-    return () => clearInterval(interval);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let rafId = 0;
+
+    const tick = () => {
+      const arena = arenaRef.current;
+      const w = arena ? arena.clientWidth : 600;
+      const h = arena ? arena.clientHeight : 360;
+
+      for (const f of flightRef.current) {
+        const prevX = f.x;
+        const prevY = f.y;
+        if (!prefersReducedMotion) {
+          f.phase += 1;
+          const targetX = Math.max(
+            9,
+            Math.min(91, f.cx + Math.sin(f.phase * f.speedX) * f.rx + Math.cos(f.phase * 0.007) * 5)
+          );
+          const targetY = Math.max(
+            12,
+            Math.min(86, f.cy + Math.cos(f.phase * f.speedY) * f.ry + Math.sin(f.phase * 0.009) * 4)
+          );
+          f.x += (targetX - f.x) * 0.08;
+          f.y += (targetY - f.y) * 0.08;
+        }
+        const dx = f.x - prevX;
+        const dy = f.y - prevY;
+        const tilt = prefersReducedMotion
+          ? 0
+          : Math.max(-18, Math.min(18, dx * 22 - dy * 8));
+
+        const el = butterflyElsRef.current[f.uid];
+        if (el) {
+          const px = (f.x / 100) * w;
+          const py = (f.y / 100) * h;
+          el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) rotate(${tilt.toFixed(1)}deg) scale(${f.scale})`;
+        }
+      }
+
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    const onResize = () => {
+      if (prefersReducedMotion) tick();
+    };
+    window.addEventListener('resize', onResize);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   const catchButterfly = (b: ActiveButterfly) => {
     const nextScore = score + 1;
     setScore(nextScore);
     onScoreChange(nextScore);
+
+    const flight = flightRef.current.find((item) => item.uid === b.uid);
+    const rippleX = flight ? flight.x : b.x;
+    const rippleY = flight ? flight.y : b.y;
+
+    const rippleId = Date.now() + Math.random();
+    setCatchRipples((prev) => [
+      ...prev.slice(-6),
+      { id: rippleId, x: rippleX, y: rippleY, color: b.colorA },
+    ]);
+    window.setTimeout(() => {
+      setCatchRipples((prev) => prev.filter((r) => r.id !== rippleId));
+    }, 700);
+
+    if (flight) {
+      flight.cx = 18 + Math.random() * 64;
+      flight.cy = 20 + Math.random() * 58;
+      flight.phase += 45;
+    }
 
     const msg = LEVEL_4_BUTTERFLIES[b.wishIndex][lang];
     setUnlockedMessages((prev) => [msg, ...prev].slice(0, 5));
@@ -97,8 +180,6 @@ export const Level4Butterflies: React.FC<Level4ButterfliesProps> = ({
         item.uid === b.uid
           ? {
               ...item,
-              x: 10 + Math.random() * 76,
-              y: 12 + Math.random() * 70,
               wishIndex: (item.wishIndex + 3) % LEVEL_4_BUTTERFLIES.length,
             }
           : item
@@ -128,7 +209,10 @@ export const Level4Butterflies: React.FC<Level4ButterfliesProps> = ({
         </div>
 
         {/* Interactive Garden Arena */}
-        <div className="relative h-80 w-full overflow-hidden rounded-2xl border border-rose-200/20 bg-gradient-to-b from-[#1f1035]/80 via-[#2a1242]/75 to-[#160b29]/90 shadow-inner sm:h-96">
+        <div
+          ref={arenaRef}
+          className="relative h-80 w-full overflow-hidden rounded-2xl border border-rose-200/20 bg-gradient-to-b from-[#1f1035]/80 via-[#2a1242]/75 to-[#160b29]/90 shadow-inner sm:h-96"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-35"
@@ -138,23 +222,45 @@ export const Level4Butterflies: React.FC<Level4ButterfliesProps> = ({
             }}
           />
 
+          {catchRipples.map((r) => (
+            <span
+              key={r.id}
+              aria-hidden="true"
+              style={{
+                left: `${r.x}%`,
+                top: `${r.y}%`,
+                borderColor: r.color,
+                boxShadow: `0 0 22px ${r.color}`,
+              }}
+              className="animate-catch-ripple pointer-events-none absolute h-12 w-12 rounded-full border-2"
+            />
+          ))}
+
           {butterflies.map((b) => (
             <button
               key={b.uid}
+              ref={(el) => {
+                butterflyElsRef.current[b.uid] = el;
+              }}
               type="button"
               onClick={() => catchButterfly(b)}
               aria-label={lang === 'en' ? 'Catch butterfly' : 'প্রজাপতি ধরো'}
               style={{
-                left: `${b.x}%`,
-                top: `${b.y}%`,
-                transform: `translate(-50%, -50%) scale(${b.scale})`,
+                left: 0,
+                top: 0,
+                willChange: 'transform',
               }}
-              className="absolute flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-all duration-1000 ease-in-out hover:scale-125 focus-visible:outline-2 focus-visible:outline-amber-300"
+              className="group absolute flex h-14 w-14 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-amber-300"
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-1 rounded-full opacity-45 blur-md transition-opacity group-hover:opacity-75"
+                style={{ backgroundColor: b.colorA }}
+              />
               <ButterflySvg
                 colorA={b.colorA}
                 colorB={b.colorB}
-                className="h-11 w-11 drop-shadow-[0_4px_12px_rgba(244,114,182,0.55)]"
+                className="relative h-11 w-11 drop-shadow-[0_4px_14px_rgba(244,114,182,0.65)] transition-transform duration-150 group-hover:scale-125"
               />
             </button>
           ))}

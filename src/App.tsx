@@ -4,6 +4,8 @@ import {
   Award,
   Globe,
   HelpCircle,
+  Images,
+  RotateCcw,
   Sparkles,
   Volume2,
   VolumeX,
@@ -35,10 +37,16 @@ import {
   saveKeepsakeConfig,
   SharedKeepsakeConfig,
 } from './utils/customConfigStore';
+import {
+  clearAdventureProgress,
+  loadAdventureProgress,
+  saveAdventureProgress,
+} from './utils/progressStore';
 import { EffectsCanvas, EffectsCanvasHandle } from './components/EffectsCanvas';
 import { FloatingDecorations } from './components/FloatingDecorations';
 import { InteractiveTour } from './components/InteractiveTour';
 import { NasheedPlayerBar } from './components/NasheedPlayerBar';
+import { PhotoGallery } from './components/PhotoGallery';
 import { Level1Welcome } from './components/levels/Level1Welcome';
 import { Level2Door } from './components/levels/Level2Door';
 import { Level3Gifts } from './components/levels/Level3Gifts';
@@ -51,29 +59,37 @@ import { Level9Letter } from './components/levels/Level9Letter';
 import { Level10Finale } from './components/levels/Level10Finale';
 
 export default function App() {
+  const [initialSaved] = useState(() => loadAdventureProgress());
   const [isLoading, setIsLoading] = useState(true);
-  const [lang, setLang] = useState<Lang>('en');
-  const [currentLevel, setCurrentLevel] = useState(1);
-  const [highestLevel, setHighestLevel] = useState(1);
+  const [lang, setLang] = useState<Lang>(initialSaved.lang);
+  const [currentLevel, setCurrentLevel] = useState(initialSaved.currentLevel);
+  const [highestLevel, setHighestLevel] = useState(initialSaved.highestLevel);
   const [musicOn, setMusicOn] = useState(false);
-  const [trackIndex, setTrackIndex] = useState(0);
-  const [sfxOn, setSfxOn] = useState(true);
+  const [trackIndex, setTrackIndex] = useState(initialSaved.trackIndex);
+  const [sfxOn, setSfxOn] = useState(initialSaved.sfxOn);
+  const [volume, setVolume] = useState(initialSaved.volume);
 
   const [keepsakeConfig, setKeepsakeConfig] = useState<SharedKeepsakeConfig>(() =>
     loadKeepsakeConfig()
   );
 
-  const [unlockedBadges, setUnlockedBadges] = useState<string[]>(['welcome']);
+  const [unlockedBadges, setUnlockedBadges] = useState<string[]>(
+    initialSaved.unlockedBadges
+  );
   const [showBadgesModal, setShowBadgesModal] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [showGalleryModal, setShowGalleryModal] = useState(false);
   const [activeEasterEggId, setActiveEasterEggId] = useState<string | null>(null);
   const [toastText, setToastText] = useState<string | null>(null);
   const [showTour, setShowTour] = useState(false);
   const [tourStep, setTourStep] = useState(0);
 
-  const [journeyAnswers, setJourneyAnswers] = useState<JourneyAnswers>(() => ({
-    ...INITIAL_JOURNEY_ANSWERS,
-  }));
-  const [isJourneySubmitted, setIsJourneySubmitted] = useState(false);
+  const [journeyAnswers, setJourneyAnswers] = useState<JourneyAnswers>(
+    initialSaved.journeyAnswers
+  );
+  const [isJourneySubmitted, setIsJourneySubmitted] = useState(
+    initialSaved.isJourneySubmitted
+  );
   const locationRef = useRef<CapturedLocation>({ status: 'unavailable' });
   const locationAttemptedRef = useRef(false);
 
@@ -86,14 +102,14 @@ export default function App() {
     preloadImg.referrerPolicy = 'no-referrer';
     preloadImg.src = PERMANENT_HERO_PHOTO_URL;
 
-    const timer = window.setTimeout(() => setIsLoading(false), 650);
+    const timer = window.setTimeout(() => setIsLoading(false), 680);
     return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
     if (isLoading) return;
     try {
-      const seen = window.localStorage.getItem('mitaly_tour_seen_v1');
+      const seen = window.localStorage.getItem('mitali_tour_seen_v2');
       if (!seen) {
         const t = window.setTimeout(() => setShowTour(true), 550);
         return () => clearTimeout(t);
@@ -106,7 +122,7 @@ export default function App() {
   const handleCloseTour = useCallback(() => {
     setShowTour(false);
     try {
-      window.localStorage.setItem('mitaly_tour_seen_v1', '1');
+      window.localStorage.setItem('mitali_tour_seen_v2', '1');
     } catch {
       // Ignore storage access errors
     }
@@ -128,6 +144,34 @@ export default function App() {
   useEffect(() => {
     soundEngine.setSfxEnabled(sfxOn);
   }, [sfxOn]);
+
+  useEffect(() => {
+    soundEngine.setVolume(volume);
+  }, [volume]);
+
+  useEffect(() => {
+    saveAdventureProgress({
+      currentLevel,
+      highestLevel,
+      unlockedBadges,
+      journeyAnswers,
+      isJourneySubmitted,
+      lang,
+      sfxOn,
+      volume,
+      trackIndex,
+    });
+  }, [
+    currentLevel,
+    highestLevel,
+    unlockedBadges,
+    journeyAnswers,
+    isJourneySubmitted,
+    lang,
+    sfxOn,
+    volume,
+    trackIndex,
+  ]);
 
   const handleUpdateConfig = useCallback((next: SharedKeepsakeConfig) => {
     setKeepsakeConfig(next);
@@ -254,6 +298,19 @@ export default function App() {
     effectsRef.current?.launchShow(8);
   }, []);
 
+  const handleResetProgress = useCallback(() => {
+    soundEngine.playPop();
+    clearAdventureProgress();
+    setCurrentLevel(1);
+    setHighestLevel(1);
+    setUnlockedBadges(['welcome']);
+    setJourneyAnswers({ ...INITIAL_JOURNEY_ANSWERS });
+    setIsJourneySubmitted(false);
+    setConfirmReset(false);
+    setShowBadgesModal(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const activeEgg = EASTER_EGGS.find((e) => e.id === activeEasterEggId);
   const progressPercent = (currentLevel / 10) * 100;
   const activeTheme = getLevelTheme(currentLevel);
@@ -266,8 +323,8 @@ export default function App() {
         style={{ background: activeTheme.bgGradient }}
       >
         <FloatingDecorations intensity="calm" theme={activeTheme} />
-        <div className="relative z-10 flex max-w-md flex-col items-center space-y-5">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full border border-amber-300/40 bg-amber-300/10 shadow-[0_0_50px_rgba(245,199,107,0.3)]">
+        <div className="glass-panel relative z-10 flex w-full max-w-md flex-col items-center space-y-5 rounded-3xl p-8">
+          <div className="flex h-20 w-20 items-center justify-center rounded-full border border-pink-300/45 bg-gradient-to-br from-pink-400/20 via-purple-400/20 to-sky-400/20 shadow-[0_0_50px_rgba(244,114,182,0.4)]">
             <Sparkles className="h-9 w-9 animate-spin text-amber-200" style={{ animationDuration: '5s' }} />
           </div>
           <p
@@ -280,11 +337,17 @@ export default function App() {
           <h1 className="font-display text-2xl font-semibold text-white sm:text-3xl">
             {UI_TEXT.loadingTitle[lang]}
           </h1>
-          <p className="text-sm text-amber-100/75">{UI_TEXT.loadingSub[lang]}</p>
+          <p className="text-sm text-amber-100/80">{UI_TEXT.loadingSub[lang]}</p>
+
+          {/* Upgraded Pastel Shimmer Loading Bar */}
+          <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="animate-loading-sweep h-full w-1/2 rounded-full bg-gradient-to-r from-pink-400 via-purple-400 to-sky-300 shadow-[0_0_16px_rgba(244,114,182,0.75)]" />
+          </div>
+
           <button
             type="button"
             onClick={() => setIsLoading(false)}
-            className="mt-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2 text-xs font-medium text-amber-100 transition-colors hover:bg-white/10"
+            className="mt-1 rounded-xl border border-white/20 bg-white/10 px-5 py-2 text-xs font-medium text-amber-100 transition-colors hover:bg-white/20"
           >
             {UI_TEXT.skipLoading[lang]}
           </button>
@@ -314,32 +377,34 @@ export default function App() {
       />
       <EffectsCanvas ref={effectsRef} palette={activeTheme.particleColors} />
 
-      {/* Sleek Fixed Top-Right Islamic Nasheed Playlist Controller */}
+      {/* Sleek Fixed & Draggable Top-Right Islamic Nasheed Playlist Controller */}
       <NasheedPlayerBar
         lang={lang}
         isPlaying={musicOn}
         trackIndex={trackIndex}
+        volume={volume}
         onTogglePlay={() => setMusicOn((prev) => !prev)}
         onPrevTrack={() =>
           setTrackIndex((prev) => (prev - 1 + NASHEED_PLAYLIST.length) % NASHEED_PLAYLIST.length)
         }
         onNextTrack={() => setTrackIndex((prev) => (prev + 1) % NASHEED_PLAYLIST.length)}
+        onVolumeChange={setVolume}
       />
 
-      {/* Compact Sticky Header & Progress Bar (Cleared for Top-Right Music Dock) */}
+      {/* Compact Sticky Header & Progress Bar (Zero-Overlap Clearance for Floating Player) */}
       <header
-        className="sticky top-0 z-30 border-b border-amber-200/15 backdrop-blur-xl transition-colors duration-700"
+        className="sticky top-0 z-30 border-b border-pink-200/20 backdrop-blur-xl transition-colors duration-700"
         style={{ backgroundColor: activeTheme.headerBg }}
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-4 py-2.5 pr-[150px] sm:px-6 sm:pr-[158px] md:pr-[292px]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 pr-[194px] sm:px-6 sm:pr-[236px] lg:pr-[364px]">
           {/* Left: Back Button + Brand */}
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex min-w-0 items-center gap-2">
             {currentLevel > 1 && (
               <button
                 type="button"
                 onClick={handleBack}
                 aria-label={UI_TEXT.back[lang]}
-                className="inline-flex h-8 items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-2.5 text-xs font-medium text-amber-100 transition-colors hover:bg-white/15 whitespace-nowrap shrink-0 sm:h-9 sm:px-3"
+                className="inline-flex h-8 items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-2 text-xs font-medium text-amber-100 transition-colors hover:bg-white/15 whitespace-nowrap shrink-0 sm:h-9 sm:px-3"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{UI_TEXT.back[lang]}</span>
@@ -354,15 +419,28 @@ export default function App() {
             </button>
           </div>
 
-          {/* Utility Controls on Desktop/Tablet (inline, cleared from top-right player) */}
-          <div className="hidden items-center gap-1.5 sm:flex shrink-0">
+          {/* Utility Controls on Tablet/Desktop (md+): generous gap & clear separation */}
+          <div className="hidden items-center gap-2 md:flex shrink-0">
             <button
               type="button"
               onClick={() => setLang((prev) => (prev === 'en' ? 'bn' : 'en'))}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-amber-300/35 bg-amber-300/10 px-2.5 text-xs font-semibold text-amber-100 transition-colors hover:bg-amber-300/20 whitespace-nowrap shrink-0"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-amber-300/35 bg-amber-300/10 px-3 text-xs font-semibold text-amber-100 transition-colors hover:bg-amber-300/20 whitespace-nowrap shrink-0"
             >
               <Globe className="h-3.5 w-3.5 text-amber-300" />
               <span>{lang === 'en' ? 'বাংলা' : 'English'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playTap();
+                setShowGalleryModal(true);
+              }}
+              aria-label={lang === 'en' ? 'Photo Gallery' : 'ফটো গ্যালারি'}
+              title={lang === 'en' ? 'Keepsake Photo Gallery' : 'ফটো গ্যালারি'}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-pink-300/35 bg-pink-400/15 text-pink-100 transition-colors hover:bg-pink-400/25 shrink-0"
+            >
+              <Images className="h-4 w-4 text-pink-200" />
             </button>
 
             <button
@@ -405,18 +483,21 @@ export default function App() {
           </div>
         </div>
 
-        {/* Smooth Level Progress Strip (+ compact mobile utility buttons on <640px) */}
-        <div className="mx-auto max-w-6xl px-4 pb-2 sm:px-6">
-          <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px] text-amber-100/75">
-            <span className="truncate">
+        {/* Smooth Level Progress Strip (+ compact utility controls on <768px) */}
+        <div className="mx-auto max-w-6xl px-4 pb-2.5 sm:px-6">
+          <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px] text-amber-100/80">
+            <span className="truncate tabular-nums">
               {UI_TEXT.levelLabel[lang]} {currentLevel} {UI_TEXT.of[lang]} 10 ·{' '}
               <strong className="font-medium text-amber-200">
                 {LEVEL_NAMES[currentLevel - 1][lang]}
               </strong>
+              <span className="hidden sm:inline text-amber-100/55">
+                {' '}· {Math.round(progressPercent)}%
+              </span>
             </span>
 
-            {/* Mobile-only compact utility controls */}
-            <div className="flex items-center gap-1.5 sm:hidden shrink-0">
+            {/* Mobile & Small Tablet (<md) utility controls */}
+            <div className="flex items-center gap-1.5 md:hidden shrink-0">
               <button
                 type="button"
                 onClick={() => setLang((prev) => (prev === 'en' ? 'bn' : 'en'))}
@@ -424,6 +505,17 @@ export default function App() {
               >
                 <Globe className="h-3 w-3 text-amber-300" />
                 <span>{lang === 'en' ? 'বাংলা' : 'EN'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playTap();
+                  setShowGalleryModal(true);
+                }}
+                aria-label={lang === 'en' ? 'Photo Gallery' : 'ফটো গ্যালারি'}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-pink-300/35 bg-pink-400/15 text-pink-100"
+              >
+                <Images className="h-3.5 w-3.5" />
               </button>
               <button
                 type="button"
@@ -460,22 +552,28 @@ export default function App() {
               </button>
             </div>
 
-            <div className="hidden items-center gap-1 sm:flex">
+            <div className="hidden items-center gap-1.5 md:flex">
               {LEVEL_NAMES.map((_, i) => {
                 const lvl = i + 1;
                 const unlocked = lvl <= highestLevel;
+                const isCurrent = lvl === currentLevel;
+                const isCompleted = lvl < currentLevel;
                 return (
                   <button
                     key={lvl}
                     type="button"
                     disabled={!unlocked}
                     onClick={() => unlocked && goToLevel(lvl)}
-                    title={LEVEL_NAMES[i][lang]}
+                    title={`${lvl}. ${LEVEL_NAMES[i][lang]}`}
+                    aria-label={`${UI_TEXT.levelLabel[lang]} ${lvl}: ${LEVEL_NAMES[i][lang]}`}
+                    aria-current={isCurrent ? 'step' : undefined}
                     className={`h-2 rounded-full transition-all ${
-                      lvl === currentLevel
-                        ? 'w-5 bg-amber-300'
+                      isCurrent
+                        ? 'w-6 bg-amber-300 shadow-[0_0_10px_rgba(253,224,71,0.85)]'
+                        : isCompleted
+                        ? 'w-2.5 bg-pink-300 hover:bg-pink-200'
                         : unlocked
-                        ? 'w-2 bg-rose-300/65 hover:bg-rose-200'
+                        ? 'w-2 bg-purple-300/60 hover:bg-purple-200'
                         : 'w-2 bg-white/15 cursor-not-allowed'
                     }`}
                   />
@@ -483,9 +581,9 @@ export default function App() {
               })}
             </div>
           </div>
-          <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
             <div
-              className="h-full rounded-full transition-all duration-500"
+              className="h-full rounded-full shadow-[0_0_12px_rgba(244,114,182,0.5)] transition-all duration-500"
               style={{ width: `${progressPercent}%`, background: activeTheme.progressGradient }}
             />
           </div>
@@ -504,6 +602,10 @@ export default function App() {
             moodVibe={activeMoodVibe}
             onSelectDrink={handleSelectDrink}
             onStart={handleStartAdventure}
+            onOpenGallery={() => {
+              soundEngine.playTap();
+              setShowGalleryModal(true);
+            }}
             onUnlockEasterEgg={handleUnlockEasterEgg}
           />
         )}
@@ -527,7 +629,7 @@ export default function App() {
             lang={lang}
             moodVibe={activeMoodVibe}
             onGiftOpened={(count) => {
-              soundEngine.playPop();
+              soundEngine.playGiftOpen();
               effectsRef.current?.burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.35, 24);
               if (count >= 10) unlockBadge('gifts');
             }}
@@ -541,7 +643,7 @@ export default function App() {
             lang={lang}
             moodVibe={activeMoodVibe}
             onScoreChange={(score) => {
-              soundEngine.playChime();
+              soundEngine.playButterflyCatch();
               if (score >= 6) unlockBadge('butterflies');
             }}
             onNext={() => goToLevel(5)}
@@ -590,8 +692,8 @@ export default function App() {
             lang={lang}
             moodVibe={activeMoodVibe}
             onChestOpened={() => {
-              soundEngine.playFanfare();
-              effectsRef.current?.launchShow(5);
+              soundEngine.playTreasureOpen();
+              effectsRef.current?.launchShow(6);
               unlockBadge('treasure');
             }}
             onNext={() => goToLevel(8)}
@@ -696,7 +798,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Achievement Badges Modal */}
+      {/* Achievement Badges & Progress Reset Modal */}
       {showBadgesModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
           <div className="glass-panel max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6">
@@ -711,7 +813,10 @@ export default function App() {
               </div>
               <button
                 type="button"
-                onClick={() => setShowBadgesModal(false)}
+                onClick={() => {
+                  setConfirmReset(false);
+                  setShowBadgesModal(false);
+                }}
                 aria-label={UI_TEXT.close[lang]}
                 className="rounded-xl border border-white/15 bg-white/5 p-2 text-amber-100 hover:bg-white/15"
               >
@@ -751,6 +856,60 @@ export default function App() {
                 );
               })}
             </div>
+
+            {/* Saved Progress & Inline Two-Step Reset */}
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+              <p className="text-xs text-amber-100/70">
+                {lang === 'en'
+                  ? 'Your chapter progress and badges save automatically.'
+                  : 'তোমার পর্ব ও ব্যাজের অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।'}
+              </p>
+
+              {!confirmReset ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300/35 bg-rose-400/10 px-3.5 py-2 text-xs font-medium text-rose-100 transition-colors hover:bg-rose-400/20 whitespace-nowrap"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>{lang === 'en' ? 'Reset Progress' : 'অগ্রগতি রিসেট'}</span>
+                </button>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleResetProgress}
+                    className="rounded-xl bg-rose-500 px-3.5 py-2 text-xs font-semibold text-white shadow hover:bg-rose-600 whitespace-nowrap"
+                  >
+                    {lang === 'en' ? 'Confirm Reset' : 'নিশ্চিত করুন'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReset(false)}
+                    className="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs text-amber-100 hover:bg-white/10 whitespace-nowrap"
+                  >
+                    {lang === 'en' ? 'Cancel' : 'বাতিল'}
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Keepsake Photo Gallery Modal */}
+      {showGalleryModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+          <div className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto">
+            <button
+              type="button"
+              onClick={() => setShowGalleryModal(false)}
+              aria-label={UI_TEXT.close[lang]}
+              className="absolute top-4 right-4 z-10 rounded-xl border border-white/20 bg-black/50 p-2 text-white hover:bg-black/75"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <PhotoGallery lang={lang} compact />
           </div>
         </div>
       )}

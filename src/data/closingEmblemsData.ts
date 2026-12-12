@@ -306,7 +306,7 @@ export const CLOSING_LETTER_EMBLEMS: ClosingLetterEmblem[] = [
     },
     isDefaultHappinessCrop: true,
     salutation: {
-      en: 'Happy 16th Birthday, Dearest Mitaly!',
+      en: 'Happy 16th Birthday, Dearest Mitali!',
       bn: 'শুভ ১৬তম জন্মদিন, প্রিয় মিতালি!',
     },
     paragraphs: {
@@ -322,12 +322,12 @@ export const CLOSING_LETTER_EMBLEMS: ClosingLetterEmblem[] = [
       ],
     },
     closingBlessing: {
-      en: 'Happy 16th Birthday, Mitaly — shine brightly today and always!',
+      en: 'Happy 16th Birthday, Mitali — shine brightly today and always!',
       bn: 'শুভ ১৬তম জন্মদিন, মিতালি — আজ এবং চিরকাল উজ্জ্বল হয়ে থেকো!',
     },
     signature: {
-      en: 'With endless affection & warmest birthday wishes,\nShamshine',
-      bn: 'অফুরন্ত মায়া ও জন্মদিনের উষ্ণতম শুভেচ্ছাসহ,\nশামশাইন (Shamshine)',
+      en: 'With endless affection & warmest birthday wishes,\nSham-shine',
+      bn: 'অফুরন্ত মায়া ও জন্মদিনের উষ্ণতম শুভেচ্ছাসহ,\nশাম-শাইন (Sham-shine)',
     },
     theme: {
       accentHex: '#f472b6',

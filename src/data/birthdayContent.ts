@@ -20,7 +20,7 @@ export interface TreasureWish {
 }
 
 export const PERSON = {
-  name: { en: 'Mitaly', bn: 'মিতালি' },
+  name: { en: 'Mitali', bn: 'মিতালি' },
   age: { en: '16', bn: '১৬' },
   creator: { en: 'Sham-shine', bn: 'শাম-শাইন' },
 };
@@ -49,7 +49,7 @@ export const LEVEL_NAMES: BilingualText[] = [
 
 export const UI_TEXT = {
   loadingTitle: {
-    en: "Preparing Mitaly's Sweet 16 Adventure",
+    en: "Preparing Mitali's Sweet 16 Adventure",
     bn: 'মিতালির ১৬তম জন্মদিনের জাদুর আসর সাজানো হচ্ছে',
   },
   loadingSub: {
@@ -61,7 +61,7 @@ export const UI_TEXT = {
     bn: 'এখনই প্রবেশ করো',
   },
   brandTitle: {
-    en: 'Mitaly · Sweet 16',
+    en: 'Mitali · Sweet 16',
     bn: 'মিতালি · ১৬তম জন্মদিন',
   },
   back: {
@@ -101,7 +101,7 @@ export const UI_TEXT = {
     bn: 'ব্যাজ',
   },
   badgesTitle: {
-    en: "Mitaly's Adventure Badges",
+    en: "Mitali's Adventure Badges",
     bn: 'মিতালির অ্যাডভেঞ্চার ব্যাজসমূহ',
   },
   badgesSubtitle: {
@@ -125,7 +125,7 @@ export const UI_TEXT = {
     bn: 'গোপন স্মৃতি খুঁজে পাওয়া গেছে!',
   },
   createdWithLove: {
-    en: 'Crafted with heartfelt du’as, warmth, and care by Sham-shine for Mitaly',
+    en: 'Crafted with heartfelt du’as, warmth, and care by Sham-shine for Mitali',
     bn: 'মিতালির জন্য শাম-শাইনের আন্তরিক দোয়া ও ভালোবাসায় নির্মিত',
   },
   nasheedLabel: {
@@ -140,7 +140,7 @@ export const ACHIEVEMENT_BADGES: AchievementBadge[] = [
     icon: '✨',
     title: { en: 'Starlight Arrival', bn: 'তারার আলোয় আগমন' },
     description: {
-      en: 'Stepped into Mitaly’s Sweet 16 Birthday Adventure.',
+      en: 'Stepped into Mitali’s Sweet 16 Birthday Adventure.',
       bn: 'মিতালির ১৬তম জন্মদিনের জাদুকরী অভিযানে পা রেখেছ।',
     },
   },
@@ -203,7 +203,7 @@ export const ACHIEVEMENT_BADGES: AchievementBadge[] = [
     icon: '🎂',
     title: { en: 'Sweet 16 Wish Maker', bn: '১৬তম জন্মদিনের ইচ্ছাপূরণ' },
     description: {
-      en: 'Lit every candle on Mitaly’s birthday cake and launched fireworks.',
+      en: 'Lit every candle on Mitali’s birthday cake and launched fireworks.',
       bn: 'কেকের প্রতিটি মোমবাতি জ্বালিয়ে আতশবাজি উড়িয়েছ।',
     },
   },
@@ -240,7 +240,7 @@ export const EASTER_EGGS: { id: string; title: BilingualText; note: BilingualTex
     id: 'crown',
     title: { en: 'Sweet 16 Crown Secret', bn: 'ষোড়শী মুকুটের গোপন কথা' },
     note: {
-      en: '“Sixteen candles, a heart full of grace, and a quiet brilliance that makes you truly unforgettable.” — Happy 16th Birthday, Mitaly!',
+      en: '“Sixteen candles, a heart full of grace, and a quiet brilliance that makes you truly unforgettable.” — Happy 16th Birthday, Mitali!',
       bn: '“ষোলোটি মোমবাতির আলো, কোমল মাধুর্য আর এক অনন্য দীপ্তি তোমাকে সত্যিই অসাধারণ করে তুলেছে।” — শুভ ১৬তম জন্মদিন, মিতালি!',
     },
   },
@@ -254,7 +254,7 @@ export const BISMILLAH_OPENING = {
     bn: 'পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি',
   },
   blessing: {
-    en: 'May Allah wrap your sixteenth year in divine guidance, tranquil peace (sakinah), gentle protection, and abundant barakah, Mitaly.',
+    en: 'May Allah wrap your sixteenth year in divine guidance, tranquil peace (sakinah), gentle protection, and abundant barakah, Mitali.',
     bn: 'আল্লাহ তোমার ১৬তম বছরকে সঠিক হেদায়েত, হৃদয়ের প্রশান্তি (সাকিনাহ), নিরাপদ হেফাজত ও অফুরন্ত বরকতে ভরিয়ে দিন, মিতালি।',
   },
 };
@@ -265,7 +265,7 @@ export const LEVEL_1_DATA = {
     bn: 'বারাকাল্লাহু ফিকি · শাম-শাইনের পক্ষ থেকে ১৬তম জন্মদিনের শুভেচ্ছা',
   },
   headline: {
-    en: 'Welcome to Your Magical World, Mitaly',
+    en: 'Welcome to Your Magical World, Mitali',
     bn: 'তোমার জাদুর জগতে স্বাগতম, মিতালি',
   },
   subheadline: {
@@ -292,7 +292,7 @@ export const LEVEL_2_DATA = {
     bn: 'খুলতে ট্যাপ করো',
   },
   revealTitle: {
-    en: 'Happy 16th Birthday, Mitaly!',
+    en: 'Happy 16th Birthday, Mitali!',
     bn: 'শুভ ১৬তম জন্মদিন, মিতালি!',
   },
   revealBody: {
@@ -316,7 +316,7 @@ export const LEVEL_3_GIFTS: {
     ribbonColor: 'bg-amber-300',
     title: { en: 'Gift of Endless Joy', bn: 'অফুরন্ত আনন্দের উপহার' },
     wish: {
-      en: 'May your 16th year wrap every single morning in gentle laughter and pure happiness, Mitaly.',
+      en: 'May your 16th year wrap every single morning in gentle laughter and pure happiness, Mitali.',
       bn: 'তোমার ১৬তম বছরের প্রতিটি সকাল যেন মিষ্টি হাসি আর নির্মল আনন্দে ভরে থাকে, মিতালি।',
     },
   },
@@ -423,7 +423,7 @@ export const LEVEL_3_GIFTS: {
 
 export const LEVEL_4_BUTTERFLIES: BilingualText[] = [
   {
-    en: 'You bring a quiet warmth wherever you go, Mitaly 🌸',
+    en: 'You bring a quiet warmth wherever you go, Mitali 🌸',
     bn: 'তুমি যেখানেই যাও সেখানেই এক মধুর উষ্ণতা ছড়িয়ে দাও, মিতালি 🌸',
   },
   {
@@ -469,7 +469,7 @@ export const BUTTERFLY_ENVELOPE_MESSAGES: { id: number; label: BilingualText; bo
     id: 1,
     label: { en: 'Precious Birthday Wish', bn: 'অমূল্য জন্মদিনের শুভেচ্ছা' },
     body: {
-      en: 'Happy Birthday, Mitaly! Today is a gentle reminder of how wonderfully rare your heart is. May your sixteenth year blossom with unhurried mornings, peaceful thoughts, and every honest wish you quietly carry.',
+      en: 'Happy Birthday, Mitali! Today is a gentle reminder of how wonderfully rare your heart is. May your sixteenth year blossom with unhurried mornings, peaceful thoughts, and every honest wish you quietly carry.',
       bn: 'শুভ জন্মদিন, মিতালি! আজকের দিনটি যেন মনে করিয়ে দেয় তোমার মনটি কতটা বিরল ও সুন্দর। তোমার ষোলোতম বছর ভরে উঠুক স্নিগ্ধ সকাল, প্রশান্ত ভাবনা আর মনের নীরব প্রতিটি সত্যি কামনায়।',
     },
   },
@@ -581,7 +581,7 @@ export const LEVEL_6_STARS: { id: number; x: number; y: number; title: Bilingual
     y: 44,
     title: { en: 'Star of Closeness', bn: 'হৃদয়ের নৈকট্যের তারা' },
     message: {
-      en: 'Among millions of constellations, some souls feel unmistakably familiar—thank you for bringing warmth and honesty into my sky, Mitaly.',
+      en: 'Among millions of constellations, some souls feel unmistakably familiar—thank you for bringing warmth and honesty into my sky, Mitali.',
       bn: 'অসংখ্য তারার ভিড়েও কিছু মানুষ নিজের আকাশের সবচেয়ে আপন আলো হয়ে থাকে—আমার আকাশে সেই উষ্ণতা আনার জন্য ধন্যবাদ, মিতালি।',
     },
   },
@@ -712,7 +712,7 @@ export const LEVEL_7_TREASURE_WISHES: TreasureWish[] = [
     icon: '👑',
     title: { en: 'Crowned with Confidence', bn: 'আত্মবিশ্বাসের মুকুট' },
     message: {
-      en: 'Hold your head high, Mitaly; you are worthy of every wonderful thing life offers.',
+      en: 'Hold your head high, Mitali; you are worthy of every wonderful thing life offers.',
       bn: 'মাথা উঁচু করে চলো, মিতালি; জীবনের প্রতিটি সুন্দর উপহারের যোগ্য তুমি।',
     },
   },
@@ -865,7 +865,7 @@ export const LEVEL_7_TREASURE_WISHES: TreasureWish[] = [
     icon: '🎆',
     title: { en: 'Celebrate Yourself', bn: 'নিজেকে উদযাপন করো' },
     message: {
-      en: 'Today is all about celebrating the wonderful person you are becoming, Mitaly.',
+      en: 'Today is all about celebrating the wonderful person you are becoming, Mitali.',
       bn: 'আজকের দিনটি শুধুই তোমাকে উদযাপন করার দিন—তুমি যে অসাধারণ মানুষ হয়ে উঠছ তার উৎসব।',
     },
   },
@@ -882,7 +882,7 @@ export const LEVEL_7_TREASURE_WISHES: TreasureWish[] = [
 
 export const LEVEL_9_LETTER = {
   salutation: {
-    en: 'Dearest Mitaly,',
+    en: 'Dearest Mitali,',
     bn: 'প্রিয় মিতালি,',
   },
   body: {
@@ -909,7 +909,7 @@ May Allah wrap your sixteenth year in tranquil faith, vibrant health, proud achi
 
 export const LEVEL_10_FINALE = {
   headline: {
-    en: 'HAPPY BIRTHDAY, MITALY!',
+    en: 'HAPPY BIRTHDAY, MITALI!',
     bn: 'শুভ জন্মদিন, মিতালি!',
   },
   subBadge: {
@@ -917,7 +917,7 @@ export const LEVEL_10_FINALE = {
     bn: 'শুভ ১৬তম জন্মদিন উদযাপন · শাম-শাইনের ভালোবাসায় নির্মিত',
   },
   message: {
-    en: 'Cheers to sixteen radiant years, Mitaly! Every badge you unlocked, candle you lit, and star you gathered tonight celebrates the light you bring into the world. Scroll just below to open five dedicated keepsake letters crafted for your heart.',
+    en: 'Cheers to sixteen radiant years, Mitali! Every badge you unlocked, candle you lit, and star you gathered tonight celebrates the light you bring into the world. Scroll just below to open five dedicated keepsake letters crafted for your heart.',
     bn: 'ষোলো বছরের এই ঝলমলে উদযাপনে অভিনন্দন, মিতালি! আজ রাতে খোলা প্রতিটি ব্যাজ, জ্বালানো মোমবাতি আর সংগ্রহ করা তারা তোমার জীবনের আলোরই প্রতিফলন। নিচেই অপেক্ষা করছে শুধু তোমার জন্য লেখা পাঁচটি বিশেষ সমাপনী চিঠি।',
   },
   launchFireworks: {
